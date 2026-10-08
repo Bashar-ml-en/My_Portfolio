@@ -3,6 +3,33 @@ export type NavItem = {
   href: string
 }
 
+export type EducationRecord = {
+  degree: string
+  institution: string
+  location: string
+  period: string
+  cgpa: string
+  honors: string
+  coursework: string[]
+}
+
+export type EnterpriseExperienceRecord = {
+  role: string
+  company: string
+  location: string
+  period: string
+  summary: string
+  bullets: string[]
+}
+
+export type LeadershipRecord = {
+  role: string
+  organization: string
+  location: string
+  period: string
+  bullets: string[]
+}
+
 export type Profile = {
   name: string
   title: string
@@ -14,18 +41,25 @@ export type Profile = {
   resumePath: string
   bio: string
   hero: {
+    statusBadge: string
     eyebrow: string
     headline: string
+    headlineAccent: string
     subtitle: string
     intro: string
     typingPhrases: string[]
     primaryCta: string
     secondaryCta: string
     resumeCta: string
+    verifiedBadge: string
   }
   nav: NavItem[]
-  proofStats: Array<{ value: string; label: string; numeric: number; suffix?: string }>
+  proofStats: Array<{ value: string; label: string; numeric?: number; suffix?: string; detail?: string }>
+  tickerItems: Array<{ icon: string; label: string; highlight: string }>
   capabilities: Array<{ title: string; text: string; icon: string }>
+  education: EducationRecord
+  experience: EnterpriseExperienceRecord
+  leadership: LeadershipRecord
   sections: {
     hackathons: { label: string; title: string; text: string }
     about: { label: string; title: string }
@@ -37,6 +71,7 @@ export type Profile = {
   }
   ui: {
     brandInitial: string
+    brandFull: string
     consoleKicker: string
     consoleTitle: string
     consoleRows: Array<{ term: string; detail: string }>
@@ -46,52 +81,93 @@ export type Profile = {
     collapseLabel: string
     footer: string
     githubStatsAlt: string
-    githubStatsFallbackTitle: string
-    githubStatsFallbackText: string
   }
 }
 
 export const profile: Profile = {
-  name: 'Bashar',
-  title: 'AI & Machine Learning Engineer | Autonomous Agentic Systems Specialist',
-  location: 'Malaysia',
+  name: 'Bashar Ibrahem',
+  title: 'AI & Machine Learning Engineer | Autonomous Systems & Production ML',
+  location: 'Kuala Lumpur, Malaysia',
   email: 'abulithbisha@gmail.com',
-  phone: '+60179598610',
+  phone: '+6017-959-8610',
   github: 'https://github.com/Bashar-ml-en',
   linkedin: 'https://www.linkedin.com/in/bashar-ibrahem-24a8b8296',
   resumePath: '/Bashar_Ibrahem_MLEngineer.pdf',
-  bio: 'I architect and ship autonomous multi-agent systems and production-grade machine learning pipelines. My work spans frontier LLM red-teaming, evolutionary prompt hardening, Google Cloud Run microservices, and end-to-end predictive intelligence platforms.',
+  bio: 'Machine Learning Engineer with end-to-end production experience building ML systems, automated data pipelines, and AI-powered applications. Computer Science (Data Science) graduate from Albukhary International University with Dean’s List recognition (CGPA 3.45/4.00). Proven ability to design leakage-safe Scikit-Learn pipelines, integrate transformer-based NLP microservices, and build autonomous multi-agent taskmasters.',
   hero: {
-    eyebrow: 'Malaysia-based Autonomous AI & ML Engineer',
-    headline: 'Autonomous AI agent systems & machine learning built for production proof.',
-    subtitle: "Hi, I'm Bashar — Autonomous AI & Machine Learning Engineer.",
+    statusBadge: 'STATUS: AVAILABLE // FULL-TIME ML/AI ROLES (MALAYSIA & REMOTE)',
+    eyebrow: 'Autonomous AI & Machine Learning Engineer',
+    headline: 'I build AI agents & ML systems you can',
+    headlineAccent: 'trust in production.',
+    subtitle: 'Hi, I’m Bashar — Autonomous AI & Machine Learning Engineer.',
     intro:
-      'I architect autonomous multi-agent taskmasters, LLM security & prompt hardening toolchains, and full-stack ML products with verified reproducible metrics.',
+      'Computer Science (Data Science) graduate from Albukhary International University (CGPA 3.45 / Dean’s List). I architect autonomous multi-agent taskmasters, leakage-safe Scikit-Learn pipelines, and enterprise data architectures with verified reproducible metrics.',
     typingPhrases: [
       'I build Autonomous Multi-Agent DAGs',
-      'I build AI Red-Teaming & SecOps Tools',
+      'I architect Leakage-Safe ML Pipelines',
       'I build Google Cloud Run Microservices',
       'I ship End-to-End Production ML Systems'
     ],
-    primaryCta: 'Explore Featured Systems',
+    primaryCta: 'Explore Featured Projects',
     secondaryCta: 'GitHub Profile',
-    resumeCta: 'Download Resume',
+    resumeCta: 'Download Resume / CV',
+    verifiedBadge: 'Verified Production Architectures',
   },
   nav: [
-    { label: 'Home', href: '#hero' },
-    { label: 'Hackathons', href: '#hackathons' },
     { label: 'Projects', href: '#projects' },
-    { label: 'Stack', href: '#stack' },
-    { label: 'Systems', href: '#systems' },
-    { label: 'Certificates', href: '#certificates' },
-    { label: 'About', href: '#about' },
+    { label: 'Capabilities', href: '#capabilities' },
+    { label: 'Certifications', href: '#certificates' },
+    { label: 'Experience & Education', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ],
   proofStats: [
-    { value: '98.6%', label: 'AI Safety Benchmark (AutoGuard AI)', numeric: 98.6, suffix: '%' },
-    { value: '14/14', label: 'Automated Tests (100% Pass)', numeric: 14, suffix: '/14' },
-    { value: '9+', label: 'Production AI & ML Systems', numeric: 9, suffix: '+' },
-    { value: '30s', label: 'Autonomous Self-Healing Speed', numeric: 30, suffix: 's' },
+    {
+      value: '28.4% → 98.6%',
+      label: 'AI Safety Benchmark Uplift',
+      detail: 'AutoGuard AI Multi-Agent Self-Healing DAG',
+    },
+    {
+      value: '83%',
+      label: 'Production ML Precision',
+      detail: 'RainToday & Anomaly Detection Pipeline',
+    },
+    {
+      value: '100,000+',
+      label: 'Enterprise Records in Production ETL',
+      detail: 'SQL & Pandas Pipelines with Normalization',
+    },
+    {
+      value: '3.45 / 4.00',
+      label: 'Academic CGPA · Dean’s List',
+      detail: 'Albukhary International University (Data Science)',
+    },
+  ],
+  tickerItems: [
+    {
+      icon: '🏢',
+      label: 'IT & Data Engineer',
+      highlight: 'Tradewinds M Berhad (Kuala Lumpur, Malaysia)',
+    },
+    {
+      icon: '🎓',
+      label: 'B.Sc. Computer Science (Data Science)',
+      highlight: 'Albukhary International University · CGPA 3.45 (Dean’s List)',
+    },
+    {
+      icon: '🚀',
+      label: 'Autonomous Agentic Systems',
+      highlight: 'Google All Things Agentic Hackathon Build (AutoGuard AI)',
+    },
+    {
+      icon: '👥',
+      label: 'Student Community Leadership',
+      highlight: 'President — Sudanese Student Community (500+ Members)',
+    },
+    {
+      icon: '⚡',
+      label: 'Enterprise Hackathon Builds',
+      highlight: 'Experian Hackathon (SmartFlow One) & Microsoft RektHackathon (RakyatOS)',
+    },
   ],
   capabilities: [
     {
@@ -115,56 +191,99 @@ export const profile: Profile = {
       icon: '🎨',
     },
   ],
+  education: {
+    degree: 'Bachelor of Computer Science (Data Science)',
+    institution: 'Albukhary International University (AIU)',
+    location: 'Alor Setar, Kedah, Malaysia',
+    period: 'Oct 2023 – Present',
+    cgpa: '3.45 / 4.00 (without internship grade)',
+    honors: 'Dean’s List Award for Academic Excellence',
+    coursework: [
+      'Machine Learning',
+      'Data Engineering',
+      'Statistical Modeling',
+      'Natural Language Processing (NLP)',
+      'Database Systems & SQL',
+      'Cloud Computing'
+    ],
+  },
+  experience: {
+    role: 'IT & Data Engineer — Full-Stack, ETL & Security Engineering',
+    company: 'Tradewinds M Berhad',
+    location: 'Kuala Lumpur, Malaysia (Malaysia’s largest integrated agribusiness group)',
+    period: 'Apr 2026 – Oct 2026',
+    summary:
+      'Architected talent and enterprise workflows, designed robust Azure cloud ETL pipelines, and conducted internal penetration testing across agribusiness systems.',
+    bullets: [
+      'Architected a Talent Management System (TMS) with React + TypeScript frontend and Django REST backend, implementing RBAC, employee lifecycle workflows, and audit-compliant data handling.',
+      'Designed and executed ETL pipelines and Azure cloud data migration strategies, ensuring data integrity, schema normalization, and end-to-end traceability.',
+      'Conducted penetration testing and vulnerability assessments across internal systems, documenting findings and recommending remediation aligned to enterprise security standards.',
+      'Collaborated cross-functionally with HR, IT, and business stakeholders to translate operational requirements into production-grade technical solutions.',
+    ],
+  },
+  leadership: {
+    role: 'President — Sudanese Student Community (500+ Members)',
+    organization: 'Sudanese Student Community',
+    location: 'Kuala Lumpur, Malaysia',
+    period: 'Nov 2024 – Nov 2025',
+    bullets: [
+      'Led cross-functional technical coordination with university IT teams on data and systems initiatives.',
+      'Managed structured reporting, knowledge transfer sessions, and operational data-driven planning across a large multicultural organization.',
+    ],
+  },
   sections: {
     hackathons: {
-      label: 'CHAMPIONSHIP HACKATHONS & INNOVATIONS',
-      title: 'Hackathon Systems & Operating Architecture',
-      text: 'Production-ready AI agents and intelligence platforms engineered under high-intensity global hackathons showcasing end-to-end multi-stage operating workflows.',
+      label: 'PRODUCTION HACKATHON BUILDS & INNOVATIONS',
+      title: 'High-Intensity Hackathon Systems & Operating Architecture',
+      text: 'Production-ready AI agents and intelligence platforms engineered during intensive global hackathons showcasing end-to-end multi-stage operating workflows.',
     },
-    about: { label: 'About Me', title: 'I build the bridge between frontier AI models and production systems.' },
+    about: {
+      label: 'About The Engineer',
+      title: 'Bridging frontier autonomous AI models with verified enterprise production systems.',
+    },
     systems: {
       label: 'System Strengths',
       title: 'Scalable architecture for autonomous AI agents, MLOps, and full-stack delivery.',
     },
     stack: {
-      label: 'Tech Stack',
-      title: 'Tools for building, securing, serving, and validating AI & ML systems.',
-      text: 'Grouped by how modern AI engineering moves from agentic orchestration and model reasoning to API delivery, UI design, and cloud deployment.',
+      label: 'System Stack',
+      title: 'Core Technical Capabilities Across 5 Production Competencies',
+      text: 'Engineered across modern AI workflows: from multi-agent DAG orchestration and model reasoning to API delivery, cloud containers, and glassmorphic dashboards.',
     },
     projects: {
-      label: 'Featured Projects',
-      title: 'Production AI & ML systems organized for fast recruiter review.',
-      text: "Filter Bashar's work by system type and inspect the projects that demonstrate autonomous agentic workflows, LLM security, predictive modeling, APIs, and dashboards.",
+      label: 'REAL-WORLD DEPLOYED // PRODUCTION-READY AGENTS',
+      title: 'Featured Engineering Projects',
+      text: 'Explore Bashar’s flagship autonomous systems and production ML pipelines with verified reproducible metrics, live demos, and case studies.',
     },
     certificates: {
-      label: 'Certifications & Credentials',
-      title: 'Verified IBM, DeepLearning.AI & Coursera Certifications.',
+      label: 'VERIFIED CREDENTIALS // CONTINUOUS LEARNING',
+      title: 'Audited Certifications & Credentials',
       text: 'Verified professional certifications covering Machine Learning, Deep Learning & Keras, MLOps Model Tracking, Data Engineering, and SQL Databases.',
     },
     contact: {
-      label: 'Get In Touch',
-      title: 'Open to AI & Machine Learning Engineer opportunities.',
-      text: 'Recruiters and engineering leaders can reach Bashar directly by email, phone, or LinkedIn — or review the project repositories on GitHub.',
+      label: 'Direct Recruiter Reach',
+      title: 'Open to full-time ML & AI Engineer roles, remote or on-site.',
+      text: 'Let’s build reliable, production-ready AI agent systems together. Based in Kuala Lumpur, Malaysia · Open to remote or on-site roles, Malaysia or global relocation.',
     },
   },
   ui: {
-    brandInitial: 'B',
-    consoleKicker: '> system.status()',
-    consoleTitle: 'AI Engineer — Live Signal',
+    brandInitial: 'BI',
+    brandFull: 'BASHAR IBRAHEM // AI ENG',
+    consoleKicker: '> system.telemetry()',
+    consoleTitle: 'Engineer Live Signal',
     consoleRows: [
-      { term: 'FOCUS', detail: 'Autonomous AI Agents & ML Systems' },
-      { term: 'FLAGSHIP', detail: 'AutoGuard AI (Google Hackathon Agent)' },
-      { term: 'STACK', detail: 'Gemini 3.7 Flash · Cloud Run · FastAPI · React' },
-      { term: 'STATUS', detail: '● Open to Global AI/ML Roles' },
+      { term: 'FOCUS', detail: 'Autonomous AI Agents & Production ML' },
+      { term: 'EDUCATION', detail: 'Albukhary Int University (CGPA 3.45 / Dean’s List)' },
+      { term: 'ENTERPRISE', detail: 'Tradewinds M Berhad (IT & Data Engineer)' },
+      { term: 'LOCATION', detail: 'Kuala Lumpur, Malaysia (Open to Global Roles)' },
+      { term: 'STATUS', detail: '● Available for Full-Time Roles' },
     ],
     viewCodeLabel: 'View Code',
     liveDemoLabel: 'Live Demo',
     expandLabel: 'Expand details ↓',
     collapseLabel: 'Collapse details ↑',
-    footer: '© 2026 Bashar Ibrahem — Built with care.',
+    footer: 'Designed with Autonomous Neural Engineering System. © 2026 Bashar Ibrahem.',
     githubStatsAlt: 'GitHub stats for Bashar-ml-en',
-    githubStatsFallbackTitle: 'GitHub Profile',
-    githubStatsFallbackText: 'GitHub stats could not load. Visit Bashar-ml-en on GitHub to review repositories and activity.',
   },
 }
 

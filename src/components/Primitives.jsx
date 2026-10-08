@@ -1,24 +1,36 @@
 import { forwardRef } from 'react'
 
 export const GlassCard = forwardRef(function GlassCard(
-  { as: Component = 'div', className = '', children, ...props },
+  { as: Component = 'div', className = '', elevated = false, children, ...props },
   ref,
 ) {
   return (
-    <Component ref={ref} className={`glass-card ${className}`.trim()} {...props}>
+    <Component
+      ref={ref}
+      className={`glass-card ${elevated ? 'glass-card-elevated' : ''} ${className}`.trim()}
+      {...props}
+    >
       {children}
     </Component>
   )
 })
 
-export function Badge({ children, className = '' }) {
-  return <span className={`badge ${className}`.trim()}>{children}</span>
+export function Badge({ children, variant = 'cyan', className = '' }) {
+  return <span className={`badge badge-${variant} ${className}`.trim()}>{children}</span>
+}
+
+export function TagChip({ children, icon, className = '', color }) {
+  const style = color ? { '--chip-accent': color } : {}
+  return (
+    <span className={`tag-chip ${className}`.trim()} style={style}>
+      {icon && <span className="tag-chip-icon" aria-hidden="true">{icon}</span>}
+      <span>{children}</span>
+    </span>
+  )
 }
 
 export function Pill({ children, className = '', color, icon, style = {}, ...props }) {
-  const customStyle = color
-    ? { '--brand-color': color, ...style }
-    : style
+  const customStyle = color ? { '--brand-color': color, ...style } : style
 
   return (
     <span className={`pill ${className}`.trim()} style={customStyle} {...props}>
@@ -28,45 +40,40 @@ export function Pill({ children, className = '', color, icon, style = {}, ...pro
   )
 }
 
-export function Button({ as: Component = 'a', variant = 'primary', className = '', children, ...props }) {
+export function Button({
+  as: Component = 'a',
+  variant = 'primary',
+  className = '',
+  icon,
+  children,
+  ...props
+}) {
   return (
-    <Component className={`button button-${variant} ${className}`.trim()} {...props}>
-      {children}
+    <Component className={`btn btn-${variant} ${className}`.trim()} {...props}>
+      <span>{children}</span>
+      {icon && <span className="btn-icon" aria-hidden="true">{icon}</span>}
     </Component>
   )
 }
 
-export function SectionHeading({ label, title, text, split = false }) {
+export function SectionHeading({ label, title, text, split = false, className = '' }) {
   return (
-    <div className={split ? 'section-heading section-heading-split' : 'section-heading'}>
-      <div>
-        <p className="section-label">{label}</p>
-        <h2>{title}</h2>
+    <div className={`section-heading ${split ? 'section-heading-split' : ''} ${className}`.trim()}>
+      <div className="section-heading-main">
+        {label && <div className="section-kicker-tag">{label}</div>}
+        <h2 className="section-title">{title}</h2>
       </div>
-      {text && <p>{text}</p>}
+      {text && <p className="section-subtitle">{text}</p>}
     </div>
   )
 }
 
-export function PipelineMotif({ className = '', compact = false }) {
+export function TelemetryStat({ label, value, detail, highlight = false }) {
   return (
-    <svg
-      className={`pipeline-motif ${compact ? 'pipeline-compact' : ''} ${className}`.trim()}
-      viewBox="0 0 640 220"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="pipeline-gradient" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0%" stopColor="var(--accent-cyan)" stopOpacity="0.15" />
-          <stop offset="52%" stopColor="var(--accent-cyan)" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="var(--accent-blue)" stopOpacity="0.25" />
-        </linearGradient>
-      </defs>
-      <path className="pipeline-path" d="M18 164 C92 44 156 58 218 112 S334 205 402 104 532 26 622 82" />
-      <path className="pipeline-ghost" d="M20 118 C114 155 160 90 232 72 S350 73 420 142 542 184 622 108" />
-      {[18, 132, 244, 354, 478, 622].map((x, index) => (
-        <circle key={x} className="pipeline-node" cx={x} cy={[164, 70, 118, 160, 70, 82][index]} r="7" />
-      ))}
-    </svg>
+    <div className={`telemetry-stat-card ${highlight ? 'telemetry-stat-highlight' : ''}`.trim()}>
+      <div className="telemetry-stat-label">{label}</div>
+      <div className="telemetry-stat-value">{value}</div>
+      {detail && <div className="telemetry-stat-detail">{detail}</div>}
+    </div>
   )
 }

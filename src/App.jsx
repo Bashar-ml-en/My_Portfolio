@@ -3,20 +3,19 @@ import { AnimatedCounter } from './components/AnimatedCounter.jsx'
 import { BackToTop } from './components/BackToTop.jsx'
 import { GitHubStats } from './components/GitHubStats.jsx'
 import { ProfilePhoto } from './components/ProfilePhoto.jsx'
-import { Button, GlassCard, PipelineMotif, SectionHeading } from './components/Primitives.jsx'
-import { HackathonCard } from './components/HackathonCard.jsx'
+import { Button, GlassCard, SectionHeading, TelemetryStat, TagChip } from './components/Primitives.jsx'
 import { ProjectCard } from './components/ProjectCard.jsx'
 import { CertificateCard } from './components/CertificateCard.jsx'
 import { CertificateModal } from './components/CertificateModal.jsx'
 import { ScrollProgress } from './components/ScrollProgress.jsx'
 import { TypeWriter } from './components/TypeWriter.jsx'
+import { TelemetryTicker } from './components/TelemetryTicker.jsx'
 import { githubStatsUrl, profile } from './data/profile.ts'
-import { hackathons } from './data/hackathons.ts'
 import { filters, projects } from './data/projects.ts'
 import { skillGroups } from './data/skills.ts'
 import { certificateCategories, certificates } from './data/certificates.ts'
 
-/* ── SVG icons ────────────────────────────────────────────── */
+/* ── SVG Icons ────────────────────────────────────────────── */
 function LinkedInIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -41,6 +40,32 @@ function DownloadIcon() {
   )
 }
 
+function MailIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    </svg>
+  )
+}
+
+function CopyIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+    </svg>
+  )
+}
+
+function CheckIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+  )
+}
+
 function MenuIcon() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -60,7 +85,7 @@ function CloseIcon() {
   )
 }
 
-/* ── Active section tracker hook ──────────────────────────── */
+/* ── Active Section Tracker Hook ──────────────────────────── */
 function useActiveSection(sectionIds) {
   const [activeId, setActiveId] = useState(sectionIds[0])
 
@@ -73,7 +98,7 @@ function useActiveSection(sectionIds) {
           setActiveId(visible[0].target.id)
         }
       },
-      { rootMargin: '-20% 0px -60% 0px', threshold: [0, 0.25, 0.5] },
+      { rootMargin: '-20% 0px -50% 0px', threshold: [0, 0.25, 0.5] },
     )
 
     sectionIds.forEach((id) => {
@@ -88,19 +113,19 @@ function useActiveSection(sectionIds) {
 }
 
 /* ── Main App ─────────────────────────────────────────────── */
-function App() {
+export default function App() {
   const [activeFilter, setActiveFilter] = useState('All')
   const [activeCertCategory, setActiveCertCategory] = useState('All')
   const [selectedCertModal, setSelectedCertModal] = useState(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [copyStatus, setCopyStatus] = useState(null)
 
-  const sectionIds = useMemo(() => profile.nav.map((item) => item.href.replace('#', '')), [])
+  const sectionIds = useMemo(() => ['hero', 'projects', 'capabilities', 'certificates', 'about', 'contact'], [])
   const activeSection = useActiveSection(sectionIds)
 
   const visibleProjects = useMemo(() => {
-    const filtered = activeFilter === 'All' ? projects : projects.filter((project) => project.filter === activeFilter)
-    return [...filtered].sort((a, b) => Number(Boolean(b.flagship)) - Number(Boolean(a.flagship)))
+    if (activeFilter === 'All') return projects
+    return projects.filter((project) => project.filter === activeFilter)
   }, [activeFilter])
 
   const visibleCertificates = useMemo(() => {
@@ -119,454 +144,558 @@ function App() {
       return undefined
     }
 
-    // Immediately mark top/in-viewport sections visible
-    revealItems.forEach((item) => {
-      const rect = item.getBoundingClientRect()
-      if (rect.top < window.innerHeight + 200) {
-        item.classList.add('visible')
-      }
-    })
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting || entry.intersectionRatio > 0) {
+          if (entry.isIntersecting) {
             entry.target.classList.add('visible')
             observer.unobserve(entry.target)
           }
         })
       },
-      { threshold: 0.01, rootMargin: '100px 0px 100px 0px' },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' },
     )
 
     revealItems.forEach((item) => observer.observe(item))
     return () => observer.disconnect()
-  }, [activeFilter, activeCertCategory])
+  }, [visibleProjects, visibleCertificates])
 
-  /* Close mobile menu on nav click */
-  const handleNavClick = useCallback(() => {
-    setMenuOpen(false)
+  /* Copy Email handler */
+  const handleCopyEmail = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setCopyStatus('copied')
+      setTimeout(() => setCopyStatus(null), 2500)
+    } catch {
+      setCopyStatus('error')
+      setTimeout(() => setCopyStatus(null), 2500)
+    }
   }, [])
 
-  /* Close mobile menu on escape */
-  useEffect(() => {
-    const handleEscape = (e) => {
-      if (e.key === 'Escape') setMenuOpen(false)
-    }
-    if (menuOpen) {
-      document.addEventListener('keydown', handleEscape)
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
-    return () => {
-      document.removeEventListener('keydown', handleEscape)
-      document.body.style.overflow = ''
-    }
-  }, [menuOpen])
-
   return (
-    <>
+    <div className="portfolio-app">
       <ScrollProgress />
+      <BackToTop />
 
-      {/* ─── Header ─── */}
-      <header className="site-header">
-        <a className="brand-mark" href="#hero" aria-label={`${profile.name} portfolio home`}>
-          <span>{profile.ui.brandInitial}</span>
-          <strong>{profile.name}</strong>
-        </a>
-
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          {menuOpen ? <CloseIcon /> : <MenuIcon />}
-        </button>
-
-        {menuOpen && <div className="menu-overlay" onClick={() => setMenuOpen(false)} aria-hidden="true" />}
-
-        <nav aria-label="Portfolio navigation" className={menuOpen ? 'nav-open' : ''}>
-          {profile.nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className={activeSection === item.href.replace('#', '') ? 'nav-active' : ''}
-              onClick={handleNavClick}
-            >
-              {item.label}
-            </a>
-          ))}
-          <a
-            href={profile.resumePath}
-            download
-            className="nav-resume-btn"
-            onClick={handleNavClick}
-          >
-            <DownloadIcon /> Resume
+      {/* ── 1. Navbar (Stitch Autonomous Neural Engineering) ── */}
+      <header className="navbar-header" role="banner">
+        <div className="navbar-container">
+          <a href="#hero" className="navbar-brand" aria-label="Bashar Ibrahem Home">
+            <span className="navbar-logo-symbol" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5" stroke="#00f2fe" strokeWidth="2" fill="rgba(0, 242, 254, 0.1)" />
+                <circle cx="12" cy="12" r="3" fill="#00f2fe" />
+              </svg>
+            </span>
+            <span className="navbar-brand-text">BASHAR IBRAHEM // AI ENG</span>
           </a>
-        </nav>
+
+          <nav className="navbar-desktop-nav" aria-label="Main Navigation">
+            {profile.nav.map((item) => {
+              const targetId = item.href.replace('#', '')
+              const isActive = activeSection === targetId
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={`nav-link ${isActive ? 'nav-link-active' : ''}`}
+                >
+                  {item.label}
+                </a>
+              )
+            })}
+          </nav>
+
+          <div className="navbar-actions">
+            <a
+              href={profile.resumePath}
+              download="Bashar_Ibrahem_MLEngineer.pdf"
+              className="navbar-cv-btn"
+            >
+              <span>BROWSE CODE / CV</span>
+              <span className="btn-glyph" aria-hidden="true">↗</span>
+            </a>
+
+            <button
+              type="button"
+              className="navbar-menu-btn"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? <CloseIcon /> : <MenuIcon />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Navigation Drawer */}
+        {menuOpen && (
+          <div className="mobile-nav-drawer" role="dialog" aria-modal="true">
+            <nav className="mobile-nav-list">
+              {profile.nav.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="mobile-nav-link"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {item.label}
+                </a>
+              ))}
+              <a
+                href={profile.resumePath}
+                download="Bashar_Ibrahem_MLEngineer.pdf"
+                className="mobile-nav-cv-btn"
+                onClick={() => setMenuOpen(false)}
+              >
+                <span>DOWNLOAD RESUME / CV 📄</span>
+              </a>
+            </nav>
+          </div>
+        )}
       </header>
 
-      {/* ─── Main ─── */}
-      <main className="portfolio-shell">
-
-        {/* Hero */}
-        <section className="hero-section reveal" id="hero" aria-labelledby="hero-title">
-          <PipelineMotif className="hero-motif" />
-          <div className="hero-orb hero-orb-cyan" aria-hidden="true" />
-          <div className="hero-orb hero-orb-blue" aria-hidden="true" />
-          <div className="hero-grid" aria-hidden="true" />
-
-          <div className="hero-content">
-            <p className="eyebrow">{profile.hero.eyebrow}</p>
-            <h1 id="hero-title">{profile.hero.headline}</h1>
-            <p className="subtitle">{profile.hero.subtitle}</p>
-            <TypeWriter phrases={profile.hero.typingPhrases} />
-            <p className="intro-copy">{profile.hero.intro}</p>
-            <div className="hero-actions">
-              <Button href="#projects">{profile.hero.primaryCta}</Button>
-              <Button href={profile.github} target="_blank" rel="noreferrer" variant="ghost">
-                {profile.hero.secondaryCta}
-              </Button>
-              <Button href={profile.resumePath} download variant="ghost" className="resume-btn">
-                <DownloadIcon /> {profile.hero.resumeCta}
-              </Button>
+      <main id="main-content">
+        {/* ── 2. Hero Section ──────────────────────────────── */}
+        <section id="hero" className="hero-section" aria-label="Introduction">
+          <div className="hero-ambient-glow" aria-hidden="true" />
+          <div className="hero-container">
+            {/* Top Status Radar Pill */}
+            <div className="hero-status-strip reveal">
+              <span className="status-radar-beacon" aria-hidden="true">
+                <span className="radar-ping" />
+                <span className="radar-core" />
+              </span>
+              <span className="status-strip-text">{profile.hero.statusBadge}</span>
             </div>
-            <div className="hero-social-row">
-              <a href={profile.linkedin} target="_blank" rel="noreferrer" className="social-icon-link" aria-label="LinkedIn profile">
-                <LinkedInIcon />
-              </a>
-              <a href={profile.github} target="_blank" rel="noreferrer" className="social-icon-link" aria-label="GitHub profile">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-                </svg>
-              </a>
-              <a href={`mailto:${profile.email}`} className="social-icon-link" aria-label="Send email">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                  <path d="M22 7l-10 7L2 7" />
-                </svg>
-              </a>
-              <a href={`tel:${profile.phone}`} className="social-icon-link" aria-label="Call phone">
-                <PhoneIcon />
-              </a>
+
+            {/* Split Grid: Left Narrative + Right Profile Console */}
+            <div className="hero-grid">
+              <div className="hero-narrative-col reveal">
+                <h1 className="hero-display-headline">
+                  {profile.hero.headline}{' '}
+                  <span className="hero-cyan-gradient">{profile.hero.headlineAccent}</span>
+                </h1>
+
+                <p className="hero-intro-text">{profile.hero.intro}</p>
+
+                {/* Animated Typing Specifier */}
+                <div className="hero-typing-box" aria-label="Engineering specialties">
+                  <span className="typing-prompt-symbol" aria-hidden="true">&gt;</span>
+                  <TypeWriter phrases={profile.hero.typingPhrases} />
+                </div>
+
+                {/* CTA Cluster */}
+                <div className="hero-cta-cluster">
+                  <a href="#projects" className="btn-stitch-primary">
+                    <span>{profile.hero.primaryCta}</span>
+                    <span className="btn-arrow" aria-hidden="true">↗</span>
+                  </a>
+
+                  <a
+                    href={profile.resumePath}
+                    download="Bashar_Ibrahem_MLEngineer.pdf"
+                    className="btn-stitch-secondary"
+                  >
+                    <DownloadIcon />
+                    <span>{profile.hero.resumeCta}</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    className="btn-stitch-copy"
+                    onClick={handleCopyEmail}
+                    title="Click to copy email address"
+                  >
+                    {copyStatus === 'copied' ? <CheckIcon /> : <CopyIcon />}
+                    <span>{copyStatus === 'copied' ? 'Copied to Clipboard!' : profile.email}</span>
+                  </button>
+                </div>
+
+                <div className="hero-verification-tag">
+                  <span className="tag-check" aria-hidden="true">✓</span>
+                  <span>{profile.hero.verifiedBadge} · Albukhary International University (Dean’s List)</span>
+                </div>
+              </div>
+
+              {/* Right Column: Profile Photo + Live Signal Telemetry Console */}
+              <div className="hero-visual-col reveal">
+                <ProfilePhoto src="/profile-photo.jpeg" alt={`${profile.name} — ${profile.title}`} />
+
+                <GlassCard className="hero-signal-console" aria-label="Engineer live signal console">
+                  <div className="console-titlebar">
+                    <div className="console-dots" aria-hidden="true">
+                      <span className="dot red" />
+                      <span className="dot yellow" />
+                      <span className="dot green" />
+                    </div>
+                    <span className="console-kicker-text">{profile.ui.consoleKicker}</span>
+                  </div>
+
+                  <div className="console-rows">
+                    {profile.ui.consoleRows.map((row) => (
+                      <div key={row.term} className="console-row">
+                        <span className="console-term">{row.term}:</span>
+                        <span className="console-detail">{row.detail}</span>
+                      </div>
+                    ))}
+                  </div>
+                </GlassCard>
+              </div>
+            </div>
+
+            {/* 4 Hero Telemetry Metrics Grid (Stitch Design Target) */}
+            <div className="hero-telemetry-grid reveal">
+              {profile.proofStats.map((stat, idx) => (
+                <TelemetryStat
+                  key={stat.label}
+                  label={`0${idx + 1} / ${stat.label}`}
+                  value={stat.value}
+                  detail={stat.detail}
+                  highlight={idx === 0}
+                />
+              ))}
             </div>
           </div>
+        </section>
 
-          <div className="hero-right">
-            <ProfilePhoto src="/profile-photo.jpeg" alt={`${profile.name} — ${profile.title}`} />
-            <GlassCard as="aside" className="hero-console" aria-label="Portfolio system summary">
-              <div className="console-bar">
-                <span />
-                <span />
-                <span />
-              </div>
-              <div className="console-body">
-                <p className="console-kicker">{profile.ui.consoleKicker}</p>
-                <h2>{profile.ui.consoleTitle}</h2>
-                <dl>
-                  {profile.ui.consoleRows.map((row) => (
-                    <div key={row.term}>
-                      <dt>{row.term}</dt>
-                      <dd>{row.detail}</dd>
+        {/* ── 3. Live Telemetry Ticker ─────────────────────── */}
+        <TelemetryTicker />
+
+        {/* ── 4. Featured Engineering Projects ─────────────── */}
+        <section id="projects" className="projects-section" aria-label="Featured Engineering Projects">
+          <div className="section-container">
+            <SectionHeading
+              label={profile.sections.projects.label}
+              title={profile.sections.projects.title}
+              text={profile.sections.projects.text}
+              split
+            />
+
+            {/* Filter Tabs */}
+            <div className="project-filter-tabs" role="tablist" aria-label="Project category filters">
+              {filters.map((filter) => {
+                const isActive = activeFilter === filter
+                return (
+                  <button
+                    key={filter}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`filter-tab-btn ${isActive ? 'filter-tab-active' : ''}`}
+                    onClick={() => setActiveFilter(filter)}
+                  >
+                    <span>{filter}</span>
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Projects Grid */}
+            <div className="projects-stream">
+              {visibleProjects.map((project, idx) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  labels={profile.ui}
+                  index={idx}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── 5. Core Technical Capabilities ──────────────── */}
+        <section id="capabilities" className="capabilities-section" aria-label="Core Technical Capabilities">
+          <div className="section-container">
+            <SectionHeading
+              label={profile.sections.stack.label}
+              title={profile.sections.stack.title}
+              text={profile.sections.stack.text}
+              split
+            />
+
+            <div className="capabilities-matrix-grid">
+              {skillGroups.map((group, gIdx) => (
+                <GlassCard key={group.category} className="capability-card reveal">
+                  <div className="capability-card-header">
+                    <span className="capability-matrix-num">0{gIdx + 1}</span>
+                    <div>
+                      <h3 className="capability-category-title">{group.category}</h3>
+                      <span className="capability-spec-label">{group.spec}</span>
                     </div>
+                  </div>
+
+                  <div className="capability-chips-wrap">
+                    {group.items.map((skill) => (
+                      <TagChip key={skill.name} color={skill.color} icon={skill.icon}>
+                        {skill.name}
+                      </TagChip>
+                    ))}
+                  </div>
+                </GlassCard>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── 6. Audited Certifications ────────────────────── */}
+        <section id="certificates" className="certificates-section" aria-label="Audited Certifications">
+          <div className="section-container">
+            <SectionHeading
+              label={profile.sections.certificates.label}
+              title={profile.sections.certificates.title}
+              text={profile.sections.certificates.text}
+              split
+            />
+
+            {/* Category Filter */}
+            <div className="cert-filter-tabs" role="tablist" aria-label="Certificate category filters">
+              {certificateCategories.map((cat) => {
+                const isActive = activeCertCategory === cat
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`cert-tab-btn ${isActive ? 'cert-tab-active' : ''}`}
+                    onClick={() => setActiveCertCategory(cat)}
+                  >
+                    <span>{cat}</span>
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className="certificates-grid">
+              {visibleCertificates.map((cert, index) => (
+                <CertificateCard
+                  key={cert.id}
+                  certificate={cert}
+                  index={index}
+                  onOpenModal={(c) => setSelectedCertModal(c)}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── 7. Experience, Education & Leadership ───────── */}
+        <section id="about" className="experience-education-section" aria-label="Experience and Education">
+          <div className="section-container">
+            <SectionHeading
+              label={profile.sections.about.label}
+              title={profile.sections.about.title}
+              split
+            />
+
+            <div className="experience-education-grid">
+              {/* Education Card */}
+              <GlassCard elevated className="ee-card education-card reveal">
+                <div className="ee-card-header">
+                  <span className="ee-icon-badge" aria-hidden="true">🎓</span>
+                  <div>
+                    <span className="ee-card-kicker">ACADEMIC EXCELLENCE</span>
+                    <h3 className="ee-card-title">{profile.education.degree}</h3>
+                    <p className="ee-institution">{profile.education.institution}</p>
+                  </div>
+                </div>
+
+                <div className="ee-highlights-strip">
+                  <div className="ee-highlight-item">
+                    <span className="ee-highlight-val">{profile.education.cgpa}</span>
+                    <span className="ee-highlight-lbl">CGPA Standing</span>
+                  </div>
+                  <div className="ee-highlight-item">
+                    <span className="ee-highlight-val">Dean’s List</span>
+                    <span className="ee-highlight-lbl">Academic Honors</span>
+                  </div>
+                  <div className="ee-highlight-item">
+                    <span className="ee-highlight-val">{profile.education.period}</span>
+                    <span className="ee-highlight-lbl">Study Period</span>
+                  </div>
+                </div>
+
+                <div className="ee-coursework-box">
+                  <span className="box-label">&gt; RELEVANT CORE COURSEWORK</span>
+                  <div className="coursework-chips">
+                    {profile.education.coursework.map((c) => (
+                      <span key={c} className="coursework-chip">{c}</span>
+                    ))}
+                  </div>
+                </div>
+              </GlassCard>
+
+              {/* Enterprise Experience Card */}
+              <GlassCard elevated className="ee-card experience-card reveal">
+                <div className="ee-card-header">
+                  <span className="ee-icon-badge" aria-hidden="true">🏢</span>
+                  <div>
+                    <span className="ee-card-kicker">ENTERPRISE PRODUCTION EXPERIENCE</span>
+                    <h3 className="ee-card-title">{profile.experience.role}</h3>
+                    <p className="ee-institution">{profile.experience.company} · {profile.experience.location}</p>
+                    <span className="ee-period-tag">{profile.experience.period}</span>
+                  </div>
+                </div>
+
+                <p className="ee-summary-text">{profile.experience.summary}</p>
+
+                <ul className="ee-bullets-list">
+                  {profile.experience.bullets.map((bullet, idx) => (
+                    <li key={idx}>
+                      <span className="bullet-arrow" aria-hidden="true">▸</span>
+                      <span>{bullet}</span>
+                    </li>
                   ))}
-                </dl>
+                </ul>
+              </GlassCard>
+
+              {/* Leadership Card */}
+              <GlassCard className="ee-card leadership-card reveal">
+                <div className="ee-card-header">
+                  <span className="ee-icon-badge" aria-hidden="true">👥</span>
+                  <div>
+                    <span className="ee-card-kicker">LEADERSHIP & COMMUNITY IMPACT</span>
+                    <h3 className="ee-card-title">{profile.leadership.role}</h3>
+                    <p className="ee-institution">{profile.leadership.organization} · {profile.leadership.location}</p>
+                    <span className="ee-period-tag">{profile.leadership.period}</span>
+                  </div>
+                </div>
+
+                <ul className="ee-bullets-list">
+                  {profile.leadership.bullets.map((bullet, idx) => (
+                    <li key={idx}>
+                      <span className="bullet-arrow" aria-hidden="true">▸</span>
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </GlassCard>
+            </div>
+
+            {/* GitHub Stats */}
+            <div className="github-stats-wrapper reveal">
+              <GitHubStats
+                src={githubStatsUrl}
+                alt={profile.ui.githubStatsAlt}
+                fallbackTitle={profile.ui.githubStatsAlt}
+                fallbackText="Review active commits and repository builds on GitHub."
+                githubUrl={profile.github}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* ── 8. Call To Action & Recruiter Contact ─────────── */}
+        <section id="contact" className="contact-cta-section" aria-label="Contact and Recruiter Action">
+          <div className="section-container">
+            <GlassCard elevated className="contact-cta-card reveal">
+              <div className="contact-cta-ambient" aria-hidden="true" />
+
+              <div className="contact-cta-status">
+                <span className="status-radar-beacon" aria-hidden="true">
+                  <span className="radar-ping" />
+                  <span className="radar-core" />
+                </span>
+                <span>OPEN TO FULL-TIME ML & AI ENGINEER ROLES</span>
+              </div>
+
+              <h2 className="contact-cta-headline">
+                Open to full-time ML / AI Engineer roles, <br className="break-desktop" />
+                <span className="hero-cyan-gradient">remote or on-site.</span>
+              </h2>
+
+              <p className="contact-cta-subtitle">
+                Let’s build reliable, production-ready AI agent systems together. Whether you are scaling an autonomous agent platform or need an experienced ML engineer for generative AI products. Based in Kuala Lumpur, Malaysia · Open to remote or on-site roles, Malaysia or global relocation.
+              </p>
+
+              {/* Action Buttons */}
+              <div className="contact-cta-actions">
+                <button
+                  type="button"
+                  className="btn-stitch-primary lg"
+                  onClick={handleCopyEmail}
+                >
+                  <MailIcon />
+                  <span>{copyStatus === 'copied' ? 'Email Copied to Clipboard!' : `Email Me: ${profile.email}`}</span>
+                </button>
+
+                <a
+                  href={`tel:${profile.phone.replace(/[^0-9+]/g, '')}`}
+                  className="btn-stitch-secondary lg"
+                >
+                  <PhoneIcon />
+                  <span>Direct / WhatsApp: {profile.phone}</span>
+                </a>
+
+                <a
+                  href={profile.resumePath}
+                  download="Bashar_Ibrahem_MLEngineer.pdf"
+                  className="btn-stitch-ghost lg"
+                >
+                  <DownloadIcon />
+                  <span>Download Verified Resume (PDF)</span>
+                </a>
+              </div>
+
+              {/* Social Channels */}
+              <div className="contact-social-pills">
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-pill"
+                >
+                  <LinkedInIcon />
+                  <span>LinkedIn Profile</span>
+                </a>
+
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-pill"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                  </svg>
+                  <span>GitHub (Bashar-ml-en)</span>
+                </a>
               </div>
             </GlassCard>
           </div>
         </section>
-
-        {/* Proof Stats */}
-        <section className="proof-strip reveal" aria-label="Portfolio proof metrics">
-          {profile.proofStats.map((stat, index) => (
-            <article key={stat.label} style={{ '--stagger': `${index * 60}ms` }}>
-              <AnimatedCounter value={stat.numeric} suffix={stat.suffix || ''} />
-              <span>{stat.label}</span>
-            </article>
-          ))}
-        </section>
-
-        {/* Championship Hackathons & Operating Workflows */}
-        <section className="section-panel hackathons-section reveal" id="hackathons" aria-labelledby="hackathons-title">
-          <SectionHeading
-            split
-            label={profile.sections.hackathons.label}
-            title={profile.sections.hackathons.title}
-            text={profile.sections.hackathons.text}
-          />
-          <div className="hackathons-grid" aria-live="polite">
-            {hackathons.map((hackathon, index) => (
-              <HackathonCard hackathon={hackathon} index={index} key={hackathon.id} />
-            ))}
-          </div>
-        </section>
-
-        {/* Projects (Recruiter-First: Immediate high-value proof) */}
-        <section className="section-panel projects-section reveal" id="projects" aria-labelledby="projects-title">
-          <SectionHeading
-            split
-            label={profile.sections.projects.label}
-            title={profile.sections.projects.title}
-            text={profile.sections.projects.text}
-          />
-          <div className="filter-row" aria-label="Project category filters">
-            {filters.map((filter) => (
-              <button
-                className={filter === activeFilter ? 'filter-button active' : 'filter-button'}
-                key={filter}
-                type="button"
-                aria-pressed={filter === activeFilter}
-                onClick={() => setActiveFilter(filter)}
-              >
-                {filter}
-              </button>
-            ))}
-          </div>
-          <div className="project-grid" aria-live="polite">
-            {visibleProjects.map((project, index) => (
-              <ProjectCard project={project} labels={profile.ui} index={index} key={project.repo} />
-            ))}
-          </div>
-        </section>
-
-        {/* Stack */}
-        <section className="section-panel stack-section reveal" id="stack" aria-labelledby="stack-title">
-          <SectionHeading
-            split
-            label={profile.sections.stack.label}
-            title={profile.sections.stack.title}
-            text={profile.sections.stack.text}
-          />
-          <div className="skill-groups" aria-label="Grouped technical skills">
-            {skillGroups.map((group, groupIndex) => (
-              <GlassCard as="article" className="skill-group" key={group.category} style={{ '--stagger': `${groupIndex * 60}ms` }}>
-                <h3>{group.category}</h3>
-                <div className="badge-row">
-                  {group.items.map((item, itemIndex) => (
-                    <span
-                      className="skill-badge"
-                      style={{
-                        '--stagger': `${itemIndex * 60}ms`,
-                        '--brand-color': item.color,
-                      }}
-                      key={item.name}
-                    >
-                      <span className="skill-icon" aria-hidden="true">{item.icon}</span>
-                      <span>{item.name}</span>
-                    </span>
-                  ))}
-                </div>
-              </GlassCard>
-            ))}
-          </div>
-        </section>
-
-        {/* Systems & Engineering Capabilities */}
-        <section className="section-panel systems-section reveal" id="systems" aria-labelledby="systems-title">
-          <SectionHeading label={profile.sections.systems.label} title={profile.sections.systems.title} />
-          <PipelineMotif compact className="section-divider-motif" />
-          <div className="capability-grid">
-            {profile.capabilities.map((capability, index) => (
-              <GlassCard as="article" className="capability-card" key={capability.title} style={{ '--stagger': `${index * 60}ms` }}>
-                <span className="capability-icon">{capability.icon}</span>
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <h3>{capability.title}</h3>
-                <p>{capability.text}</p>
-              </GlassCard>
-            ))}
-          </div>
-        </section>
-
-        {/* Certificates */}
-        <section className="section-panel certificates-section reveal" id="certificates" aria-labelledby="certificates-title">
-          <SectionHeading
-            split
-            label={profile.sections.certificates.label}
-            title={profile.sections.certificates.title}
-            text={profile.sections.certificates.text}
-          />
-          <div className="filter-row" aria-label="Certificate category filters">
-            {certificateCategories.map((cat) => (
-              <button
-                className={cat === activeCertCategory ? 'filter-button active' : 'filter-button'}
-                key={cat}
-                type="button"
-                aria-pressed={cat === activeCertCategory}
-                onClick={() => setActiveCertCategory(cat)}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-          <div className="certificates-grid" aria-live="polite">
-            {visibleCertificates.map((cert, index) => (
-              <CertificateCard
-                certificate={cert}
-                onOpenModal={setSelectedCertModal}
-                index={index}
-                key={cert.id}
-              />
-            ))}
-          </div>
-        </section>
-
-        {selectedCertModal && (
-          <CertificateModal
-            certificate={selectedCertModal}
-            onClose={() => setSelectedCertModal(null)}
-          />
-        )}
-
-        {/* About & GitHub Live Stats */}
-        <section className="section-panel about-section reveal" id="about" aria-labelledby="about-title">
-          <div className="section-copy">
-            <p className="section-label">{profile.sections.about.label}</p>
-            <h2 id="about-title">{profile.sections.about.title}</h2>
-            <p>{profile.bio}</p>
-          </div>
-          <GitHubStats
-            src={githubStatsUrl}
-            alt={profile.ui.githubStatsAlt}
-            fallbackTitle={profile.ui.githubStatsFallbackTitle}
-            fallbackText={profile.ui.githubStatsFallbackText}
-          />
-        </section>
-
-        {/* Contact */}
-        <section className="contact-section reveal" id="contact" aria-labelledby="contact-title">
-          <div>
-            <p className="section-label">{profile.sections.contact.label}</p>
-            <h2 id="contact-title">{profile.sections.contact.title}</h2>
-            <p>{profile.sections.contact.text}</p>
-          </div>
-
-          <GlassCard className="contact-card" aria-label="Contact details">
-            <div className="contact-card-header">
-              <div className="contact-photo-ring">
-                <img src="/profile-photo.jpeg" alt={`${profile.name} — ${profile.title}`} className="contact-photo" width="100" height="100" loading="lazy" decoding="async" />
-              </div>
-              <div className="contact-card-identity">
-                <h3>{profile.name}</h3>
-                <p>{profile.title}</p>
-              </div>
-            </div>
-
-            <dl className="contact-details-list">
-              <div className="contact-item-row">
-                <dt>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M22 7l-10 7L2 7" /></svg>
-                  EMAIL
-                </dt>
-                <dd>
-                  <a href={`mailto:${profile.email}`}>{profile.email}</a>
-                  <button
-                    type="button"
-                    className="copy-btn"
-                    title="Copy Email"
-                    aria-label="Copy Email to clipboard"
-                    onClick={() => {
-                      navigator.clipboard?.writeText(profile.email)
-                      setCopyStatus('email')
-                      setTimeout(() => setCopyStatus(null), 2000)
-                    }}
-                  >
-                    {copyStatus === 'email' ? '✓ Copied' : '📋 Copy'}
-                  </button>
-                </dd>
-              </div>
-              <div className="contact-item-row">
-                <dt>
-                  <PhoneIcon />
-                  PHONE
-                </dt>
-                <dd>
-                  <a href={`tel:${profile.phone}`}>{profile.phone}</a>
-                  <button
-                    type="button"
-                    className="copy-btn"
-                    title="Copy Phone"
-                    aria-label="Copy Phone number to clipboard"
-                    onClick={() => {
-                      navigator.clipboard?.writeText(profile.phone)
-                      setCopyStatus('phone')
-                      setTimeout(() => setCopyStatus(null), 2000)
-                    }}
-                  >
-                    {copyStatus === 'phone' ? '✓ Copied' : '📋 Copy'}
-                  </button>
-                </dd>
-              </div>
-              <div>
-                <dt>
-                  <LinkedInIcon />
-                  LINKEDIN
-                </dt>
-                <dd><a href={profile.linkedin} target="_blank" rel="noreferrer">bashar-ibrahem</a></dd>
-              </div>
-              <div>
-                <dt>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" /></svg>
-                  GITHUB
-                </dt>
-                <dd><a href={profile.github} target="_blank" rel="noreferrer">Bashar-ml-en</a></dd>
-              </div>
-              <div>
-                <dt>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" /></svg>
-                  LOCATION
-                </dt>
-                <dd>{profile.location}</dd>
-              </div>
-              <div className="contact-status-row">
-                <dt>
-                  <span className="status-dot" aria-hidden="true" />
-                  STATUS
-                </dt>
-                <dd>Open to Opportunities</dd>
-              </div>
-            </dl>
-
-            <div className="contact-card-actions">
-              <Button href={profile.resumePath} download variant="primary" className="resume-btn">
-                <DownloadIcon /> <span style={{ marginLeft: 8 }}>Download Resume</span>
-              </Button>
-              <Button href={`mailto:${profile.email}`} variant="ghost">
-                Hire Me
-              </Button>
-            </div>
-          </GlassCard>
-        </section>
       </main>
 
-      {/* ─── Footer ─── */}
-      <footer className="site-footer">
-        <p>{profile.ui.footer}</p>
-        <nav aria-label="Footer navigation">
-          {profile.nav.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
-            </a>
-          ))}
-        </nav>
-        <div className="footer-social">
-          <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-            <LinkedInIcon />
-          </a>
-          <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-            </svg>
-          </a>
+      {/* ── 9. Footer ────────────────────────────────────── */}
+      <footer className="footer-bar" role="contentinfo">
+        <div className="footer-container">
+          <div className="footer-brand">
+            <span className="footer-brand-title">BASHAR IBRAHEM</span>
+            <span className="footer-brand-subtitle">AUTONOMOUS NEURAL ENGINEERING · KUALA LUMPUR, MALAYSIA</span>
+          </div>
+
+          <div className="footer-links">
+            <a href="#hero">Back to Top ↑</a>
+            <a href={profile.resumePath} download="Bashar_Ibrahem_MLEngineer.pdf">Download Resume</a>
+            <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
+
+        <div className="footer-bottom-note">
+          <p>{profile.ui.footer}</p>
         </div>
       </footer>
 
-      <BackToTop />
-    </>
+      {/* Certificate Modal */}
+      {selectedCertModal && (
+        <CertificateModal
+          certificate={selectedCertModal}
+          onClose={() => setSelectedCertModal(null)}
+        />
+      )}
+    </div>
   )
 }
-
-export default App

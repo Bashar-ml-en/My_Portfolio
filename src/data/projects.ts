@@ -1,37 +1,60 @@
 export type ProjectMetric = {
   label: string
-  value: number
+  value: string | number
   suffix?: string
 }
 
 export type Project = {
+  id: string
   title: string
   repo: string
+  repoUrl?: string
   liveDemo?: string
   description: string
   details: string
+  badge: string
   tech: string[]
   metrics?: ProjectMetric[]
   category: string
   filter: string
   flagship?: boolean
-  status: 'COMPLETED PRODUCTION SYSTEM' | 'COMPLETED ML PIPELINE' | 'COMPLETED TIME SERIES MODEL' | 'COMPLETED FINTECH MODEL' | 'COMPLETED FULL-STACK APP'
+  image?: string
+  imageCaption?: string
+  problemStatement?: string
+  approachStatement?: string
+  resultStatement?: string
   features: string[]
   architecture?: string
 }
 
-export const filters = ['All', 'AI Agents & LLMs', 'Full-Stack ML', 'Classification', 'NLP', 'Time Series', 'FinTech', 'Web App']
+export const filters = [
+  'All',
+  'Autonomous AI Agents',
+  'Production ML & Data',
+  'Hackathon Builds',
+]
 
 export const projects: Project[] = [
   {
+    id: 'autoguard-ai',
     title: 'AutoGuard AI — Autonomous AI Red-Teaming & Prompt Hardening Agent',
     repo: 'Auto_Guard_AI_Agent',
+    repoUrl: 'https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent',
     liveDemo: 'https://autoguard-ai-agent.vercel.app',
-    status: 'COMPLETED PRODUCTION SYSTEM',
+    badge: 'GOOGLE AGENTIC HACKATHON BUILD',
+    category: 'Autonomous AI Agents & SecOps',
+    filter: 'Autonomous AI Agents',
+    flagship: true,
     description:
-      'Autonomous SecOps Taskmaster agent built for the Google All Things Agentic Hackathon. Features a 6-stage DAG state machine that red-teams LLMs, executes parallel sandboxed probing with Gemini 3.7 Flash, and self-heals system prompts via evolutionary Model Armor.',
+      'Autonomous SecOps Taskmaster agent engineered for the Google All Things Agentic Hackathon. Features a 6-stage DAG state machine that red-teams LLMs, executes parallel sandboxed probing with Gemini 3.7 Flash, and self-heals system prompts via evolutionary Model Armor.',
     details:
-      'Engineered an enterprise DevSecOps toolchain combining a reactive web console, standalone developer CLI, and native GitHub Action. Automatically synthesizes 50+ adversarial attack vectors mapped to OWASP LLM Top 10 standards, boosting safety resilience from 28.4% to 98.6% (Grade A+) with 100% automated test coverage.',
+      'Engineered an enterprise DevSecOps toolchain combining a reactive web console, standalone developer CLI, and native GitHub Action. Automatically synthesizes 50+ adversarial attack vectors mapped directly to OWASP LLM Top 10 standards, lifting safety resilience from 28.4% to 98.6% (Grade A+) with 100% automated test coverage (14/14 tests passing).',
+    problemStatement:
+      'Deploying LLMs in production exposes systems to prompt injection, delimiter escapes, and PII leaks. Manual red-teaming takes weeks and creates security regressions.',
+    approachStatement:
+      'Automated 6-stage DAG state machine running non-blocking async probe batches with Gemini 3.7 Flash, dual-gate LLM judge scoring, and evolutionary prompt mutation.',
+    resultStatement:
+      'Lifts resilience from 28.4% to 98.6% (Grade A+), eliminates human bottlenecks with <30s execution speed, and packages hardened microservices for Google Cloud Run.',
     tech: [
       'Python',
       'Google Gemini 3.7 Flash',
@@ -45,202 +68,206 @@ export const projects: Project[] = [
       'OWASP LLM Top 10'
     ],
     metrics: [
-      { label: 'Safety Resilience', value: 98.6, suffix: '%' },
-      { label: 'Vulnerability Delta', value: 70.2, suffix: '%+' },
-      { label: 'Automated Tests', value: 100, suffix: '%' },
-      { label: 'Audit Speed', value: 30, suffix: 's' }
+      { label: 'Safety Resilience', value: '28.4% → 98.6%' },
+      { label: 'Vulnerability Delta', value: '+70.2%' },
+      { label: 'Automated Tests', value: '14/14 (100%)' },
+      { label: 'Execution Speed', value: '<30s' }
     ],
-    category: 'Autonomous AI Agents & SecOps',
-    filter: 'AI Agents & LLMs',
-    flagship: true,
     features: [
-      '⚡ Autonomous 6-Stage DAG Execution Graph with Google 4-color laser sweeps',
+      '⚡ Autonomous 6-Stage DAG Execution Graph with Google laser sweep streaming',
       '💥 Live Red-Team vs Model Armor Combat Duel Arena with measured confidence',
-      '📜 Real Git-Style Prompt Diff Viewer displaying redlined deletions (-3) and green additions (+12)',
-      '🤖 Native CI/CD GitHub Action (action.yml) & Standalone CLI (python -m backend.app.cli audit)',
-      '🏷️ OWASP LLM Top 10 (2025 Standard) threat vector synthesis and automated clearance passport'
+      '📜 Real Git-Style Prompt Diff Viewer tracking redlined deletions (-3) and additions (+12)',
+      '🤖 Native CI/CD GitHub Action (action.yml) & CLI (python -m backend.app.cli audit)',
+      '🏷️ OWASP LLM Top 10 automated threat vector synthesis and clearance passport'
     ],
-    architecture: 'Client Console / GitHub Action ──> FastAPI DAG Engine ──> Gemini 3.7 Flash Red-Team ──> Evolutionary Prompt Optimizer ──> Google Cloud Run'
+    architecture:
+      'Client Console / CLI / GitHub Action ──> FastAPI DAG Engine ──> Gemini 3.7 Flash Red-Team ──> Evolutionary Prompt Optimizer ──> Google Cloud Run & Firestore'
   },
   {
+    id: 'smartflow-one',
+    title: 'SmartFlow One — AI-Powered Financial Document Intelligence',
+    repo: 'ai-powered-financial-report-analysis',
+    repoUrl: 'https://github.com/vaiyud/ai-powered-financial-report-analysis',
+    liveDemo: 'https://ai-powered-financial-report-analysi.vercel.app',
+    badge: 'EXPERIAN HACKATHON BUILD',
+    category: 'Enterprise AI & Privacy Ops',
+    filter: 'Hackathon Builds',
+    image: '/hackathons/smartflow-experian-devleague.jpg',
+    imageCaption: 'DevLeague 2026 Hackathon Team — Experian AI Financial Document Intelligence (TalentLabs)',
+    description:
+      'Enterprise financial document intelligence platform engineered for the Experian Digital Transformation Hackathon. Scrubs PII for 100% PDPA compliance before indexing and synthesizing CFO-level executive insights.',
+    details:
+      'Ingests multi-format financial reports (PDF, XLSX, CSV), detects and scrubs NRICs and payment details client-side, creates dense semantic embeddings with FAISS vector indices, and synthesizes risk matrices with Gemini 2.5 Flash and Web Speech audio narration.',
+    tech: [
+      'Next.js',
+      'React',
+      'Google Gemini 2.5 Flash',
+      'FAISS Vector Index',
+      'Supabase Auth',
+      'Recharts',
+      'Tailwind CSS',
+      'Web Speech API'
+    ],
+    metrics: [
+      { label: 'PII Protection', value: '100% PDPA' },
+      { label: 'Analysis Turnaround', value: '<15s' },
+      { label: 'Doc Formats', value: 'PDF / XLSX / CSV' },
+      { label: 'Audio Briefing', value: '~30s Voice' }
+    ],
+    features: [
+      '🛡️ Zero-PII Leakage Engine with partial masking preserving audit provenance',
+      '📈 Deterministic Financial Metrics (Revenue, Opex, Net Profit, Cash Flow)',
+      '📑 Page-level citation linking for audit compliance and source grounding',
+      '🎙️ Instant Web Speech API audio executive briefing narrated in ~30 seconds'
+    ],
+    architecture:
+      'Document Drag & Drop ──> Regex PII Masking (PDPA) ──> FAISS Vector Index ──> Gemini 2.5 Flash ──> Risk Severity Matrix ──> Voice Briefing'
+  },
+  {
+    id: 'raintoday-ml',
     title: 'Malaysian Hourly Rain Prediction System',
     repo: 'RainToday-Prediction',
+    repoUrl: 'https://github.com/Bashar-ml-en/RainToday-Prediction',
     liveDemo: 'https://rain-today-prediction.vercel.app',
-    status: 'COMPLETED PRODUCTION SYSTEM',
+    badge: 'PRODUCTION ML PIPELINE',
+    category: 'Full-Stack Machine Learning',
+    filter: 'Production ML & Data',
     description:
-      'Production-grade hourly rainfall forecasting system for 7 Malaysian cities with a Random Forest ML pipeline, FastAPI backend, SQLite caching, Pandera validation, and React + Vite dashboard.',
+      'Production-grade hourly rainfall forecasting system for 7 Malaysian cities powered by a leakage-safe Scikit-Learn ColumnTransformer pipeline, Random Forest model, FastAPI backend, and React + Vite dashboard.',
     details:
-      'This flagship system demonstrates an end-to-end ML product path: climate data ingestion, validation, model training, service delivery, caching, and a polished probability-timeline dashboard for practical review.',
-    tech: ['Python', 'Scikit-Learn', 'FastAPI', 'React', 'Vite', 'SQLite', 'Pandera', 'MLflow', 'Open-Meteo API'],
-    metrics: [
-      { label: 'F1-Score', value: 77.23, suffix: '%' },
-      { label: 'Accuracy', value: 83.15, suffix: '%' },
-      { label: 'ROC-AUC', value: 88.33, suffix: '%' },
+      'Demonstrates an end-to-end production ML lifecycle: automated Open-Meteo climate data ingestion, Pandera boundary quality gates, leakage-safe feature engineering, cross-validated model evaluation (83% precision, 88.33% ROC-AUC), and 60-minute SQLite caching.',
+    tech: [
+      'Python',
+      'Scikit-Learn',
+      'FastAPI',
+      'React',
+      'Vite',
+      'SQLite',
+      'Pandera',
+      'MLflow',
+      'Open-Meteo API'
     ],
-    category: 'Full-Stack ML System',
-    filter: 'Full-Stack ML',
-    flagship: true,
+    metrics: [
+      { label: 'Model Precision', value: '83%' },
+      { label: 'ROC-AUC Score', value: '88.33%' },
+      { label: 'Model Recall', value: '74%' },
+      { label: 'Cities Monitored', value: '7 Malaysian Hubs' }
+    ],
     features: [
       '⚡ Real-Time Hourly Rainfall Probability for 7 Malaysian Cities',
       '🛠️ Modular FastAPI REST Backend Service with Uvicorn worker pool',
-      '🔒 Pandera Quality Control Layer enforcing tropical climate boundary bounds',
-      '💾 60-Minute SQLite Prediction Caching avoiding external weather API rate-limits',
+      '🔒 Pandera Quality Control Layer enforcing strict boundary values',
+      '💾 60-Minute SQLite Prediction Caching preventing external API rate limits',
       '🎨 React + Vite Glassmorphic Dashboard with SVG Probability Timelines'
     ],
-    architecture: 'Client Dashboard (React/Vite) ──> FastAPI Service ──> Pandera Quality Gate ──> Random Forest ML Model ──> SQLite Cache'
+    architecture:
+      'Client Dashboard (React/Vite) ──> FastAPI Service ──> Pandera Quality Gate ──> Random Forest ML Model ──> SQLite Cache'
   },
   {
-    title: 'Iris-Diabetes AI Diagnostic System',
-    repo: 'Iris-Diabetes-AI-system-',
-    status: 'COMPLETED ML PIPELINE',
+    id: 'rakyatos',
+    title: 'RakyatOS — Grounded Civic & Anti-Scam Intelligence OS',
+    repo: 'rakyatos',
+    repoUrl: 'https://github.com/rekthackathon/rakyatos',
+    liveDemo: 'https://rakyatos.vercel.app',
+    badge: 'MICROSOFT REKTHACKATHON BUILD',
+    category: 'Civic AI Infrastructure & Fraud Defense',
+    filter: 'Hackathon Builds',
+    image: '/hackathons/rakyatos-microsoft-rekthackathon.png',
+    imageCaption: 'RektHackathon 2026 Team at Microsoft — RakyatOS Grounded Civic AI & Anti-Scam Platform (Claw Collective)',
     description:
-      'Two-stage medical AI pipeline with binary classification for diabetes presence and regression for exact blood sugar level, designed for real-time health tracking.',
+      'Grounded bilingual civic intelligence layer helping citizens safely navigate Malaysian government services while proactively screening SMS and impersonation scams against official fraud registries.',
     details:
-      'The project shows applied supervised learning across classification and regression tasks, with healthcare-style input reasoning and a practical diagnostic workflow concept.',
-    tech: ['Python', 'Scikit-Learn', 'Pandas', 'NumPy', 'Jupyter'],
+      'Engineered for RektHackathon 2026 at Microsoft. Integrates ScamShield pre-screening cross-referencing PDRM Semak Mule and NSRC 997, backed by strict anti-hallucination hard gates requiring verified citations.',
+    tech: [
+      'Python',
+      'FastAPI',
+      'Qwen LLM',
+      'Vector Store',
+      'React',
+      'Tailwind CSS',
+      'PDRM Semak Mule API'
+    ],
     metrics: [
-      { label: 'Accuracy', value: 94.5, suffix: '%' },
-      { label: 'F1-Score', value: 92.1, suffix: '%' },
+      { label: 'Scam Interception', value: 'Pre-Attack' },
+      { label: 'Source Grounding', value: '100% Official' },
+      { label: 'Hallucinations', value: '0% (Hard Gate)' },
+      { label: 'Languages', value: 'Bilingual (BM/EN)' }
     ],
-    category: 'Healthcare ML',
-    filter: 'Classification',
     features: [
-      '🩺 Two-Stage Supervised Medical Pipeline (Binary Classification + Regression)',
-      '🩸 Simultaneous Diabetes Presence Detection & Fasting Blood Glucose Estimation',
-      '📊 Clinical Feature Correlation Analysis (Glucose, BMI, Age, Blood Pressure)',
-      '🎯 Hyperparameter-Tuned Supervised Ensemble Model Evaluation'
+      '🛡️ Proactive ScamShield Screening cross-checking PDRM Semak Mule & NSRC 997',
+      '📚 Anti-Hallucination Hard Rules enforcing 100% verified official citation links',
+      '🇲🇾 Native Bilingual Processing in Bahasa Melayu and English',
+      '⏱️ 90-Day Recency Tagging ensuring government policies remain current'
     ],
-    architecture: 'Patient Clinical Input ──> Feature Normalization ──> Stage 1: Diabetes Classifier ──> Stage 2: Blood Sugar Regressor'
+    architecture:
+      'User Situation (BM/EN) ──> ScamShield Threat Filter ──> Official Sources Registry ──> Anti-Hallucination Gate ──> Grounded Action Plan'
   },
   {
-    title: 'Amazon Sentiment Analysis',
-    repo: 'Amazon-Sentiment-Analysis-',
-    status: 'COMPLETED ML PIPELINE',
+    id: 'ksis-teaps',
+    title: 'KSIS-TEAPS: AI-Powered Institutional Data Platform',
+    repo: 'Final-Year-Capstone',
+    badge: '6-MONTH PRODUCTION CAPSTONE',
+    category: 'Enterprise Data Platform & NLP',
+    filter: 'Production ML & Data',
     description:
-      'NLP pipeline using TF-IDF vectorization and LinearSVC to classify Amazon consumer reviews with text cleaning and class balancing for market insights.',
+      '6-Month production final year capstone AI data platform integrating a DistilBERT transformer microservice for real-time sentiment analysis and noun-chunk extraction on unstructured educator feedback text.',
     details:
-      'This project proves practical NLP fundamentals: text cleaning, vectorization, class balancing, and sentiment classification with a strong linear model.',
-    tech: ['Python', 'Scikit-Learn', 'TF-IDF', 'LinearSVC', 'NLP'],
+      'Engineered an enterprise data architecture featuring a weighted KPI scoring engine with immutable audit logging, a formal dispute-recalibration state machine, event-driven WebSocket broadcasting, geofenced attendance tracking, and deterministic RBAC with OAuth authentication.',
+    tech: [
+      'Python',
+      'DistilBERT (Transformers)',
+      'FastAPI',
+      'WebSocket Architecture',
+      'OAuth & RBAC',
+      'React',
+      'PostgreSQL',
+      'Docker'
+    ],
     metrics: [
-      { label: 'Accuracy', value: 89.4, suffix: '%' },
-      { label: 'F1-Score', value: 88.8, suffix: '%' },
+      { label: 'Build Duration', value: '6 Months' },
+      { label: 'NLP Engine', value: 'DistilBERT Transformer' },
+      { label: 'Audit Logging', value: '100% Immutable' },
+      { label: 'Architecture', value: 'Event-Driven WebSocket' }
     ],
-    category: 'NLP & Text Analytics',
-    filter: 'NLP',
     features: [
-      '💬 Consumer Review Text Preprocessing, Lowercasing & Stop-Word Filtering',
-      '🔤 TF-IDF Vectorization for High-Dimensional Sparse Text Representations',
-      '⚡ LinearSVC Classifier Optimized for Fast Sentiment Binary Decisions',
-      '⚖️ Balanced Sentiment Precision & Recall Metrics Evaluation'
+      '🧠 DistilBERT Transformer Microservice for real-time sentiment & keyword extraction',
+      '⚖️ Weighted KPI Scoring Engine with dispute-recalibration state machine',
+      '📡 Event-Driven WebSocket Architecture with geofenced attendance streams',
+      '🔒 Deterministic RBAC with OAuth authentication enforcing data access governance'
     ],
-    architecture: 'Raw Review Text ──> Regex Cleaning ──> TF-IDF Vectorizer ──> LinearSVC Classifier ──> Sentiment Verdict'
+    architecture:
+      'Unstructured Feedback ──> DistilBERT Transformer ──> KPI Scoring Engine ──> WebSocket Broadcaster ──> Audit Ledger'
   },
   {
-    title: 'Credit Scoring Classification Model',
-    repo: 'CodeAlpha_Credit_Scoring.Classification-model',
-    status: 'COMPLETED FINTECH MODEL',
+    id: 'predictive-maintenance',
+    title: 'Predictive Maintenance & Automated Anomaly Detection',
+    repo: 'Predictive-Maintenance-ML',
+    badge: 'ML PIPELINE BUILD',
+    category: 'Industrial IoT & Anomaly Detection',
+    filter: 'Production ML & Data',
     description:
-      'FinTech credit scoring model classifying credit risk as good or bad after evaluating Logistic Regression, Decision Tree, and Random Forest.',
+      'End-to-end ML data pipeline for system performance monitoring, replacing reactive manual inspection with automated, always-on anomaly detection at 83% precision.',
     details:
-      'The project demonstrates model comparison in a FinTech risk context, including an honest reported Logistic Regression accuracy result.',
-    tech: ['Python', 'Scikit-Learn', 'Logistic Regression', 'Decision Tree', 'Random Forest'],
+      'Built statistical validation workflows, automated error analysis reporting, and model monitoring dashboards for continuous performance tracking and engineering maintenance handoff.',
+    tech: [
+      'Python',
+      'Scikit-Learn',
+      'Pandas',
+      'NumPy',
+      'Statistical Modeling',
+      'Matplotlib'
+    ],
     metrics: [
-      { label: 'Accuracy', value: 80, suffix: '%' },
-      { label: 'AUC-ROC', value: 84.5, suffix: '%' }
+      { label: 'Anomaly Precision', value: '83%' },
+      { label: 'Monitoring Mode', value: 'Always-On' },
+      { label: 'Inspection Cycle', value: 'Automated' }
     ],
-    category: 'FinTech ML',
-    filter: 'FinTech',
     features: [
-      '💳 Financial Credit Risk Scoring (Good Risk vs Bad Risk Classification)',
-      '⚖️ Model Comparison Suite: Logistic Regression vs Decision Tree vs Random Forest',
-      '🎯 80.0% Reported Classification Accuracy on Test Evaluation Split',
-      '📊 Feature Weight Assessment for Key Applicant Risk Factors'
+      '🔍 Statistical Anomaly Detection across industrial telemetry streams',
+      '📊 Automated Error Classification & Performance Degradation Alerts',
+      '🛠️ Leakage-Safe Cross-Validation & Outlier Detection'
     ],
-    architecture: 'Applicant Data ──> Feature Encoding ──> Model Comparison Suite ──> Risk Score & Classification Verdict'
-  },
-  {
-    title: 'Sales Trend Forecasting Analysis',
-    repo: 'Salse_Trend_Forcasting_Analysis-',
-    status: 'COMPLETED TIME SERIES MODEL',
-    description:
-      'EDA and time-series forecasting using ARIMA on retail sales data to identify seasonal patterns and project future revenue.',
-    details:
-      'This project focuses on exploratory analysis and forecasting logic for retail variables such as venda, estoque, and preco.',
-    tech: ['Python', 'ARIMA', 'Pandas', 'Matplotlib'],
-    metrics: [
-      { label: 'R² Score', value: 0.91 },
-      { label: 'MAPE', value: 4.85, suffix: '%' }
-    ],
-    category: 'Time Series Forecasting',
-    filter: 'Time Series',
-    features: [
-      '📈 Seasonal Trend & Stationarity Decomposition (ACF / PACF Plots)',
-      '🔮 Auto-Regressive Integrated Moving Average (ARIMA) Sales Projections',
-      '🛒 Retail Inventory (Estoque), Sales (Venda), and Pricing Analytics',
-      '📊 Visual Sales Trend Graphs and Monthly Revenue Projections'
-    ],
-    architecture: 'Retail Time Series Data ──> Stationarity Testing (ADF) ──> ARIMA Model Training ──> Revenue Trend Projection'
-  },
-  {
-    title: 'Event Management System',
-    repo: 'event-management-system',
-    status: 'COMPLETED FULL-STACK APP',
-    description: 'A full-stack event management application for organizing, scheduling, and managing events.',
-    details:
-      'This web application shows general product-building range beyond ML, including organizing and managing structured event workflows.',
-    tech: ['Python', 'Django', 'Tailwind CSS', 'SQL'],
-    metrics: [
-      { label: 'REST Endpoints', value: 12 },
-      { label: 'ORM Models', value: 6 }
-    ],
-    category: 'Web Application',
-    filter: 'Web App',
-    features: [
-      '📅 Event Creation, Scheduling, & Category Management Platform',
-      '👤 Dual User Workflows: Event Organizer Admin & Attendee Registration',
-      '🛠️ Django ORM Database Models for Relational Event Management',
-      '🎨 Tailwind CSS Styled Responsive Web Interface'
-    ],
-    architecture: 'Browser Interface (Tailwind) ──> Django App Router ──> Relational Database ORM ──> Event State'
-  },
-  {
-    title: 'Titanic Survival Prediction',
-    repo: 'Taitanic-Survival-Prediction-',
-    status: 'COMPLETED ML PIPELINE',
-    description:
-      'Optimized ML pipeline forecasting passenger survival using Random Forest and Logistic Regression refined via Grid Search cross-validation.',
-    details:
-      'A classic classification problem used to demonstrate feature preparation, baseline comparison, model selection, and cross-validation improvement workflow.',
-    tech: ['Python', 'Scikit-Learn', 'Pandas', 'Grid Search'],
-    metrics: [
-      { label: 'Accuracy', value: 82.54, suffix: '%' },
-      { label: 'CV Score', value: 81.9, suffix: '%' }
-    ],
-    category: 'Classification',
-    filter: 'Classification',
-    features: [
-      '🚢 Passenger Feature Engineering (Title Extraction, Family Size, Fare Bins)',
-      '🔍 Grid Search Cross-Validation for Hyperparameter Fine-Tuning',
-      '📊 Baseline Model vs Optimized Random Forest Performance Benchmark'
-    ]
-  },
-  {
-    title: 'KSIS-TEAPS',
-    repo: 'KSIS-TEAPS',
-    status: 'COMPLETED FULL-STACK APP',
-    description: 'A full-stack TypeScript application system.',
-    details:
-      'This project broadens the portfolio beyond modeling by showing TypeScript application structure and full-stack development familiarity.',
-    tech: ['TypeScript', 'Node.js'],
-    metrics: [
-      { label: 'Type Coverage', value: 100, suffix: '%' },
-      { label: 'App Modules', value: 8 }
-    ],
-    category: 'Full-Stack Application',
-    filter: 'Web App',
-    features: [
-      '🔷 Modular TypeScript Project Architecture',
-      '⚡ Node.js Application Services & Structural Type Definitions'
-    ]
+    architecture:
+      'Telemetry Data Stream ──> Statistical Profiler ──> Anomaly Classifier ──> Maintenance Alert System'
   }
 ]

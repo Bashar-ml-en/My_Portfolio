@@ -11,5 +11,8 @@
     "react": "latest",
     "react-dom": "latest"
   },
+  "engines": {
+    "node": ">=22.x"
+  },
   "devDependencies": {}
 }

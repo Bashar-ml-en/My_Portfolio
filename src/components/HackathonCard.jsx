@@ -21,7 +21,7 @@ export function HackathonCard({ hackathon, index }) {
           <div className="hackathon-card-header">
             <div className="hackathon-badge-group">
               <span className="hackathon-event-badge" style={{ background: hackathon.badgeColor }}>
-                🏆 {hackathon.hackathon}
+                🚀 {hackathon.hackathon}
               </span>
               <span className="hackathon-track-badge">
                 {hackathon.track}

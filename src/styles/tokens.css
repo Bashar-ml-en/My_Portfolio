@@ -1,64 +1,73 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 /* ──────────────────────────────────────────────────────────────
-   Autonomous AI & Machine Learning Engineer Design System Tokens
+   Autonomous Neural Engineering Design System Tokens (Stitch)
+   Tailored for Bashar Ibrahem — AI & Machine Learning Engineer
    ────────────────────────────────────────────────────────────── */
 
 :root {
-  /* Canvas & Elevated Obsidian Surfaces */
-  --bg: #070a12;
-  --bg-elevated: #0d1322;
-  --bg-card: rgba(13, 19, 34, 0.82);
-  --bg-card-hover: rgba(18, 26, 46, 0.95);
+  /* Core Obsidian Canvas & High-Refraction Glass Surfaces */
+  --surface-base: #07080f;             /* Deep cosmic void (no muddy black) */
+  --surface-dim: #12131a;              /* Secondary recessed container */
+  --surface-container: #1e1f27;        /* Tertiary elevated surface */
+  --surface-container-high: #292932;   /* Subtle active interactive states */
+  --surface-glass: rgba(14, 18, 30, 0.75);          /* Refraction layer (Level 1) */
+  --surface-glass-elevated: rgba(20, 26, 44, 0.85); /* Hover / active card (Level 2) */
+  --surface-glass-modal: rgba(10, 14, 26, 0.94);    /* Modal overlay (Level 3) */
 
-  /* Luminous AI Accents */
-  --accent-cyan: #00f0ff;       /* Autonomous agent streaming & interaction */
-  --accent-blue: #38bdf8;       /* Cloud & LLM API endpoints */
-  --accent-indigo: #6366f1;     /* Deep neural networks & DAG pipelines */
-  --accent-violet: #a855f7;     /* Multi-modal synthesis */
-  --accent-green: #10b981;      /* Safety benchmarks & passing tests */
-  --accent-amber: #f59e0b;      /* Time series & ML metrics */
-  --accent-coral: #f43f5e;      /* Red-teaming & vulnerability audits */
+  /* Aliases for legacy component bindings */
+  --bg: var(--surface-base);
+  --bg-elevated: var(--surface-dim);
+  --bg-card: var(--surface-glass);
+  --bg-card-hover: var(--surface-glass-elevated);
 
-  /* Google Hackathon 4-Color Brand Signatures */
-  --google-blue: #4285f4;
-  --google-red: #ea4335;
-  --google-yellow: #fbbc05;
-  --google-green: #34a853;
+  /* Optical Laser Accents */
+  --primary-accent: #00f2fe;           /* High-luminance laser cyan */
+  --secondary-accent: #4facfe;         /* Algorithmic electric blue */
+  --accent-cyan: #00f2fe;
+  --accent-blue: #4facfe;
+  --accent-indigo: #6366f1;
+  --accent-violet: #8b5cf6;
+  --accent-green: #10b981;             /* Safety benchmark & verified status */
+  --accent-amber: #f59e0b;             /* Caution & model convergence telemetry */
+  --accent-coral: #f43f5e;             /* Red-team probe vector synthesis */
 
-  /* Typography Hierarchy (Ultra High Contrast) */
-  --text-primary: #ffffff;
-  --text-secondary: #94a3b8;
-  --text-soft: #e2e8f0;
-  --text-muted: #64748b;
+  /* High-Contrast Typographic Tiers (Surpassing WCAG AAA 7:1) */
+  --text-primary: #f5f7fa;             /* Ultra-crisp headline & primary narrative */
+  --text-secondary: #9aa5b8;           /* Technical descriptions & secondary labels */
+  --text-soft: #e3e1ec;               /* Balanced intermediate reading contrast */
+  --text-muted: #6b778c;              /* Timestamp & tertiary metadata */
+  --text-accent: #00f2fe;              /* Luminous callout tokens */
 
-  /* Glassmorphism & High-Tech Borders */
-  --surface-glass: rgba(13, 19, 34, 0.78);
-  --surface-glass-strong: rgba(18, 26, 46, 0.92);
-  --border-glass: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(0, 240, 255, 0.45);
-  --border-subtle: rgba(255, 255, 255, 0.06);
+  /* Mechanical Hairline Boundaries */
+  --border-glass: rgba(255, 255, 255, 0.08);       /* 1px subtle resting rim */
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-active: rgba(0, 242, 254, 0.4);         /* Focus & active state boundary */
+  --border-glow: rgba(0, 242, 254, 0.25);
+  --border-strong: #00f2fe;
 
-  /* Ambient Glow & Shadow Tokens */
-  --glow-cyan: rgba(0, 240, 255, 0.35);
-  --glow-blue: rgba(56, 189, 248, 0.28);
-  --glow-indigo: rgba(99, 102, 241, 0.32);
-  --glow-green: rgba(16, 185, 129, 0.3);
-  --shadow-panel: 0 20px 60px -10px rgba(0, 0, 0, 0.7);
+  /* Ambient Electro-Luminescent Glows */
+  --glow-primary: rgba(0, 242, 254, 0.15);
+  --glow-subtle: 0 8px 32px -8px rgba(0, 242, 254, 0.12);
+  --glow-card-hover: 0 12px 40px -10px rgba(0, 242, 254, 0.22);
+  --glow-strong: 0 0 24px rgba(0, 242, 254, 0.35);
+  --glow-modal: 0 24px 64px -12px rgba(0, 0, 0, 0.8), 0 0 32px 0 rgba(0, 242, 254, 0.15);
 
-  /* Typography Fonts & Scale */
-  --font-heading: 'Space Grotesk', sans-serif;
-  --font-body: 'Outfit', sans-serif;
+  /* Typography Pairing */
+  --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  --text-hero: clamp(2rem, 4.2vw, 3.4rem);
-  --text-display: clamp(2.25rem, 4.4vw, 3.6rem);
-  --text-h2: clamp(1.5rem, 2.6vw, 2.3rem);
-  --text-h3: clamp(1.2rem, 1.8vw, 1.45rem);
-  --text-body: clamp(0.95rem, 1.2vw, 1.05rem);
+
+  /* Font Scales */
+  --text-hero: clamp(2.2rem, 4.8vw, 3.8rem);
+  --text-display: clamp(2rem, 3.8vw, 3.2rem);
+  --text-h2: clamp(1.6rem, 2.6vw, 2.2rem);
+  --text-h3: clamp(1.2rem, 1.8vw, 1.5rem);
+  --text-body: clamp(0.95rem, 1.1vw, 1.05rem);
   --text-small: 0.875rem;
   --text-micro: 0.75rem;
 
-  /* Spacing System */
+  /* Spacing Grid (8pt baseline) */
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
@@ -67,21 +76,22 @@
   --space-6: 64px;
   --space-7: 96px;
 
-  /* Responsive Breakpoints */
+  /* Responsive Viewports */
   --bp-mobile: 480px;
   --bp-tablet: 768px;
   --bp-desktop: 1200px;
+  --bp-canvas: 1440px;
 
-  /* Transitions & Radii */
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Geometry & Soft Technical Radii */
+  --radius-xs: 4px;      /* Micro chips & telemetry indicators */
+  --radius-sm: 6px;      /* Interactive form inputs */
+  --radius-md: 8px;      /* Core cards & structural panels */
+  --radius-lg: 12px;     /* Modals & prominent feature banners */
+  --radius-pill: 9999px; /* Status badges & operational pills */
+
+  /* Timing */
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 150ms;
   --duration-base: 250ms;
   --duration-slow: 400ms;
-  --duration-slower: 700ms;
-
-  --radius-sm: 14px;
-  --radius-md: 20px;
-  --radius-lg: 30px;
-  --radius-xl: 40px;
 }
