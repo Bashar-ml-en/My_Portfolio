@@ -393,14 +393,31 @@ export default function App() {
 
             {/* Projects Grid */}
             <div className="projects-stream">
-              {visibleProjects.map((project, idx) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  labels={profile.ui}
-                  index={idx}
-                />
-              ))}
+              {visibleProjects
+                .filter((p) => p.flagship)
+                .map((project, idx) => (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    labels={profile.ui}
+                    index={idx}
+                  />
+                ))}
+
+              {visibleProjects.some((p) => !p.flagship) && (
+                <div className="project-card-secondary-grid">
+                  {visibleProjects
+                    .filter((p) => !p.flagship)
+                    .map((project, idx) => (
+                      <ProjectCard
+                        key={project.id}
+                        project={project}
+                        labels={profile.ui}
+                        index={idx}
+                      />
+                    ))}
+                </div>
+              )}
             </div>
           </div>
         </section>

@@ -1417,11 +1417,15 @@ button {
   gap: var(--space-4);
 }
 
+.project-card-secondary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
 @media (min-width: 900px) {
   .project-card-secondary-grid {
-    display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-3);
   }
 }
 
