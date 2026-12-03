@@ -9,6 +9,7 @@ export type Project = {
   title: string
   repo: string
   repoUrl?: string
+  noRepo?: boolean
   liveDemo?: string
   description: string
   details: string
@@ -205,7 +206,7 @@ export const projects: Project[] = [
   {
     id: 'ksis-teaps',
     title: 'KSIS-TEAPS: AI-Powered Institutional Data Platform',
-    repo: 'Final-Year-Capstone',
+    repo: 'KSIS-TEAPS',
     badge: '6-MONTH PRODUCTION CAPSTONE',
     category: 'Enterprise Data Platform & NLP',
     filter: 'Production ML & Data',
@@ -242,6 +243,7 @@ export const projects: Project[] = [
     id: 'predictive-maintenance',
     title: 'Predictive Maintenance & Automated Anomaly Detection',
     repo: 'Predictive-Maintenance-ML',
+    noRepo: true,
     badge: 'ML PIPELINE BUILD',
     category: 'Industrial IoT & Anomaly Detection',
     filter: 'Production ML & Data',

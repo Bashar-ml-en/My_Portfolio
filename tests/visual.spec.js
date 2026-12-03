@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 
+const certificateCount = 7
 const SECTIONS = ['projects', 'hackathons', 'capabilities', 'certificates', 'about', 'contact']
 // external stats image service is flaky and outside our control
 const IGNORED = [/status of 503/, /github-readme-stats/]
@@ -27,8 +28,8 @@ test('portfolio renders: 3D hero, hackathons, whole certificates, no errors', as
 
   // certificates show the whole image
   const certs = page.locator('.cert-thumbnail')
-  await expect(certs).toHaveCount(5)
-  for (let i = 0; i < 5; i++) {
+  await expect(certs).toHaveCount(certificateCount)
+  for (let i = 0; i < certificateCount; i++) {
     const c = certs.nth(i)
     await c.scrollIntoViewIfNeeded()
     await expect.poll(() => c.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true)

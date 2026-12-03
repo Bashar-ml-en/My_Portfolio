@@ -12,7 +12,7 @@ export function CertificateCard({ certificate, onOpenModal, index }) {
         <span className={`issuer-badge issuer-${certificate.issuer.toLowerCase().replace(/[^a-z]/g, '')}`}>
           {certificate.issuer}
         </span>
-        <span className="cert-id">ID: {certificate.id}</span>
+        <span className="cert-id" title={`ID: ${certificate.id}`}>ID: {certificate.id.length > 14 ? `${certificate.id.slice(0, 8)}…` : certificate.id}</span>
       </div>
 
       <div className="cert-preview-box" onClick={() => onOpenModal(certificate)} role="button" tabIndex={0}>
@@ -43,9 +43,15 @@ export function CertificateCard({ certificate, onOpenModal, index }) {
       </div>
 
       <div className="cert-actions">
-        <a href={certificate.verifyUrl} target="_blank" rel="noreferrer" className="cert-action-link">
-          Verify on Coursera <span aria-hidden="true">↗</span>
-        </a>
+        {certificate.verifyUrl ? (
+          <a href={certificate.verifyUrl} target="_blank" rel="noreferrer" className="cert-action-link">
+            Verify on Coursera <span aria-hidden="true">↗</span>
+          </a>
+        ) : (
+          <a href={certificate.pdfPath} target="_blank" rel="noreferrer" className="cert-action-link">
+            Open PDF <span aria-hidden="true">↗</span>
+          </a>
+        )}
         <button type="button" className="cert-action-link muted" onClick={() => onOpenModal(certificate)}>
           View certificate
         </button>

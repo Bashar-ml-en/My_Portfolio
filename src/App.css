@@ -2841,3 +2841,21 @@ html, body { background-color: var(--surface-base); }
 #main-content, .site-footer, footer { position: relative; z-index: 1; }
 /* sections are transparent so the field reads through; cards stay solid for legibility */
 #main-content > section { background: transparent !important; }
+
+/* ── more projects: compact list ── */
+.more-projects { margin-top: clamp(32px, 4vw, 48px); }
+.more-projects-title { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 12px; }
+.more-projects-list { list-style: none; display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--border-glass); }
+@media (min-width: 900px) { .more-projects-list { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
+.more-projects-list li { border-bottom: 1px solid var(--border-glass); }
+.more-projects-list a {
+  display: grid; grid-template-columns: 1fr auto; gap: 4px 16px;
+  padding: 16px 4px; min-height: 44px; color: inherit; text-decoration: none;
+}
+.mp-name { font-weight: 600; color: var(--text-primary); transition: color 150ms; }
+.mp-desc { grid-column: 1; color: var(--text-secondary); font-size: 15px; line-height: 1.5; }
+.mp-tech { grid-column: 1; color: var(--text-muted); font-size: 13px; font-family: var(--font-mono); }
+.mp-arrow { grid-column: 2; grid-row: 1; color: var(--text-muted); transition: color 150ms, transform 150ms var(--ease-standard); }
+.more-projects-list a:hover .mp-name, .more-projects-list a:hover .mp-arrow { color: var(--primary-accent); }
+.more-projects-list a:hover .mp-arrow { transform: translate(2px, -2px); }
+.more-projects-list a:focus-visible { outline: 2px solid var(--primary-accent); outline-offset: 2px; border-radius: 6px; }

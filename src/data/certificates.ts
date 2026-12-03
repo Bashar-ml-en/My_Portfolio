@@ -3,7 +3,7 @@ export type Certificate = {
   title: string
   issuer: 'IBM' | 'KodeKloud' | 'Coursera'
   category: 'Machine Learning & Deep Learning' | 'MLOps & Model Tracking' | 'Data Engineering & SQL'
-  verifyUrl: string
+  verifyUrl?: string
   imageUrl: string
   description: string
   skills: string[]
@@ -73,5 +73,27 @@ export const certificates: Certificate[] = [
     description: 'Verified completion of IBM’s Databases and SQL for Data Science course, mastering relational database queries, joins, aggregations, and Python DB-API integration.',
     skills: ['SQL', 'Relational Databases', 'Python DB-API', 'SQLite', 'Data Analysis'],
     pdfPath: '/Coursera/Coursera LH6Z63ORZ6CL.pdf'
+  },
+  {
+    id: '2eb5bbb0-61eb-4bc8-84e0-abb94ddb76f5',
+    title: 'Coursera Labs: Fundamentals of Data Engineering for MLOps',
+    issuer: 'KodeKloud',
+    category: 'Data Engineering & SQL',
+    imageUrl: '/certificates/KK-DATAENG-MLOPS.jpg',
+    description: 'KodeKloud course-completion certificate for the Coursera Labs track on data engineering fundamentals for MLOps, completed through hands-on labs.',
+    skills: ['Data Engineering', 'MLOps', 'Hands-on Labs'],
+    pdfPath: '/Coursera/KodeKloud-Data-Engineering-for-MLOps.pdf',
+    date: 'Aug 2026'
+  },
+  {
+    id: '5842e6f5-1ba7-4f88-88b1-a0d974b48a07',
+    title: 'Coursera Labs: Model Development & Experiment Tracking for MLOps',
+    issuer: 'KodeKloud',
+    category: 'MLOps & Model Tracking',
+    imageUrl: '/certificates/KK-MODELDEV-MLOPS.jpg',
+    description: 'KodeKloud course-completion certificate for the Coursera Labs track on model development and experiment tracking for MLOps, completed through hands-on labs.',
+    skills: ['MLOps', 'Model Development', 'Experiment Tracking', 'Hands-on Labs'],
+    pdfPath: '/Coursera/KodeKloud-Model-Development-Tracking-MLOps.pdf',
+    date: 'Aug 2026'
   }
 ]

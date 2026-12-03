@@ -13,6 +13,7 @@ import { skillGroups } from './data/skills.ts'
 import { certificateCategories, certificates } from './data/certificates.ts'
 import { hackathons } from './data/hackathons.ts'
 import { HackathonCard } from './components/HackathonCard.jsx'
+import { moreProjects } from './data/moreProjects.ts'
 
 /* ── SVG Icons ────────────────────────────────────────────── */
 function LinkedInIcon() {
@@ -377,6 +378,22 @@ export default function App() {
                     ))}
                 </div>
               )}
+            </div>
+
+            <div className="more-projects">
+              <h3 className="more-projects-title">More projects</h3>
+              <ul className="more-projects-list">
+                {moreProjects.map((p) => (
+                  <li key={p.repo}>
+                    <a href={`https://github.com/Bashar-ml-en/${p.repo}`} target="_blank" rel="noreferrer">
+                      <span className="mp-name">{p.title}</span>
+                      <span className="mp-desc">{p.description}</span>
+                      <span className="mp-tech">{p.tech.join(' · ')}</span>
+                      <span className="mp-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>

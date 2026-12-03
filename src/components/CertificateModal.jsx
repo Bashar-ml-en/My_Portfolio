@@ -53,6 +53,7 @@ export function CertificateModal({ certificate, onClose }) {
         </div>
 
         <div className="modal-actions">
+          {certificate.verifyUrl && (
           <a
             href={certificate.verifyUrl}
             target="_blank"
@@ -61,6 +62,7 @@ export function CertificateModal({ certificate, onClose }) {
           >
             Verify on Coursera <span aria-hidden="true">↗</span>
           </a>
+          )}
           {certificate.pdfPath && (
             <a
               href={certificate.pdfPath}
