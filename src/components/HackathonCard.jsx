@@ -1,216 +1,156 @@
-import { useState } from 'react'
-import { Badge, Button, GlassCard, Pill } from './Primitives.jsx'
+import { useEffect, useState } from 'react'
 
+/* Photo-led hackathon story: event + photo on one side, the build on the other.
+   Without a photo, the interactive workflow takes the media slot. */
 export function HackathonCard({ hackathon, index }) {
+  const [activeStep, setActiveStep] = useState(0)
   const [expanded, setExpanded] = useState(false)
-  const [activeStepIndex, setActiveStepIndex] = useState(0)
-  const [photoModalOpen, setPhotoModalOpen] = useState(false)
-
+  const [photoOpen, setPhotoOpen] = useState(false)
   const detailsId = `hackathon-details-${hackathon.id}`
+  const steps = hackathon.operatingWorkflow
+  const current = steps[activeStep]
+
+  useEffect(() => {
+    if (!photoOpen) return undefined
+    const onKey = (e) => e.key === 'Escape' && setPhotoOpen(false)
+    window.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [photoOpen])
+
+  const workflow = (
+    <div className="hk-workflow">
+      <div className="hk-workflow-head">
+        <span>Pipeline</span>
+        <span className="hk-mono">
+          {current?.step} / {String(steps.length).padStart(2, '0')}
+        </span>
+      </div>
+      <div className="hk-steps" role="tablist" aria-label={`${hackathon.title} pipeline stages`}>
+        {steps.map((step, i) => (
+          <button
+            key={step.step}
+            type="button"
+            role="tab"
+            aria-selected={i === activeStep}
+            className="hk-step"
+            onClick={() => setActiveStep(i)}
+          >
+            <span className="hk-mono">{step.step}</span>
+            <span>{step.title}</span>
+          </button>
+        ))}
+      </div>
+      {current && (
+        <p className="hk-step-desc" aria-live="polite">
+          {current.desc}
+        </p>
+      )}
+    </div>
+  )
 
   return (
-    <GlassCard
-      as="article"
-      className={`hackathon-card cursor-glow ${hackathon.id === 'autoguard-ai' ? 'hackathon-card-spotlight' : ''}`}
-      style={{ '--stagger': `${index * 80}ms` }}
-    >
-      {/* Top Header & Right Corner Photo Layout */}
-      <div className="hackathon-card-top">
-        <div className="hackathon-top-main">
-          {/* Topline Badges */}
-          <div className="hackathon-card-header">
-            <div className="hackathon-badge-group">
-              <span className="hackathon-event-badge" style={{ background: hackathon.badgeColor }}>
-                🚀 {hackathon.hackathon}
-              </span>
-              <span className="hackathon-track-badge">
-                {hackathon.track}
-              </span>
+    <article className={`hk-card ${index % 2 ? 'hk-card-flip' : ''}`}>
+      <div className="hk-media">
+        {hackathon.image ? (
+          <button
+            type="button"
+            className="hk-photo"
+            onClick={() => setPhotoOpen(true)}
+            aria-label={`View full event photo: ${hackathon.hackathon}`}
+          >
+            <img src={hackathon.image} alt={hackathon.imageCaption || hackathon.title} loading="lazy" decoding="async" />
+            <span className="hk-photo-hint">View photo</span>
+          </button>
+        ) : (
+          workflow
+        )}
+      </div>
+
+      <div className="hk-body">
+        <p className="hk-event">
+          <span className="hk-event-name">{hackathon.hackathon}</span>
+          <span className="hk-event-track">{hackathon.track}</span>
+        </p>
+        <h3 className="hk-title">{hackathon.title}</h3>
+        <p className="hk-tagline">{hackathon.tagline}</p>
+
+        <dl className="hk-metrics">
+          {hackathon.metrics.map((m) => (
+            <div key={m.label}>
+              <dt>{m.label}</dt>
+              <dd>{m.value}</dd>
             </div>
-          </div>
+          ))}
+        </dl>
 
-          {/* Main Title & Tagline */}
-          <div className="hackathon-headline">
-            <h3>{hackathon.title}</h3>
-            <p className="hackathon-tagline">{hackathon.tagline}</p>
+        <div className="hk-ps">
+          <div>
+            <h4>Problem</h4>
+            <p>{hackathon.problem}</p>
+          </div>
+          <div>
+            <h4>What we built</h4>
+            <p>{hackathon.solution}</p>
           </div>
         </div>
 
-        {/* Right Corner Photo Thumbnail */}
-        {hackathon.image && (
-          <div className="hackathon-corner-photo-wrapper">
-            <button
-              type="button"
-              className="hackathon-corner-photo-btn"
-              onClick={() => setPhotoModalOpen(true)}
-              title="Click to view full event photo"
-              aria-label={`View full event photo for ${hackathon.hackathon}`}
-            >
-              <img
-                src={hackathon.image}
-                alt={hackathon.imageCaption || hackathon.title}
-                className="hackathon-corner-photo"
-                loading="lazy"
-                decoding="async"
-              />
-              <span className="corner-photo-badge">📸 Event Photo</span>
-              <span className="corner-photo-zoom-hint">🔍 Expand</span>
-            </button>
-          </div>
-        )}
-      </div>
+        {hackathon.image && workflow}
 
-      {/* Metrics Row */}
-      <div className="hackathon-metrics-row">
-        {hackathon.metrics.map((m) => (
-          <div className="hackathon-metric-chip" key={m.label}>
-            <span className="metric-chip-value">{m.value}</span>
-            <span className="metric-chip-label">{m.label}</span>
-          </div>
-        ))}
-      </div>
+        <ul className="hk-tech" aria-label="Technologies used">
+          {hackathon.techStack.map((tech) => (
+            <li key={tech}>{tech}</li>
+          ))}
+        </ul>
 
-      {/* Problem & Solution Quick Grid */}
-      <div className="hackathon-challenge-grid">
-        <div className="challenge-col problem-col">
-          <span className="challenge-label">🚨 THE CRISIS / PROBLEM</span>
-          <p>{hackathon.problem}</p>
-        </div>
-        <div className="challenge-col solution-col">
-          <span className="challenge-label">💡 THE AI AGENT SOLUTION</span>
-          <p>{hackathon.solution}</p>
-        </div>
-      </div>
-
-      {/* Operating Workflow Visualizer */}
-      <div className="hackathon-operating-container">
-        <div className="operating-header">
-          <h4>⚙️ OPERATING WORKFLOW & MULTI-STAGE PIPELINE</h4>
-          <span className="operating-step-counter">
-            Stage {hackathon.operatingWorkflow[activeStepIndex]?.step} of {String(hackathon.operatingWorkflow.length).padStart(2, '0')}
-          </span>
+        <div className="hk-actions">
+          {hackathon.liveDemo && (
+            <a className="btn-stitch-primary" href={hackathon.liveDemo} target="_blank" rel="noreferrer">
+              Open live demo <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          <a className="btn-stitch-secondary" href={hackathon.repoUrl} target="_blank" rel="noreferrer">
+            View code <span aria-hidden="true">↗</span>
+          </a>
+          <button
+            type="button"
+            className="hk-more"
+            aria-expanded={expanded}
+            aria-controls={detailsId}
+            onClick={() => setExpanded((v) => !v)}
+          >
+            {expanded ? 'Hide architecture' : 'Show architecture'}
+          </button>
         </div>
 
-        {/* Step Buttons Ribbon */}
-        <div className="operating-steps-ribbon" role="tablist" aria-label={`${hackathon.title} workflow stages`}>
-          {hackathon.operatingWorkflow.map((step, sIdx) => {
-            const isActive = activeStepIndex === sIdx
-            return (
-              <button
-                key={step.step}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`step-selector-btn ${isActive ? 'active' : ''}`}
-                onClick={() => setActiveStepIndex(sIdx)}
-              >
-                <span className="step-btn-num">{step.step}</span>
-                <span className="step-btn-icon">{step.icon}</span>
-                <span className="step-btn-title">{step.title}</span>
-              </button>
-            )
-          })}
-        </div>
-
-        {/* Active Step Operating Detail Box */}
-        {hackathon.operatingWorkflow[activeStepIndex] && (
-          <div className="active-step-card" aria-live="polite">
-            <div className="active-step-header">
-              <span className="active-step-icon">
-                {hackathon.operatingWorkflow[activeStepIndex].icon}
-              </span>
-              <div>
-                <span className="active-step-num">STAGE {hackathon.operatingWorkflow[activeStepIndex].step}</span>
-                <h5>{hackathon.operatingWorkflow[activeStepIndex].title}</h5>
-              </div>
-            </div>
-            <p className="active-step-desc">
-              {hackathon.operatingWorkflow[activeStepIndex].desc}
-            </p>
-          </div>
-        )}
-      </div>
-
-      {/* Tech Stack Tags */}
-      <div className="hackathon-tech-row" aria-label="Technologies used">
-        {hackathon.techStack.map((tech) => (
-          <Pill key={tech}>{tech}</Pill>
-        ))}
-      </div>
-
-      {/* Action Buttons */}
-      <div className="hackathon-actions">
-        {hackathon.liveDemo && (
-          <Button href={hackathon.liveDemo} target="_blank" rel="noreferrer" variant="primary">
-            ⚡ Live Interactive Demo
-          </Button>
-        )}
-        <Button href={hackathon.repoUrl} target="_blank" rel="noreferrer" variant="ghost">
-          📦 GitHub Repository
-        </Button>
-        <Button
-          as="button"
-          type="button"
-          variant="plain"
-          aria-expanded={expanded}
-          aria-controls={detailsId}
-          onClick={() => setExpanded((prev) => !prev)}
-        >
-          {expanded ? '▲ Hide Full Architecture' : '▼ View Architecture DAG & Features'}
-        </Button>
-      </div>
-
-      {/* Expandable Architecture and Features */}
-      {expanded && (
-        <div className="hackathon-expanded-panel" id={detailsId}>
-          <div className="architecture-box">
-            <span className="box-label">&gt; SYSTEM ARCHITECTURE DAG</span>
+        {expanded && (
+          <div className="hk-details" id={detailsId}>
+            <h4>Architecture</h4>
             <code>{hackathon.architectureDAG}</code>
-          </div>
-
-          <div className="features-box">
-            <span className="box-label">KEY CAPABILITIES & PROVEN INNOVATION</span>
+            <h4>Key capabilities</h4>
             <ul>
-              {hackathon.keyCapabilities.map((feat) => (
-                <li key={feat}>{feat}</li>
+              {hackathon.keyCapabilities.map((f) => (
+                <li key={f}>{f}</li>
               ))}
             </ul>
           </div>
-        </div>
-      )}
+        )}
+      </div>
 
-      {/* High-Resolution Photo Lightbox Modal */}
-      {photoModalOpen && hackathon.image && (
-        <div
-          className="hackathon-lightbox-backdrop"
-          onClick={() => setPhotoModalOpen(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Hackathon Event Photo"
-        >
-          <div className="hackathon-lightbox-content" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="hackathon-lightbox-close"
-              onClick={() => setPhotoModalOpen(false)}
-              aria-label="Close photo preview"
-            >
-              ✕
+      {photoOpen && (
+        <div className="hk-lightbox" role="dialog" aria-modal="true" aria-label={`${hackathon.hackathon} event photo`} onClick={() => setPhotoOpen(false)}>
+          <figure onClick={(e) => e.stopPropagation()}>
+            <img src={hackathon.image} alt={hackathon.imageCaption || hackathon.title} />
+            {hackathon.imageCaption && <figcaption>{hackathon.imageCaption}</figcaption>}
+            <button type="button" className="hk-lightbox-close" onClick={() => setPhotoOpen(false)} autoFocus>
+              Close
             </button>
-            <img
-              src={hackathon.image}
-              alt={hackathon.imageCaption || hackathon.title}
-              className="hackathon-lightbox-img"
-            />
-            {hackathon.imageCaption && (
-              <div className="hackathon-lightbox-caption">
-                <p>{hackathon.imageCaption}</p>
-              </div>
-            )}
-          </div>
+          </figure>
         </div>
       )}
-    </GlassCard>
+    </article>
   )
 }
-

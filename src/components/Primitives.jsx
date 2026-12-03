@@ -56,12 +56,11 @@ export function Button({
   )
 }
 
-export function SectionHeading({ label, title, text, split = false, className = '' }) {
+export function SectionHeading({ label, title, text, split = false, className = '', id }) {
   return (
     <div className={`section-heading ${split ? 'section-heading-split' : ''} ${className}`.trim()}>
       <div className="section-heading-main">
-        {label && <div className="section-kicker-tag">{label}</div>}
-        <h2 className="section-title">{title}</h2>
+        <h2 className="section-title" id={id}>{title}</h2>
       </div>
       {text && <p className="section-subtitle">{text}</p>}
     </div>

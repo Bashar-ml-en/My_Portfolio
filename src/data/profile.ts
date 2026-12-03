@@ -115,6 +115,7 @@ export const profile: Profile = {
   },
   nav: [
     { label: 'Projects', href: '#projects' },
+    { label: 'Hackathons', href: '#hackathons' },
     { label: 'Capabilities', href: '#capabilities' },
     { label: 'Certifications', href: '#certificates' },
     { label: 'Experience', href: '#about' },
@@ -234,8 +235,8 @@ export const profile: Profile = {
   sections: {
     hackathons: {
       label: 'PRODUCTION HACKATHON BUILDS & INNOVATIONS',
-      title: 'High-Intensity Hackathon Systems & Operating Architecture',
-      text: 'Production-ready AI agents and intelligence platforms engineered during intensive global hackathons showcasing end-to-end multi-stage operating workflows.',
+      title: 'Built under the clock: Google, Experian and Microsoft hackathons',
+      text: 'Three AI systems shipped in hackathon weekends, from red-teaming agents to financial document intelligence and a civic anti-scam OS. Event photos and the full pipelines are below.',
     },
     about: {
       label: 'About The Engineer',

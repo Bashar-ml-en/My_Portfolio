@@ -1,19 +1,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { AnimatedCounter } from './components/AnimatedCounter.jsx'
 import { BackToTop } from './components/BackToTop.jsx'
 import { GitHubStats } from './components/GitHubStats.jsx'
 import { HeroScene } from './components/HeroScene.jsx'
-import { Button, GlassCard, SectionHeading, TelemetryStat, TagChip } from './components/Primitives.jsx'
+import { GlassCard, SectionHeading, TagChip } from './components/Primitives.jsx'
 import { ProjectCard } from './components/ProjectCard.jsx'
 import { CertificateCard } from './components/CertificateCard.jsx'
 import { CertificateModal } from './components/CertificateModal.jsx'
 import { ScrollProgress } from './components/ScrollProgress.jsx'
-import { TypeWriter } from './components/TypeWriter.jsx'
-import { TelemetryTicker } from './components/TelemetryTicker.jsx'
 import { githubStatsUrl, profile } from './data/profile.ts'
 import { filters, projects } from './data/projects.ts'
 import { skillGroups } from './data/skills.ts'
 import { certificateCategories, certificates } from './data/certificates.ts'
+import { hackathons } from './data/hackathons.ts'
+import { HackathonCard } from './components/HackathonCard.jsx'
 
 /* ── SVG Icons ────────────────────────────────────────────── */
 function LinkedInIcon() {
@@ -60,7 +59,7 @@ function CopyIcon() {
 
 function CheckIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <polyline points="20 6 9 17 4 12" />
     </svg>
   )
@@ -120,7 +119,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [copyStatus, setCopyStatus] = useState(null)
 
-  const sectionIds = useMemo(() => ['hero', 'projects', 'capabilities', 'certificates', 'about', 'contact'], [])
+  const sectionIds = useMemo(() => ['hero', 'projects', 'hackathons', 'capabilities', 'certificates', 'about', 'contact'], [])
   const activeSection = useActiveSection(sectionIds)
 
   const visibleProjects = useMemo(() => {
@@ -183,8 +182,8 @@ export default function App() {
           <a href="#hero" className="navbar-brand" aria-label="Bashar Ibrahem Home">
             <span className="navbar-logo-symbol" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5" stroke="#00f2fe" strokeWidth="2" fill="rgba(0, 242, 254, 0.1)" />
-                <circle cx="12" cy="12" r="3" fill="#00f2fe" />
+                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5" stroke="#FF8A3D" strokeWidth="2" fill="rgba(255, 138, 61, 0.1)" />
+                <circle cx="12" cy="12" r="3" fill="#FF8A3D" />
               </svg>
             </span>
             <span className="navbar-brand-text">Bashar Ibrahem<span className="navbar-brand-role">AI / ML Engineer</span></span>
@@ -279,12 +278,6 @@ export default function App() {
 
                 <p className="hero-intro-text">{profile.hero.intro}</p>
 
-                {/* Animated Typing Specifier */}
-                <div className="hero-typing-box" aria-label="Engineering specialties">
-                  <span className="typing-prompt-symbol" aria-hidden="true">&gt;</span>
-                  <TypeWriter phrases={profile.hero.typingPhrases} />
-                </div>
-
                 {/* CTA Cluster */}
                 <div className="hero-cta-cluster">
                   <a href="#projects" className="btn-stitch-primary">
@@ -301,15 +294,6 @@ export default function App() {
                     <span>{profile.hero.resumeCta}</span>
                   </a>
 
-                  <button
-                    type="button"
-                    className="btn-stitch-copy"
-                    onClick={handleCopyEmail}
-                    title="Click to copy email address"
-                  >
-                    {copyStatus === 'copied' ? <CheckIcon /> : <CopyIcon />}
-                    <span>{copyStatus === 'copied' ? 'Copied to Clipboard!' : profile.email}</span>
-                  </button>
                 </div>
 
                 <div className="hero-verification-tag">
@@ -324,23 +308,17 @@ export default function App() {
               </div>
             </div>
 
-            {/* 4 Hero Telemetry Metrics Grid (Stitch Design Target) */}
-            <div className="hero-telemetry-grid reveal">
-              {profile.proofStats.map((stat, idx) => (
-                <TelemetryStat
-                  key={stat.label}
-                  label={`0${idx + 1} / ${stat.label}`}
-                  value={stat.value}
-                  detail={stat.detail}
-                  highlight={idx === 0}
-                />
+            <ul className="hero-results" aria-label="Selected results">
+              {profile.proofStats.map((stat) => (
+                <li key={stat.label}>
+                  <strong>{stat.value}</strong>
+                  <span>{stat.label}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
-        {/* ── 3. Live Telemetry Ticker ─────────────────────── */}
-        <TelemetryTicker />
 
         {/* ── 4. Featured Engineering Projects ─────────────── */}
         <section id="projects" className="projects-section" aria-label="Featured Engineering Projects">
@@ -402,6 +380,23 @@ export default function App() {
           </div>
         </section>
 
+        {/* ── Hackathons ──────────────────────────────────── */}
+        <section id="hackathons" className="hackathons-section" aria-labelledby="hackathons-title">
+          <div className="section-container">
+            <SectionHeading
+              id="hackathons-title"
+              title={profile.sections.hackathons.title}
+              text={profile.sections.hackathons.text}
+              split
+            />
+            <div className="hk-list">
+              {hackathons.map((h, i) => (
+                <HackathonCard key={h.id} hackathon={h} index={i} />
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* ── 5. Core Technical Capabilities ──────────────── */}
         <section id="capabilities" className="capabilities-section" aria-label="Core Technical Capabilities">
           <div className="section-container">
@@ -413,10 +408,9 @@ export default function App() {
             />
 
             <div className="capabilities-matrix-grid">
-              {skillGroups.map((group, gIdx) => (
+              {skillGroups.map((group) => (
                 <GlassCard key={group.category} className="capability-card reveal">
                   <div className="capability-card-header">
-                    <span className="capability-matrix-num">0{gIdx + 1}</span>
                     <div>
                       <h3 className="capability-category-title">{group.category}</h3>
                       <span className="capability-spec-label">{group.spec}</span>
@@ -599,32 +593,30 @@ export default function App() {
 
               {/* Action Buttons */}
               <div className="contact-cta-actions">
-                <button
-                  type="button"
-                  className="btn-stitch-primary lg"
-                  onClick={handleCopyEmail}
-                >
+                <a href={`mailto:${profile.email}`} className="btn-stitch-primary lg">
                   <MailIcon />
-                  <span>{copyStatus === 'copied' ? 'Email Copied to Clipboard!' : `Email Me: ${profile.email}`}</span>
+                  <span>Email me</span>
+                </a>
+                <button type="button" className="contact-copy" onClick={handleCopyEmail}>
+                  {copyStatus === 'copied' ? <CheckIcon /> : <CopyIcon />}
+                  <span>{copyStatus === 'copied' ? 'Copied' : profile.email}</span>
                 </button>
-
-                <a
-                  href={`tel:${profile.phone.replace(/[^0-9+]/g, '')}`}
-                  className="btn-stitch-secondary lg"
-                >
-                  <PhoneIcon />
-                  <span>Direct / WhatsApp: {profile.phone}</span>
-                </a>
-
-                <a
-                  href={profile.resumePath}
-                  download="Bashar_Ibrahem_MLEngineer.pdf"
-                  className="btn-stitch-ghost lg"
-                >
-                  <DownloadIcon />
-                  <span>Download Verified Resume (PDF)</span>
-                </a>
               </div>
+
+              <ul className="contact-secondary">
+                <li>
+                  <a href={`tel:${profile.phone.replace(/[^0-9+]/g, '')}`}>
+                    <PhoneIcon />
+                    <span>Call or WhatsApp {profile.phone}</span>
+                  </a>
+                </li>
+                <li>
+                  <a href={profile.resumePath} download="Bashar_Ibrahem_MLEngineer.pdf">
+                    <DownloadIcon />
+                    <span>Download résumé (PDF)</span>
+                  </a>
+                </li>
+              </ul>
 
               {/* Social Channels */}
               <div className="contact-social-pills">

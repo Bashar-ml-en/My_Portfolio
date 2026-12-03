@@ -19,16 +19,16 @@ export function CertificateModal({ certificate, onClose }) {
     <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div className="modal-content glass-card" onClick={(e) => e.stopPropagation()}>
         <button className="modal-close" onClick={onClose} aria-label="Close modal" type="button">
-          ✕
+          Close
         </button>
 
         <div className="modal-header">
           <span className="issuer-badge">{certificate.issuer}</span>
-          <span className="verify-badge">VERIFIED CERTIFICATE</span>
+          <span className="verify-badge">Verified</span>
         </div>
 
         <h3 id="modal-title" className="modal-title">{certificate.title}</h3>
-        <p className="modal-subtitle">Issued by {certificate.issuer} via Coursera • Credential ID: {certificate.id}</p>
+        <p className="modal-subtitle">Issued by {certificate.issuer} via Coursera · Credential ID {certificate.id}</p>
 
         <div className="modal-image-wrapper">
           <img
@@ -42,10 +42,10 @@ export function CertificateModal({ certificate, onClose }) {
         <p className="modal-desc">{certificate.description}</p>
 
         <div className="modal-skills">
-          <span className="box-label">SKILLS COVERED</span>
+          <span className="box-label">Skills covered</span>
           <div className="badge-row">
             {certificate.skills.map((skill) => (
-              <span key={skill} className="skill-badge" style={{ '--brand-color': '#00E5FF' }}>
+              <span key={skill} className="tag-chip">
                 {skill}
               </span>
             ))}
@@ -57,18 +57,18 @@ export function CertificateModal({ certificate, onClose }) {
             href={certificate.verifyUrl}
             target="_blank"
             rel="noreferrer"
-            className="button button-primary"
+            className="btn-stitch-primary"
           >
-            Verify on Coursera ↗
+            Verify on Coursera <span aria-hidden="true">↗</span>
           </a>
           {certificate.pdfPath && (
             <a
               href={certificate.pdfPath}
               target="_blank"
               rel="noreferrer"
-              className="button button-ghost"
+              className="btn-stitch-secondary"
             >
-              Download PDF 📄
+              Open original PDF
             </a>
           )}
         </div>

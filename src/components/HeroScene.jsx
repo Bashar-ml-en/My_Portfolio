@@ -86,8 +86,8 @@ const PHOTO_FRAG = /* glsl */ `
     float rim = pow(1.0 - clamp(abs(vNormalView.z), 0.0, 1.0), 2.5);
     float sweep = fract(uTime * 0.09) * 2.6 - 0.8;
     float sheen = smoothstep(0.12, 0.0, abs((vUv.x + vUv.y * 0.6) - sweep));
-    c.rgb += vec3(0.45, 0.85, 1.0) * rim * 0.22 * c.a;
-    c.rgb += vec3(1.0) * sheen * 0.05 * c.a;
+    c.rgb += vec3(1.0, 0.62, 0.32) * rim * 0.2 * c.a;
+    c.rgb += vec3(1.0, 0.92, 0.82) * sheen * 0.05 * c.a;
     gl_FragColor = c * uOpacity;
   }
 `
@@ -114,7 +114,7 @@ const HALO_FRAG = /* glsl */ `
   void main() {
     float r = length(gl_PointCoord - 0.5);
     if (r > 0.5) discard;
-    gl_FragColor = vec4(0.55, 0.9, 1.0, vAlpha * smoothstep(0.5, 0.0, r));
+    gl_FragColor = vec4(1.0, 0.66, 0.36, vAlpha * smoothstep(0.5, 0.0, r));
   }
 `
 

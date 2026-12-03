@@ -6,13 +6,13 @@
 
 :root {
   /* Core Obsidian Canvas & High-Refraction Glass Surfaces */
-  --surface-base: #07080f;             /* Deep cosmic void (no muddy black) */
-  --surface-dim: #12131a;              /* Secondary recessed container */
-  --surface-container: #1e1f27;        /* Tertiary elevated surface */
-  --surface-container-high: #292932;   /* Subtle active interactive states */
-  --surface-glass: rgba(14, 18, 30, 0.75);          /* Refraction layer (Level 1) */
-  --surface-glass-elevated: rgba(20, 26, 44, 0.85); /* Hover / active card (Level 2) */
-  --surface-glass-modal: rgba(10, 14, 26, 0.94);    /* Modal overlay (Level 3) */
+  --surface-base: #0B0B0C;             /* Deep cosmic void (no muddy black) */
+  --surface-dim: #121214;              /* Secondary recessed container */
+  --surface-container: #18181B;        /* Tertiary elevated surface */
+  --surface-container-high: #222225;   /* Subtle active interactive states */
+  --surface-glass: #131315;          /* Refraction layer (Level 1) */
+  --surface-glass-elevated: #18181B; /* Hover / active card (Level 2) */
+  --surface-glass-modal: rgba(11, 11, 12, 0.94);    /* Modal overlay (Level 3) */
 
   /* Aliases for legacy component bindings */
   --bg: var(--surface-base);
@@ -21,36 +21,38 @@
   --bg-card-hover: var(--surface-glass-elevated);
 
   /* Optical Laser Accents */
-  --primary-accent: #00f2fe;           /* High-luminance laser cyan */
-  --secondary-accent: #4facfe;         /* Algorithmic electric blue */
-  --accent-cyan: #00f2fe;
-  --accent-blue: #4facfe;
-  --accent-indigo: #6366f1;
-  --accent-violet: #8b5cf6;
-  --accent-green: #10b981;             /* Safety benchmark & verified status */
+  --primary-accent: #FF8A3D;           /* High-luminance laser cyan */
+  --secondary-accent: #FFB27A;         /* Algorithmic electric blue */
+  --accent-cyan: #FF8A3D;
+  --accent-blue: #FFB27A;
+  --accent-indigo: #E0A458;
+  --accent-violet: #E0A458;
+  --accent-green: #4ADE80;             /* Safety benchmark & verified status */
   --accent-amber: #f59e0b;             /* Caution & model convergence telemetry */
   --accent-coral: #f43f5e;             /* Red-team probe vector synthesis */
 
   /* High-Contrast Typographic Tiers (Surpassing WCAG AAA 7:1) */
-  --text-primary: #f5f7fa;             /* Ultra-crisp headline & primary narrative */
-  --text-secondary: #9aa5b8;           /* Technical descriptions & secondary labels */
-  --text-soft: #e3e1ec;               /* Balanced intermediate reading contrast */
-  --text-muted: #6b778c;              /* Timestamp & tertiary metadata */
-  --text-accent: #00f2fe;              /* Luminous callout tokens */
+  --text-primary: #F3EFE7;             /* Ultra-crisp headline & primary narrative */
+  --text-secondary: #B4AFA6;           /* Technical descriptions & secondary labels */
+  --text-soft: #DDD8CE;               /* Balanced intermediate reading contrast */
+  --text-muted: #8E8A82;              /* Timestamp & tertiary metadata */
+  --text-accent: #FF8A3D;              /* Luminous callout tokens */
 
   /* Mechanical Hairline Boundaries */
-  --border-glass: rgba(255, 255, 255, 0.08);       /* 1px subtle resting rim */
-  --border-subtle: rgba(255, 255, 255, 0.05);
-  --border-active: rgba(0, 242, 254, 0.4);         /* Focus & active state boundary */
-  --border-glow: rgba(0, 242, 254, 0.25);
-  --border-strong: #00f2fe;
+  --border-glass: rgba(243, 239, 231, 0.08);       /* 1px subtle resting rim */
+  --border-subtle: rgba(243, 239, 231, 0.05);
+  --border-active: rgba(255, 138, 61, 0.45);         /* Focus & active state boundary */
+  --border-glow: rgba(255, 138, 61, 0.25);
+  --border-strong: #FF8A3D;
 
   /* Ambient Electro-Luminescent Glows */
-  --glow-primary: rgba(0, 242, 254, 0.15);
-  --glow-subtle: 0 8px 32px -8px rgba(0, 242, 254, 0.12);
-  --glow-card-hover: 0 12px 40px -10px rgba(0, 242, 254, 0.22);
-  --glow-strong: 0 0 24px rgba(0, 242, 254, 0.35);
-  --glow-modal: 0 24px 64px -12px rgba(0, 0, 0, 0.8), 0 0 32px 0 rgba(0, 242, 254, 0.15);
+  --glow-primary: rgba(255, 138, 61, 0.15);
+  --accent-soft: rgba(255, 138, 61, 0.12);
+  --accent-ink: #1A0E05;
+  --glow-subtle: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --glow-card-hover: 0 16px 32px -20px rgba(0, 0, 0, 0.8);
+  --glow-strong: 0 8px 24px -10px rgba(255, 138, 61, 0.35);
+  --glow-modal: 0 24px 64px -12px rgba(0, 0, 0, 0.8);
 
   /* Typography Pairing */
   --font-heading: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -85,8 +87,8 @@
   /* Geometry & Soft Technical Radii */
   --radius-xs: 4px;      /* Micro chips & telemetry indicators */
   --radius-sm: 6px;      /* Interactive form inputs */
-  --radius-md: 8px;      /* Core cards & structural panels */
-  --radius-lg: 12px;     /* Modals & prominent feature banners */
+  --radius-md: 12px;      /* Core cards & structural panels */
+  --radius-lg: 16px;     /* Modals & prominent feature banners */
   --radius-pill: 9999px; /* Status badges & operational pills */
 
   /* Timing */
