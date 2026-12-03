@@ -55,8 +55,8 @@
   --glow-modal: 0 24px 64px -12px rgba(0, 0, 0, 0.8);
 
   /* Typography Pairing */
-  --font-heading: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Instrument Serif', 'Times New Roman', serif;
   --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
 
@@ -65,7 +65,7 @@
   --text-display: clamp(2rem, 3.8vw, 3.2rem);
   --text-h2: clamp(1.6rem, 2.6vw, 2.2rem);
   --text-h3: clamp(1.2rem, 1.8vw, 1.5rem);
-  --text-body: clamp(0.95rem, 1.1vw, 1.05rem);
+  --text-body: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem); /* 16 → 17px, matches Raycast/Warp body-md */
   --text-small: 0.875rem;
   --text-micro: 0.75rem;
 

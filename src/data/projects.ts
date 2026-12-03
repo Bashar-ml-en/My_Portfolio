@@ -38,7 +38,7 @@ export const filters = [
 export const projects: Project[] = [
   {
     id: 'autoguard-ai',
-    title: 'AutoGuard AI — Autonomous AI Red-Teaming & Prompt Hardening Agent',
+    title: 'AutoGuard AI: Autonomous AI Red-Teaming & Prompt Hardening Agent',
     repo: 'Auto_Guard_AI_Agent',
     repoUrl: 'https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent',
     liveDemo: 'https://autoguard-ai-agent.vercel.app',
@@ -86,7 +86,7 @@ export const projects: Project[] = [
   },
   {
     id: 'smartflow-one',
-    title: 'SmartFlow One — AI-Powered Financial Document Intelligence',
+    title: 'SmartFlow One: AI-Powered Financial Document Intelligence',
     repo: 'ai-powered-financial-report-analysis',
     repoUrl: 'https://github.com/vaiyud/ai-powered-financial-report-analysis',
     liveDemo: 'https://ai-powered-financial-report-analysi.vercel.app',
@@ -166,7 +166,7 @@ export const projects: Project[] = [
   },
   {
     id: 'rakyatos',
-    title: 'RakyatOS — Grounded Civic & Anti-Scam Intelligence OS',
+    title: 'RakyatOS: Grounded Civic & Anti-Scam Intelligence OS',
     repo: 'rakyatos',
     repoUrl: 'https://github.com/rekthackathon/rakyatos',
     liveDemo: 'https://rakyatos.vercel.app',

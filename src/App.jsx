@@ -484,7 +484,6 @@ export default function App() {
               <GlassCard elevated className="ee-card education-card reveal">
                 <div className="ee-card-header">
                                     <div>
-                    <span className="ee-card-kicker">Education</span>
                     <h3 className="ee-card-title">{profile.education.degree}</h3>
                     <p className="ee-institution">{profile.education.institution}</p>
                   </div>
@@ -519,7 +518,6 @@ export default function App() {
               <GlassCard elevated className="ee-card experience-card reveal">
                 <div className="ee-card-header">
                                     <div>
-                    <span className="ee-card-kicker">Industry experience</span>
                     <h3 className="ee-card-title">{profile.experience.role}</h3>
                     <p className="ee-institution">{profile.experience.company} · {profile.experience.location}</p>
                     <span className="ee-period-tag">{profile.experience.period}</span>
@@ -542,7 +540,6 @@ export default function App() {
               <GlassCard className="ee-card leadership-card reveal">
                 <div className="ee-card-header">
                                     <div>
-                    <span className="ee-card-kicker">Leadership</span>
                     <h3 className="ee-card-title">{profile.leadership.role}</h3>
                     <p className="ee-institution">{profile.leadership.organization} · {profile.leadership.location}</p>
                     <span className="ee-period-tag">{profile.leadership.period}</span>
@@ -569,7 +566,7 @@ export default function App() {
             <GlassCard elevated className="contact-cta-card reveal">
               <div className="contact-lead">
               <h2 className="contact-cta-headline">
-                Open to full-time ML / AI Engineer roles, <br className="break-desktop" />
+                Open to full-time ML{'\u00a0'}/{'\u00a0'}AI Engineer roles, <br className="break-desktop" />
                 <span className="hero-cyan-gradient">remote or on-site.</span>
               </h2>
 

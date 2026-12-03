@@ -460,7 +460,7 @@ export function HeroScene({ src = '/profile-photo.jpeg', alt }) {
         <div ref={mountRef} className="hero-scene-canvas" aria-hidden="true" />
       )}
       <figcaption className="hero-scene-caption">
-        <span className="hero-scene-hint">Rendered in 3D from my photo — move your cursor</span>
+        <span className="hero-scene-hint">Rendered in 3D from my photo. Move your cursor.</span>
       </figcaption>
     </figure>
   )

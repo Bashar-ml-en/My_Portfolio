@@ -162,7 +162,7 @@ export const profile: Profile = {
     {
       icon: '👥',
       label: 'Student Community Leadership',
-      highlight: 'President — Sudanese Student Community (500+ Members)',
+      highlight: 'President, Sudanese Student Community (500+ Members)',
     },
     {
       icon: '⚡',
@@ -213,16 +213,16 @@ export const profile: Profile = {
     location: 'Kuala Lumpur, Malaysia (Malaysia’s largest integrated agribusiness group)',
     period: 'Apr 2026 – Oct 2026',
     summary:
-      'Architected talent and enterprise workflows, designed robust Azure cloud ETL pipelines, and conducted internal penetration testing across agribusiness systems.',
+      'Architected talent and enterprise workflows, designed Azure cloud ETL pipelines, and conducted internal penetration testing across agribusiness systems.',
     bullets: [
       'Architected a Talent Management System (TMS) with React + TypeScript frontend and Django REST backend, implementing RBAC, employee lifecycle workflows, and audit-compliant data handling.',
-      'Designed and executed ETL pipelines and Azure cloud data migration strategies, ensuring data integrity, schema normalization, and end-to-end traceability.',
+      'Designed and executed ETL pipelines and Azure cloud data migrations with data-integrity checks, schema normalization and end-to-end traceability.',
       'Conducted penetration testing and vulnerability assessments across internal systems, documenting findings and recommending remediation aligned to enterprise security standards.',
       'Collaborated cross-functionally with HR, IT, and business stakeholders to translate operational requirements into production-grade technical solutions.',
     ],
   },
   leadership: {
-    role: 'President — Sudanese Student Community (500+ Members)',
+    role: 'President, Sudanese Student Community (500+ Members)',
     organization: 'Sudanese Student Community',
     location: 'Kuala Lumpur, Malaysia',
     period: 'Nov 2024 – Nov 2025',
@@ -282,7 +282,7 @@ export const profile: Profile = {
     liveDemoLabel: 'Live Demo',
     expandLabel: 'Expand details ↓',
     collapseLabel: 'Collapse details ↑',
-    footer: 'Designed with Autonomous Neural Engineering System. © 2026 Bashar Ibrahem.',
+    footer: '© 2026 Bashar Ibrahem',
     githubStatsAlt: 'GitHub stats for Bashar-ml-en',
   },
 }

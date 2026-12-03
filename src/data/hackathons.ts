@@ -28,7 +28,7 @@ export type HackathonProject = {
 export const hackathons: HackathonProject[] = [
   {
     id: 'autoguard-ai',
-    title: 'AutoGuard AI — Autonomous AI Red-Teaming & Prompt Hardening',
+    title: 'AutoGuard AI: Autonomous AI Red-Teaming & Prompt Hardening',
     hackathon: 'Google All Things Agentic Hackathon',
     track: 'The Taskmaster Track',
     badgeColor: 'linear-gradient(135deg, #FF8A3D, #FFB27A)',
@@ -93,7 +93,7 @@ export const hackathons: HackathonProject[] = [
   },
   {
     id: 'smartflow-one',
-    title: 'SmartFlow One — AI-Powered Financial Document Intelligence',
+    title: 'SmartFlow One: AI-Powered Financial Document Intelligence',
     hackathon: 'Experian Digital Transformation Hackathon',
     track: 'Lab 1: Digital Transformation & Operations',
     badgeColor: 'linear-gradient(135deg, #FF8A3D, #3B82F6 60%, #6366F1)',
@@ -160,7 +160,7 @@ export const hackathons: HackathonProject[] = [
   },
   {
     id: 'rakyatos',
-    title: 'RakyatOS — Grounded Civic & Anti-Scam Intelligence OS',
+    title: 'RakyatOS: Grounded Civic & Anti-Scam Intelligence OS',
     hackathon: 'RektHackathon 2026',
     track: 'AI Civic Infrastructure & Fraud Defense',
     badgeColor: 'linear-gradient(135deg, #10B981, #FF8A3D 50%, #3B82F6)',
