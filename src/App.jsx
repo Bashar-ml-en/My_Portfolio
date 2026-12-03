@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BackToTop } from './components/BackToTop.jsx'
 import { HeroScene } from './components/HeroScene.jsx'
+import { ParticleField } from './components/ParticleField.jsx'
 import { GlassCard, SectionHeading, TagChip } from './components/Primitives.jsx'
 import { ProjectCard } from './components/ProjectCard.jsx'
 import { CertificateCard } from './components/CertificateCard.jsx'
@@ -172,6 +173,7 @@ export default function App() {
 
   return (
     <div className="portfolio-app">
+      <ParticleField />
       <ScrollProgress />
       <BackToTop />
 

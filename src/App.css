@@ -2834,3 +2834,10 @@ main > section:last-of-type { padding-bottom: clamp(56px, 7vw, 96px); }
 @media (max-width: 520px) { .hk-media .hk-steps { grid-template-columns: 1fr; } }
 .hk-media:not(:has(.hk-photo)) .hk-steps { grid-template-columns: 1fr; }
 .hk-media:not(:has(.hk-photo)) .hk-step { padding: 12px 10px; font-size: 15px; }
+
+/* ── site-wide 3D ember field ── */
+html, body { background-color: var(--surface-base); }
+.particle-field { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+#main-content, .site-footer, footer { position: relative; z-index: 1; }
+/* sections are transparent so the field reads through; cards stay solid for legibility */
+#main-content > section { background: transparent !important; }
