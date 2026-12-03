@@ -521,7 +521,7 @@ export default function App() {
                   </div>
                   <div className="ee-highlight-item">
                     <span className="ee-highlight-val">{profile.education.period}</span>
-                    <span className="ee-highlight-lbl">Study Period</span>
+                    <span className="ee-highlight-lbl">Graduated</span>
                   </div>
                 </div>
 

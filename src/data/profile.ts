@@ -93,7 +93,7 @@ export const profile: Profile = {
   github: 'https://github.com/Bashar-ml-en',
   linkedin: 'https://www.linkedin.com/in/bashar-ibrahem-24a8b8296',
   resumePath: '/Bashar_Ibrahem_MLEngineer.pdf',
-  bio: 'Machine Learning Engineer with end-to-end production experience building ML systems, automated data pipelines, and AI-powered applications. Computer Science (Data Science) graduate from Albukhary International University with Dean’s List recognition (CGPA 3.45/4.00). Proven ability to design leakage-safe Scikit-Learn pipelines, integrate transformer-based NLP microservices, and build autonomous multi-agent taskmasters.',
+  bio: 'Machine Learning Engineer with end-to-end production experience building ML systems, automated data pipelines, and AI-powered applications. Computer Science (Data Science) graduate from Albukhary International University with Dean’s List recognition (CGPA 3.48/4.00). Proven ability to design leakage-safe Scikit-Learn pipelines, integrate transformer-based NLP microservices, and build autonomous multi-agent taskmasters.',
   hero: {
     statusBadge: 'Available · Full-time ML/AI roles · Malaysia & remote',
     eyebrow: 'Autonomous AI & Machine Learning Engineer',
@@ -101,7 +101,7 @@ export const profile: Profile = {
     headlineAccent: 'trust in production.',
     subtitle: 'Hi, I’m Bashar — Autonomous AI & Machine Learning Engineer.',
     intro:
-      'Computer Science (Data Science) graduate from Albukhary International University (CGPA 3.45 / Dean’s List). I architect autonomous multi-agent taskmasters, leakage-safe Scikit-Learn pipelines, and enterprise data architectures with verified reproducible metrics.',
+      'Computer Science (Data Science) graduate from Albukhary International University (CGPA 3.48 / Dean’s List). I architect autonomous multi-agent taskmasters, leakage-safe Scikit-Learn pipelines, and enterprise data architectures with verified reproducible metrics.',
     typingPhrases: [
       'I build Autonomous Multi-Agent DAGs',
       'I architect Leakage-Safe ML Pipelines',
@@ -138,7 +138,7 @@ export const profile: Profile = {
       detail: 'SQL & Pandas Pipelines with Normalization',
     },
     {
-      value: '3.45 / 4.00',
+      value: '3.48 / 4.00',
       label: 'Academic CGPA · Dean’s List',
       detail: 'Albukhary International University (Data Science)',
     },
@@ -146,13 +146,13 @@ export const profile: Profile = {
   tickerItems: [
     {
       icon: '🏢',
-      label: 'IT & Data Engineer',
+      label: 'Software Development & Data Engineer Intern',
       highlight: 'Tradewinds M Berhad (Kuala Lumpur, Malaysia)',
     },
     {
       icon: '🎓',
       label: 'B.Sc. Computer Science (Data Science)',
-      highlight: 'Albukhary International University · CGPA 3.45 (Dean’s List)',
+      highlight: 'Albukhary International University · CGPA 3.48 (Dean’s List)',
     },
     {
       icon: '🚀',
@@ -196,20 +196,19 @@ export const profile: Profile = {
     degree: 'Bachelor of Computer Science (Data Science)',
     institution: 'Albukhary International University (AIU)',
     location: 'Alor Setar, Kedah, Malaysia',
-    period: 'Oct 2023 – Present',
-    cgpa: '3.45 / 4.00',
+    period: 'Nov 2026',
+    cgpa: '3.48 / 4.00',
     honors: 'Dean’s List Award for Academic Excellence',
     coursework: [
       'Machine Learning',
-      'Data Engineering',
-      'Statistical Modeling',
-      'Natural Language Processing (NLP)',
-      'Database Systems & SQL',
-      'Cloud Computing'
+      'Deep Neural Networks',
+      'Distributed Systems',
+      'Algorithms & Data Structures',
+      'Relational Database Systems'
     ],
   },
   experience: {
-    role: 'IT & Data Engineer — Full-Stack, ETL & Security Engineering',
+    role: 'Software Development & Data Engineer Intern',
     company: 'Tradewinds M Berhad',
     location: 'Kuala Lumpur, Malaysia (Malaysia’s largest integrated agribusiness group)',
     period: 'Apr 2026 – Oct 2026',
@@ -274,8 +273,8 @@ export const profile: Profile = {
     consoleTitle: 'Engineer Live Signal',
     consoleRows: [
       { term: 'FOCUS', detail: 'Autonomous AI Agents & Production ML' },
-      { term: 'EDUCATION', detail: 'Albukhary Int University (CGPA 3.45 / Dean’s List)' },
-      { term: 'ENTERPRISE', detail: 'Tradewinds M Berhad (IT & Data Engineer)' },
+      { term: 'EDUCATION', detail: 'Albukhary Int University (CGPA 3.48 / Dean’s List)' },
+      { term: 'ENTERPRISE', detail: 'Tradewinds M Berhad (Software Development & Data Engineer Intern)' },
       { term: 'LOCATION', detail: 'Kuala Lumpur, Malaysia (Open to Global Roles)' },
       { term: 'STATUS', detail: '● Available for Full-Time Roles' },
     ],
