@@ -8,7 +8,9 @@ import { CertificateCard } from './components/CertificateCard.jsx'
 import { CertificateModal } from './components/CertificateModal.jsx'
 import { ScrollProgress } from './components/ScrollProgress.jsx'
 import { profile } from './data/profile.ts'
-import { filters, projects } from './data/projects.ts'
+import { projects } from './data/projects.ts'
+
+const HACKATHON_PROJECT_IDS = new Set(['autoguard-ai', 'smartflow-one', 'rakyatos'])
 import { skillGroups } from './data/skills.ts'
 import { certificateCategories, certificates } from './data/certificates.ts'
 import { hackathons } from './data/hackathons.ts'
@@ -114,19 +116,19 @@ function useActiveSection(sectionIds) {
 
 /* ── Main App ─────────────────────────────────────────────── */
 export default function App() {
-  const [activeFilter, setActiveFilter] = useState('All')
   const [activeCertCategory, setActiveCertCategory] = useState('All')
   const [selectedCertModal, setSelectedCertModal] = useState(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [copyStatus, setCopyStatus] = useState(null)
 
-  const sectionIds = useMemo(() => ['hero', 'projects', 'hackathons', 'capabilities', 'certificates', 'about', 'contact'], [])
+  const sectionIds = useMemo(() => ['hero', 'hackathons', 'projects', 'capabilities', 'certificates', 'about', 'contact'], [])
   const activeSection = useActiveSection(sectionIds)
 
-  const visibleProjects = useMemo(() => {
-    if (activeFilter === 'All') return projects
-    return projects.filter((project) => project.filter === activeFilter)
-  }, [activeFilter])
+  // AutoGuard, SmartFlow and RakyatOS live in the Hackathons section; don't repeat them here
+  const visibleProjects = useMemo(
+    () => projects.filter((project) => !HACKATHON_PROJECT_IDS.has(project.id)),
+    [],
+  )
 
   const visibleCertificates = useMemo(() => {
     return activeCertCategory === 'All'
@@ -282,7 +284,7 @@ export default function App() {
 
                 {/* CTA Cluster */}
                 <div className="hero-cta-cluster">
-                  <a href="#projects" className="btn-stitch-primary">
+                  <a href="#hackathons" className="btn-stitch-primary">
                     <span>{profile.hero.primaryCta}</span>
                     <span className="btn-arrow" aria-hidden="true">↗</span>
                   </a>
@@ -298,10 +300,6 @@ export default function App() {
 
                 </div>
 
-                <div className="hero-verification-tag">
-                  <span className="tag-check" aria-hidden="true">✓</span>
-                  <span>{profile.hero.verifiedBadge} · Albukhary International University (Dean’s List)</span>
-                </div>
               </div>
 
               {/* Right Column: img → three.js particle portrait */}
@@ -322,7 +320,24 @@ export default function App() {
         </section>
 
 
-        {/* ── 4. Featured Engineering Projects ─────────────── */}
+        {/* ── 3. Hackathons ──────────────────────────────────── */}
+        <section id="hackathons" className="hackathons-section" aria-labelledby="hackathons-title">
+          <div className="section-container">
+            <SectionHeading
+              id="hackathons-title"
+              title={profile.sections.hackathons.title}
+              text={profile.sections.hackathons.text}
+              split
+            />
+            <div className="hk-list">
+              {hackathons.map((h, i) => (
+                <HackathonCard key={h.id} hackathon={h} index={i} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── 4. More Engineering Projects ─────────────── */}
         <section id="projects" className="projects-section" aria-label="Featured Engineering Projects">
           <div className="section-container">
             <SectionHeading
@@ -331,25 +346,6 @@ export default function App() {
               text={profile.sections.projects.text}
               split
             />
-
-            {/* Filter Tabs */}
-            <div className="project-filter-tabs" role="tablist" aria-label="Project category filters">
-              {filters.map((filter) => {
-                const isActive = activeFilter === filter
-                return (
-                  <button
-                    key={filter}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    className={`filter-tab-btn ${isActive ? 'filter-tab-active' : ''}`}
-                    onClick={() => setActiveFilter(filter)}
-                  >
-                    <span>{filter}</span>
-                  </button>
-                )
-              })}
-            </div>
 
             {/* Projects Grid */}
             <div className="projects-stream">
@@ -398,22 +394,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* ── Hackathons ──────────────────────────────────── */}
-        <section id="hackathons" className="hackathons-section" aria-labelledby="hackathons-title">
-          <div className="section-container">
-            <SectionHeading
-              id="hackathons-title"
-              title={profile.sections.hackathons.title}
-              text={profile.sections.hackathons.text}
-              split
-            />
-            <div className="hk-list">
-              {hackathons.map((h, i) => (
-                <HackathonCard key={h.id} hackathon={h} index={i} />
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* ── 5. Core Technical Capabilities ──────────────── */}
         <section id="capabilities" className="capabilities-section" aria-label="Core Technical Capabilities">

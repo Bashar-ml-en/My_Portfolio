@@ -101,21 +101,21 @@ export const profile: Profile = {
     headlineAccent: 'trust in production.',
     subtitle: 'Hi, I’m Bashar — Autonomous AI & Machine Learning Engineer.',
     intro:
-      'Computer Science (Data Science) graduate from Albukhary International University (CGPA 3.48 / Dean’s List). I architect autonomous multi-agent taskmasters, leakage-safe Scikit-Learn pipelines, and enterprise data architectures with verified reproducible metrics.',
+      'Computer Science (Data Science) graduate from Albukhary International University. I architect autonomous multi-agent taskmasters, leakage-safe Scikit-Learn pipelines, and enterprise data architectures with verified reproducible metrics.',
     typingPhrases: [
       'I build Autonomous Multi-Agent DAGs',
       'I architect Leakage-Safe ML Pipelines',
       'I build Google Cloud Run Microservices',
       'I ship End-to-End Production ML Systems'
     ],
-    primaryCta: 'Explore Featured Projects',
+    primaryCta: 'See my hackathon builds',
     secondaryCta: 'GitHub Profile',
     resumeCta: 'Download Resume / CV',
     verifiedBadge: 'Verified Production Architectures',
   },
   nav: [
-    { label: 'Projects', href: '#projects' },
     { label: 'Hackathons', href: '#hackathons' },
+    { label: 'Projects', href: '#projects' },
     { label: 'Capabilities', href: '#capabilities' },
     { label: 'Certifications', href: '#certificates' },
     { label: 'Experience', href: '#about' },
@@ -252,8 +252,8 @@ export const profile: Profile = {
     },
     projects: {
       label: 'REAL-WORLD DEPLOYED · PRODUCTION-READY AGENTS',
-      title: 'Featured Engineering Projects',
-      text: 'Explore Bashar’s flagship autonomous systems and production ML pipelines with verified reproducible metrics, live demos, and case studies.',
+      title: 'More engineering projects',
+      text: 'Production ML pipelines, a six-month capstone data platform and earlier builds, beyond the hackathons above.',
     },
     certificates: {
       label: 'VERIFIED CREDENTIALS · CONTINUOUS LEARNING',

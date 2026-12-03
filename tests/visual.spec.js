@@ -6,6 +6,7 @@ const SECTIONS = ['projects', 'hackathons', 'capabilities', 'certificates', 'abo
 const IGNORED = [/status of 503/, /github-readme-stats/]
 
 test('portfolio renders: 3D hero, hackathons, whole certificates, no errors', async ({ page }, info) => {
+  test.setTimeout(60_000) // many section screenshots over an animated canvas
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (m) => m.type() === 'error' && !IGNORED.some((r) => r.test(m.text())) && errors.push(m.text()))
