@@ -30,14 +30,14 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "my-portfolio-gilt-three-83.vercel.app"
         }
       ],
-      "destination": "https://bashar-my-portfolio.vercel.app/:path*",
+      "destination": "https://bashar-my-portfolio.vercel.app/$1",
       "permanent": true
     }
   ]
