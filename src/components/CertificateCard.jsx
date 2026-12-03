@@ -1,4 +1,4 @@
-import { Button, GlassCard, Pill } from './Primitives.jsx'
+import { GlassCard, Pill } from './Primitives.jsx'
 import { getTechMeta } from '../data/skills.ts'
 
 export function CertificateCard({ certificate, onOpenModal, index }) {
@@ -17,20 +17,21 @@ export function CertificateCard({ certificate, onOpenModal, index }) {
 
       <div className="cert-preview-box" onClick={() => onOpenModal(certificate)} role="button" tabIndex={0}>
         <img
+          onError={(e) => { e.currentTarget.style.display = 'none' }}
           src={certificate.imageUrl}
           alt={`${certificate.title} Preview`}
           className="cert-thumbnail"
           loading="lazy"
         />
         <div className="cert-preview-overlay">
-          <span>🔍 Zoom Certificate</span>
+          <span>View full certificate</span>
         </div>
       </div>
 
       <h3 className="cert-title">{certificate.title}</h3>
       <p className="cert-desc">{certificate.description}</p>
 
-      <div className="tech-pills" aria-label="Certificate skills">
+      <div className="cert-skill-chips" aria-label="Certificate skills">
         {certificate.skills.map((skill) => {
           const meta = getTechMeta(skill)
           return (
@@ -42,17 +43,12 @@ export function CertificateCard({ certificate, onOpenModal, index }) {
       </div>
 
       <div className="cert-actions">
-        <Button href={certificate.verifyUrl} target="_blank" rel="noreferrer" variant="primary">
-          Verify on Coursera ↗
-        </Button>
-        <Button
-          as="button"
-          type="button"
-          variant="ghost"
-          onClick={() => onOpenModal(certificate)}
-        >
-          View Certificate
-        </Button>
+        <a href={certificate.verifyUrl} target="_blank" rel="noreferrer" className="cert-action-link">
+          Verify on Coursera <span aria-hidden="true">↗</span>
+        </a>
+        <button type="button" className="cert-action-link muted" onClick={() => onOpenModal(certificate)}>
+          View certificate
+        </button>
       </div>
     </GlassCard>
   )

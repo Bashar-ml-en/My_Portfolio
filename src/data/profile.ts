@@ -95,7 +95,7 @@ export const profile: Profile = {
   resumePath: '/Bashar_Ibrahem_MLEngineer.pdf',
   bio: 'Machine Learning Engineer with end-to-end production experience building ML systems, automated data pipelines, and AI-powered applications. Computer Science (Data Science) graduate from Albukhary International University with Dean’s List recognition (CGPA 3.45/4.00). Proven ability to design leakage-safe Scikit-Learn pipelines, integrate transformer-based NLP microservices, and build autonomous multi-agent taskmasters.',
   hero: {
-    statusBadge: 'STATUS: AVAILABLE // FULL-TIME ML/AI ROLES (MALAYSIA & REMOTE)',
+    statusBadge: 'Available · Full-time ML/AI roles · Malaysia & remote',
     eyebrow: 'Autonomous AI & Machine Learning Engineer',
     headline: 'I build AI agents & ML systems you can',
     headlineAccent: 'trust in production.',
@@ -117,7 +117,7 @@ export const profile: Profile = {
     { label: 'Projects', href: '#projects' },
     { label: 'Capabilities', href: '#capabilities' },
     { label: 'Certifications', href: '#certificates' },
-    { label: 'Experience & Education', href: '#about' },
+    { label: 'Experience', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ],
   proofStats: [
@@ -196,7 +196,7 @@ export const profile: Profile = {
     institution: 'Albukhary International University (AIU)',
     location: 'Alor Setar, Kedah, Malaysia',
     period: 'Oct 2023 – Present',
-    cgpa: '3.45 / 4.00 (without internship grade)',
+    cgpa: '3.45 / 4.00',
     honors: 'Dean’s List Award for Academic Excellence',
     coursework: [
       'Machine Learning',
@@ -251,12 +251,12 @@ export const profile: Profile = {
       text: 'Engineered across modern AI workflows: from multi-agent DAG orchestration and model reasoning to API delivery, cloud containers, and glassmorphic dashboards.',
     },
     projects: {
-      label: 'REAL-WORLD DEPLOYED // PRODUCTION-READY AGENTS',
+      label: 'REAL-WORLD DEPLOYED · PRODUCTION-READY AGENTS',
       title: 'Featured Engineering Projects',
       text: 'Explore Bashar’s flagship autonomous systems and production ML pipelines with verified reproducible metrics, live demos, and case studies.',
     },
     certificates: {
-      label: 'VERIFIED CREDENTIALS // CONTINUOUS LEARNING',
+      label: 'VERIFIED CREDENTIALS · CONTINUOUS LEARNING',
       title: 'Audited Certifications & Credentials',
       text: 'Verified professional certifications covering Machine Learning, Deep Learning & Keras, MLOps Model Tracking, Data Engineering, and SQL Databases.',
     },

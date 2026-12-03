@@ -18,7 +18,8 @@ export function BackToTop() {
 
   return (
     <button
-      className={`back-to-top ${visible ? 'visible' : ''}`}
+      className={`back-to-top-btn ${visible ? 'visible' : ''}`}
+      tabIndex={visible ? 0 : -1}
       onClick={scrollToTop}
       aria-label="Back to top"
       type="button"

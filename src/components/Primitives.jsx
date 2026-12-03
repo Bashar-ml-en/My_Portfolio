@@ -23,18 +23,18 @@ export function TagChip({ children, icon, className = '', color }) {
   const style = color ? { '--chip-accent': color } : {}
   return (
     <span className={`tag-chip ${className}`.trim()} style={style}>
-      {icon && <span className="tag-chip-icon" aria-hidden="true">{icon}</span>}
+      <span className="tag-chip-dot" aria-hidden="true" />
       <span>{children}</span>
     </span>
   )
 }
 
 export function Pill({ children, className = '', color, icon, style = {}, ...props }) {
-  const customStyle = color ? { '--brand-color': color, ...style } : style
+  const customStyle = color ? { '--chip-accent': color, ...style } : style
 
   return (
-    <span className={`pill ${className}`.trim()} style={customStyle} {...props}>
-      {icon && <span className="pill-icon" aria-hidden="true">{icon}</span>}
+    <span className={`tag-chip ${className}`.trim()} style={customStyle} {...props}>
+      <span className="tag-chip-dot" aria-hidden="true" />
       <span>{children}</span>
     </span>
   )

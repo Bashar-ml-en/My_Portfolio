@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatedCounter } from './components/AnimatedCounter.jsx'
 import { BackToTop } from './components/BackToTop.jsx'
 import { GitHubStats } from './components/GitHubStats.jsx'
-import { ProfilePhoto } from './components/ProfilePhoto.jsx'
+import { HeroScene } from './components/HeroScene.jsx'
 import { Button, GlassCard, SectionHeading, TelemetryStat, TagChip } from './components/Primitives.jsx'
 import { ProjectCard } from './components/ProjectCard.jsx'
 import { CertificateCard } from './components/CertificateCard.jsx'
@@ -187,7 +187,7 @@ export default function App() {
                 <circle cx="12" cy="12" r="3" fill="#00f2fe" />
               </svg>
             </span>
-            <span className="navbar-brand-text">BASHAR IBRAHEM // AI ENG</span>
+            <span className="navbar-brand-text">Bashar Ibrahem<span className="navbar-brand-role">AI / ML Engineer</span></span>
           </a>
 
           <nav className="navbar-desktop-nav" aria-label="Main Navigation">
@@ -212,8 +212,8 @@ export default function App() {
               download="Bashar_Ibrahem_MLEngineer.pdf"
               className="navbar-cv-btn"
             >
-              <span>BROWSE CODE / CV</span>
-              <span className="btn-glyph" aria-hidden="true">↗</span>
+              <span>Résumé</span>
+              <span className="btn-glyph" aria-hidden="true">↓</span>
             </a>
 
             <button
@@ -248,7 +248,7 @@ export default function App() {
                 className="mobile-nav-cv-btn"
                 onClick={() => setMenuOpen(false)}
               >
-                <span>DOWNLOAD RESUME / CV 📄</span>
+                <span>Download résumé (PDF)</span>
               </a>
             </nav>
           </div>
@@ -318,29 +318,9 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Right Column: Profile Photo + Live Signal Telemetry Console */}
-              <div className="hero-visual-col reveal">
-                <ProfilePhoto src="/profile-photo.jpeg" alt={`${profile.name} — ${profile.title}`} />
-
-                <GlassCard className="hero-signal-console" aria-label="Engineer live signal console">
-                  <div className="console-titlebar">
-                    <div className="console-dots" aria-hidden="true">
-                      <span className="dot red" />
-                      <span className="dot yellow" />
-                      <span className="dot green" />
-                    </div>
-                    <span className="console-kicker-text">{profile.ui.consoleKicker}</span>
-                  </div>
-
-                  <div className="console-rows">
-                    {profile.ui.consoleRows.map((row) => (
-                      <div key={row.term} className="console-row">
-                        <span className="console-term">{row.term}:</span>
-                        <span className="console-detail">{row.detail}</span>
-                      </div>
-                    ))}
-                  </div>
-                </GlassCard>
+              {/* Right Column: img → three.js particle portrait */}
+              <div className="hero-visual-col">
+                <HeroScene src="/profile-photo.jpeg" alt={`${profile.name} — ${profile.title}`} />
               </div>
             </div>
 
@@ -511,9 +491,8 @@ export default function App() {
               {/* Education Card */}
               <GlassCard elevated className="ee-card education-card reveal">
                 <div className="ee-card-header">
-                  <span className="ee-icon-badge" aria-hidden="true">🎓</span>
-                  <div>
-                    <span className="ee-card-kicker">ACADEMIC EXCELLENCE</span>
+                                    <div>
+                    <span className="ee-card-kicker">Education</span>
                     <h3 className="ee-card-title">{profile.education.degree}</h3>
                     <p className="ee-institution">{profile.education.institution}</p>
                   </div>
@@ -522,7 +501,7 @@ export default function App() {
                 <div className="ee-highlights-strip">
                   <div className="ee-highlight-item">
                     <span className="ee-highlight-val">{profile.education.cgpa}</span>
-                    <span className="ee-highlight-lbl">CGPA Standing</span>
+                    <span className="ee-highlight-lbl">CGPA · excl. internship</span>
                   </div>
                   <div className="ee-highlight-item">
                     <span className="ee-highlight-val">Dean’s List</span>
@@ -535,7 +514,7 @@ export default function App() {
                 </div>
 
                 <div className="ee-coursework-box">
-                  <span className="box-label">&gt; RELEVANT CORE COURSEWORK</span>
+                  <span className="box-label">Relevant coursework</span>
                   <div className="coursework-chips">
                     {profile.education.coursework.map((c) => (
                       <span key={c} className="coursework-chip">{c}</span>
@@ -547,9 +526,8 @@ export default function App() {
               {/* Enterprise Experience Card */}
               <GlassCard elevated className="ee-card experience-card reveal">
                 <div className="ee-card-header">
-                  <span className="ee-icon-badge" aria-hidden="true">🏢</span>
-                  <div>
-                    <span className="ee-card-kicker">ENTERPRISE PRODUCTION EXPERIENCE</span>
+                                    <div>
+                    <span className="ee-card-kicker">Industry experience</span>
                     <h3 className="ee-card-title">{profile.experience.role}</h3>
                     <p className="ee-institution">{profile.experience.company} · {profile.experience.location}</p>
                     <span className="ee-period-tag">{profile.experience.period}</span>
@@ -571,9 +549,8 @@ export default function App() {
               {/* Leadership Card */}
               <GlassCard className="ee-card leadership-card reveal">
                 <div className="ee-card-header">
-                  <span className="ee-icon-badge" aria-hidden="true">👥</span>
-                  <div>
-                    <span className="ee-card-kicker">LEADERSHIP & COMMUNITY IMPACT</span>
+                                    <div>
+                    <span className="ee-card-kicker">Leadership</span>
                     <h3 className="ee-card-title">{profile.leadership.role}</h3>
                     <p className="ee-institution">{profile.leadership.organization} · {profile.leadership.location}</p>
                     <span className="ee-period-tag">{profile.leadership.period}</span>
@@ -610,13 +587,6 @@ export default function App() {
             <GlassCard elevated className="contact-cta-card reveal">
               <div className="contact-cta-ambient" aria-hidden="true" />
 
-              <div className="contact-cta-status">
-                <span className="status-radar-beacon" aria-hidden="true">
-                  <span className="radar-ping" />
-                  <span className="radar-core" />
-                </span>
-                <span>OPEN TO FULL-TIME ML & AI ENGINEER ROLES</span>
-              </div>
 
               <h2 className="contact-cta-headline">
                 Open to full-time ML / AI Engineer roles, <br className="break-desktop" />
