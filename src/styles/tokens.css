@@ -78,6 +78,14 @@
   --space-6: 64px;
   --space-7: 96px;
 
+
+  /* Spacing roles (fluid 360px → 1240px viewport) — use these for layout */
+  --stack-tight: 8px;                                          /* inside a card */
+  --card-pad: clamp(1rem, 0.795rem + 0.909vw, 1.5rem);          /* 16 → 24px */
+  --grid-gap: clamp(1rem, 0.591rem + 1.818vw, 2rem);            /* 16 → 32px */
+  --heading-gap: clamp(2rem, 1.591rem + 1.818vw, 3rem);         /* heading → content 32 → 48px */
+  --section-space: clamp(3.5rem, 2.477rem + 4.545vw, 6rem);     /* between sections 56 → 96px */
+
   /* Responsive Viewports */
   --bp-mobile: 480px;
   --bp-tablet: 768px;
