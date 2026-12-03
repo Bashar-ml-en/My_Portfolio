@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BackToTop } from './components/BackToTop.jsx'
-import { GitHubStats } from './components/GitHubStats.jsx'
 import { HeroScene } from './components/HeroScene.jsx'
 import { GlassCard, SectionHeading, TagChip } from './components/Primitives.jsx'
 import { ProjectCard } from './components/ProjectCard.jsx'
 import { CertificateCard } from './components/CertificateCard.jsx'
 import { CertificateModal } from './components/CertificateModal.jsx'
 import { ScrollProgress } from './components/ScrollProgress.jsx'
-import { githubStatsUrl, profile } from './data/profile.ts'
+import { profile } from './data/profile.ts'
 import { filters, projects } from './data/projects.ts'
 import { skillGroups } from './data/skills.ts'
 import { certificateCategories, certificates } from './data/certificates.ts'
@@ -562,16 +561,6 @@ export default function App() {
               </GlassCard>
             </div>
 
-            {/* GitHub Stats */}
-            <div className="github-stats-wrapper reveal">
-              <GitHubStats
-                src={githubStatsUrl}
-                alt={profile.ui.githubStatsAlt}
-                fallbackTitle={profile.ui.githubStatsAlt}
-                fallbackText="Review active commits and repository builds on GitHub."
-                githubUrl={profile.github}
-              />
-            </div>
           </div>
         </section>
 
@@ -579,9 +568,7 @@ export default function App() {
         <section id="contact" className="contact-cta-section" aria-label="Contact and Recruiter Action">
           <div className="section-container">
             <GlassCard elevated className="contact-cta-card reveal">
-              <div className="contact-cta-ambient" aria-hidden="true" />
-
-
+              <div className="contact-lead">
               <h2 className="contact-cta-headline">
                 Open to full-time ML / AI Engineer roles, <br className="break-desktop" />
                 <span className="hero-cyan-gradient">remote or on-site.</span>
@@ -590,7 +577,9 @@ export default function App() {
               <p className="contact-cta-subtitle">
                 Let’s build reliable, production-ready AI agent systems together. Whether you are scaling an autonomous agent platform or need an experienced ML engineer for generative AI products. Based in Kuala Lumpur, Malaysia · Open to remote or on-site roles, Malaysia or global relocation.
               </p>
+              </div>
 
+              <div className="contact-panel">
               {/* Action Buttons */}
               <div className="contact-cta-actions">
                 <a href={`mailto:${profile.email}`} className="btn-stitch-primary lg">
@@ -641,6 +630,7 @@ export default function App() {
                   </svg>
                   <span>GitHub (Bashar-ml-en)</span>
                 </a>
+              </div>
               </div>
             </GlassCard>
           </div>

@@ -2775,3 +2775,62 @@ a:hover > .btn-arrow { transform: translate(2px, -2px); }
 .modal-close { font-size: 14px; color: var(--text-secondary); border: 1px solid var(--border-glass); border-radius: 999px; padding: 6px 14px; min-height: 40px; width: auto; height: auto; }
 .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .box-label { font-family: var(--font-body); text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; color: var(--text-primary); }
+
+/* ── v4: tighter rhythm, balanced layouts ─────────────────── */
+.projects-section, .hackathons-section, .capabilities-section, .certificates-section,
+.experience-education-section, .contact-cta-section { padding-top: clamp(56px, 7vw, 96px); padding-bottom: 0; }
+main > section:last-of-type { padding-bottom: clamp(56px, 7vw, 96px); }
+.section-heading { margin-bottom: clamp(24px, 3vw, 40px); align-items: end; }
+.section-heading-split .section-heading-text, .section-heading-split p { margin-bottom: 0; }
+
+/* projects: equal rows, no orphan */
+.project-card-secondary-grid { align-items: stretch; }
+@media (min-width: 900px) {
+  .project-card-secondary-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+.project-card-secondary .card-metrics-grid { margin-top: auto; }
+
+/* hackathons: photo + pipeline left, story right — columns end together */
+.hk-list { gap: clamp(32px, 4vw, 56px); }
+.hk-media { display: flex; flex-direction: column; gap: 16px; position: static !important; }
+.hk-media .hk-workflow { margin: 0; }
+.hk-photo img { aspect-ratio: 16 / 10; }
+.hk-card { padding-top: clamp(28px, 3vw, 40px); }
+.hk-tagline, .hk-metrics, .hk-ps, .hk-tech { margin-bottom: 18px; }
+
+/* certificates: 3 across on wide screens, whole image kept */
+@media (min-width: 1100px) { .certificates-grid { grid-template-columns: repeat(3, 1fr); } }
+.certificates-grid { gap: 20px; align-items: stretch; }
+
+/* experience: two balanced columns instead of a narrow timeline */
+.experience-education-grid {
+  max-width: none !important; padding-left: 0 !important;
+  display: grid !important; gap: 20px !important;
+  grid-template-columns: 1fr !important;
+}
+.experience-education-grid::before, .ee-card::before { display: none !important; }
+.ee-card { margin-bottom: 0 !important; }
+@media (min-width: 1000px) {
+  .experience-education-grid {
+    grid-template-columns: 1.25fr 1fr !important;
+    grid-template-areas: 'exp edu' 'exp lead';
+  }
+  .experience-card { grid-area: exp; }
+  .education-card { grid-area: edu; }
+  .leadership-card { grid-area: lead; }
+}
+
+/* contact: headline left, actions right */
+.contact-cta-card { display: grid !important; gap: 32px 64px; align-items: end; padding-block: clamp(40px, 5vw, 64px) 0 !important; }
+@media (min-width: 1000px) { .contact-cta-card { grid-template-columns: 1.3fr 1fr; } }
+.contact-cta-headline { margin-bottom: 16px; max-width: 20ch; }
+.contact-cta-subtitle { margin-bottom: 0; }
+.contact-panel { display: flex; flex-direction: column; gap: 16px; }
+.contact-panel .contact-secondary { margin-top: 0; flex-direction: column; gap: 0; }
+.contact-panel .contact-social-pills { margin-top: 0; }
+.hk-media .hk-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+.hk-media .hk-workflow { padding: 16px; }
+.hk-media .hk-step { font-size: 14px; padding: 8px; grid-template-columns: 26px 1fr; }
+@media (max-width: 520px) { .hk-media .hk-steps { grid-template-columns: 1fr; } }
+.hk-media:not(:has(.hk-photo)) .hk-steps { grid-template-columns: 1fr; }
+.hk-media:not(:has(.hk-photo)) .hk-step { padding: 12px 10px; font-size: 15px; }

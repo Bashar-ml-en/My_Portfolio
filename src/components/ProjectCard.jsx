@@ -152,21 +152,6 @@ export function ProjectCard({ project, labels = {} }) {
         </div>
       </div>
 
-      {/* Preserved Project / Team Image */}
-      {project.image && (
-        <div className="card-team-image-wrapper">
-          <img
-            src={project.image}
-            alt={project.imageCaption || project.title}
-            className="card-team-image"
-            loading="lazy"
-          />
-          {project.imageCaption && (
-            <span className="card-team-image-caption">{project.imageCaption}</span>
-          )}
-        </div>
-      )}
-
       <h3 className="card-secondary-title">{project.title}</h3>
       <p className="card-secondary-desc">{project.description}</p>
 

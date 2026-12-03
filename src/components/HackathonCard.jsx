@@ -65,9 +65,8 @@ export function HackathonCard({ hackathon, index }) {
             <img src={hackathon.image} alt={hackathon.imageCaption || hackathon.title} loading="lazy" decoding="async" />
             <span className="hk-photo-hint">View photo</span>
           </button>
-        ) : (
-          workflow
-        )}
+        ) : null}
+        {workflow}
       </div>
 
       <div className="hk-body">
@@ -97,8 +96,6 @@ export function HackathonCard({ hackathon, index }) {
             <p>{hackathon.solution}</p>
           </div>
         </div>
-
-        {hackathon.image && workflow}
 
         <ul className="hk-tech" aria-label="Technologies used">
           {hackathon.techStack.map((tech) => (
