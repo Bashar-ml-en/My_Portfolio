@@ -25,8 +25,8 @@ function makeSprite(rgb) {
   return c
 }
 
-// The orbit only shows behind these sections; the hero keeps its own scene.
-const ORBIT_SECTIONS = ['hackathons', 'capabilities', 'about']
+// The orbit fills every section after the hero; the hero keeps its own photo scene.
+const HERO_ID = 'hero'
 
 export function ParticleField() {
   const ref = useRef(null)
@@ -47,16 +47,13 @@ export function ParticleField() {
     let smoothScroll = scroll
     let fade = 0 // 0 hidden → 1 fully shown
 
-    // share of the viewport covered by an orbit section (0..1)
+    // share of the viewport NOT covered by the hero (0..1)
     const orbitCoverage = () => {
-      let covered = 0
-      for (const id of ORBIT_SECTIONS) {
-        const el = document.getElementById(id)
-        if (!el) continue
-        const r = el.getBoundingClientRect()
-        covered += Math.max(0, Math.min(r.bottom, h) - Math.max(r.top, 0))
-      }
-      return Math.min(1, covered / h)
+      const hero = document.getElementById(HERO_ID)
+      if (!hero) return 1
+      const r = hero.getBoundingClientRect()
+      const heroVisible = Math.max(0, Math.min(r.bottom, h) - Math.max(r.top, 0))
+      return 1 - heroVisible / h
     }
 
     const seed = () => {
