@@ -25,6 +25,9 @@ function makeSprite(rgb) {
   return c
 }
 
+// The orbit only shows behind these sections; the hero keeps its own scene.
+const ORBIT_SECTIONS = ['hackathons', 'capabilities', 'about']
+
 export function ParticleField() {
   const ref = useRef(null)
 
@@ -42,6 +45,19 @@ export function ParticleField() {
     const mouse = { x: 0, y: 0, tx: 0, ty: 0 }
     let scroll = window.scrollY
     let smoothScroll = scroll
+    let fade = 0 // 0 hidden → 1 fully shown
+
+    // share of the viewport covered by an orbit section (0..1)
+    const orbitCoverage = () => {
+      let covered = 0
+      for (const id of ORBIT_SECTIONS) {
+        const el = document.getElementById(id)
+        if (!el) continue
+        const r = el.getBoundingClientRect()
+        covered += Math.max(0, Math.min(r.bottom, h) - Math.max(r.top, 0))
+      }
+      return Math.min(1, covered / h)
+    }
 
     const seed = () => {
       const small = w < 700
@@ -73,6 +89,9 @@ export function ParticleField() {
 
     const draw = (t) => {
       ctx.clearRect(0, 0, w, h)
+      const target = orbitCoverage() > 0.35 ? 1 : 0
+      fade = reduce ? target : fade + (target - fade) * 0.06
+      if (fade < 0.01) return
       mouse.x += (mouse.tx - mouse.x) * 0.04
       mouse.y += (mouse.ty - mouse.y) * 0.04
       smoothScroll += (scroll - smoothScroll) * 0.08
@@ -112,7 +131,7 @@ export function ParticleField() {
         const depth = Math.min(1, Math.max(0, (z1 + 1.9) / 3.8)) // 0 far → 1 near
         const twinkle = reduce ? 1 : 0.72 + 0.28 * Math.sin(t * 0.0013 + p.phase)
         const size = (2.6 + 7 * depth * depth) * persp
-        ctx.globalAlpha = Math.min(1, (0.28 + 0.72 * depth) * twinkle)
+        ctx.globalAlpha = Math.min(1, (0.28 + 0.72 * depth) * twinkle) * fade
         ctx.drawImage(sprites[p.warm ? 1 : 0], sx - size, sy - size, size * 2, size * 2)
         if (depth > 0.72 && near.length < 270) near.push(sx, sy)
       }
@@ -126,7 +145,7 @@ export function ParticleField() {
         for (let j = i + 2; j < near.length; j += 2) {
           const d = Math.hypot(near[i] - near[j], near[i + 1] - near[j + 1])
           if (d < maxD) {
-            ctx.globalAlpha = (1 - d / maxD) * 0.12
+            ctx.globalAlpha = (1 - d / maxD) * 0.12 * fade
             ctx.beginPath()
             ctx.moveTo(near[i], near[i + 1])
             ctx.lineTo(near[j], near[j + 1])
