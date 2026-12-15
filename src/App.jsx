@@ -380,13 +380,21 @@ export default function App() {
               <h3 className="more-projects-title">More projects</h3>
               <ul className="more-projects-list">
                 {moreProjects.map((p) => (
-                  <li key={p.repo}>
-                    <a href={`https://github.com/Bashar-ml-en/${p.repo}`} target="_blank" rel="noreferrer">
-                      <span className="mp-name">{p.title}</span>
-                      <span className="mp-desc">{p.description}</span>
-                      <span className="mp-tech">{p.tech.join(' · ')}</span>
-                      <span className="mp-arrow" aria-hidden="true">↗</span>
-                    </a>
+                  <li key={p.title}>
+                    {p.repo ? (
+                      <a href={`https://github.com/Bashar-ml-en/${p.repo}`} target="_blank" rel="noreferrer">
+                        <span className="mp-name">{p.title}</span>
+                        <span className="mp-desc">{p.description}</span>
+                        <span className="mp-tech">{p.tech.join(' · ')}</span>
+                        <span className="mp-arrow" aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      <div className="mp-row">
+                        <span className="mp-name">{p.title}</span>
+                        <span className="mp-desc">{p.description}</span>
+                        <span className="mp-tech">{p.tech.join(' · ')}</span>
+                      </div>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -496,7 +504,7 @@ export default function App() {
                   </div>
                   <div className="ee-highlight-item">
                     <span className="ee-highlight-val">Dean’s List</span>
-                    <span className="ee-highlight-lbl">Academic Honors</span>
+                    <span className="ee-highlight-lbl">Plus a full scholarship</span>
                   </div>
                   <div className="ee-highlight-item">
                     <span className="ee-highlight-val">{profile.education.period}</span>
@@ -516,6 +524,19 @@ export default function App() {
 
               {/* Enterprise Experience Card */}
               <GlassCard elevated className="ee-card experience-card reveal">
+                <div className="ee-role-current">
+                  <h3 className="ee-card-title">{profile.currentRole.role}</h3>
+                  <p className="ee-institution">{profile.currentRole.company} · {profile.currentRole.location}</p>
+                  <span className="ee-period-tag">{profile.currentRole.period}</span>
+                  <ul className="ee-bullets-list">
+                    {profile.currentRole.bullets.map((bullet, idx) => (
+                      <li key={idx}>
+                        <span className="bullet-arrow" aria-hidden="true">▸</span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
                 <div className="ee-card-header">
                                     <div>
                     <h3 className="ee-card-title">{profile.experience.role}</h3>

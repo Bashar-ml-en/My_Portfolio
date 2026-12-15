@@ -2914,3 +2914,7 @@ p, li, dd, .hk-tagline, .mp-desc { text-wrap: pretty; }
 .contact-cta-card { padding-top: 40px !important; }
 /* the hero ends at the fold, with its main button on the first screen */
 .hero-stitch-section, #hero { min-height: min(calc(100svh - 72px), 880px); }
+
+/* résumé sync (Dec 2026): a project row without a repo, and the current role above the internship */
+.more-projects-list .mp-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 16px 4px; }
+.ee-role-current { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--border-subtle); }

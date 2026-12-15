@@ -59,6 +59,7 @@ export type Profile = {
   capabilities: Array<{ title: string; text: string; icon: string }>
   education: EducationRecord
   experience: EnterpriseExperienceRecord
+  currentRole: { role: string; company: string; location: string; period: string; bullets: string[] }
   leadership: LeadershipRecord
   sections: {
     hackathons: { label: string; title: string; text: string }
@@ -86,10 +87,10 @@ export type Profile = {
 
 export const profile: Profile = {
   name: 'Bashar Ibrahem',
-  title: 'AI & Machine Learning Engineer | Autonomous Systems & Production ML',
+  title: 'AI & Machine Learning Engineer | Full-Stack Developer',
   location: 'Kuala Lumpur, Malaysia',
   email: 'abulithbisha@gmail.com',
-  phone: '+6017-959-8610',
+  phone: '+60 17-959-8610',
   github: 'https://github.com/Bashar-ml-en',
   linkedin: 'https://www.linkedin.com/in/bashar-ibrahem-24a8b8296',
   resumePath: '/Bashar_Ibrahem_MLEngineer.pdf',
@@ -128,8 +129,8 @@ export const profile: Profile = {
       detail: 'AutoGuard AI Multi-Agent Self-Healing DAG',
     },
     {
-      value: '83%',
-      label: 'Production ML Precision',
+      value: '83.15%',
+      label: 'Production ML Accuracy',
       detail: 'RainToday & Anomaly Detection Pipeline',
     },
     {
@@ -198,7 +199,7 @@ export const profile: Profile = {
     location: 'Alor Setar, Kedah, Malaysia',
     period: 'Nov 2026',
     cgpa: '3.48 / 4.00',
-    honors: 'Dean’s List Award for Academic Excellence',
+    honors: 'Dean’s List; full scholarship for outstanding academic performance',
     coursework: [
       'Machine Learning',
       'Deep Neural Networks',
@@ -213,12 +214,22 @@ export const profile: Profile = {
     location: 'Kuala Lumpur, Malaysia (Malaysia’s largest integrated agribusiness group)',
     period: 'Apr 2026 – Oct 2026',
     summary:
-      'Architected talent and enterprise workflows, designed Azure cloud ETL pipelines, and conducted internal penetration testing across agribusiness systems.',
+      'Built a full-stack talent management system and Azure ETL pipelines for a legacy data migration, and ran penetration tests across internal systems.',
     bullets: [
-      'Architected a Talent Management System (TMS) with React + TypeScript frontend and Django REST backend, implementing RBAC, employee lifecycle workflows, and audit-compliant data handling.',
-      'Designed and executed ETL pipelines and Azure cloud data migrations with data-integrity checks, schema normalization and end-to-end traceability.',
-      'Conducted penetration testing and vulnerability assessments across internal systems, documenting findings and recommending remediation aligned to enterprise security standards.',
-      'Collaborated cross-functionally with HR, IT, and business stakeholders to translate operational requirements into production-grade technical solutions.',
+      'Designed and built a full-stack Talent Management System (React + TypeScript frontend, Django backend) to manage internal talent data.',
+      'Built Azure ETL pipelines for a legacy data migration, moving and reconciling historical data into a modern platform with a teammate.',
+      'Performed penetration testing and vulnerability assessments, supporting security and control improvements.',
+      'Worked embedded with business and IT stakeholders under a senior mentor, delivering across three parallel work streams.',
+    ],
+  },
+  currentRole: {
+    role: 'Writer (Generalist), AI Training',
+    company: 'Mercor',
+    location: 'Remote · contract',
+    period: 'Oct 2026 – Present',
+    bullets: [
+      'Design and write machine learning tasks used to train and evaluate AI models.',
+      'Record video walkthroughs of my problem-solving, step by step; every deliverable passes a multi-stage quality review.',
     ],
   },
   leadership: {
@@ -235,7 +246,7 @@ export const profile: Profile = {
     hackathons: {
       label: 'PRODUCTION HACKATHON BUILDS & INNOVATIONS',
       title: 'Built under the clock: Google, Experian and Microsoft hackathons',
-      text: 'Three AI systems shipped in hackathon weekends, from red-teaming agents to financial document intelligence and a civic anti-scam OS. Event photos and the full pipelines are below.',
+      text: 'Winner or finalist in four AI hackathons: Google All Things Agentic, Experian Digital Transformation, Microsoft RektHackathon and AI Tinkerers KL. Three of the builds, with event photos and full pipelines, are below.',
     },
     about: {
       label: 'About The Engineer',
@@ -253,7 +264,7 @@ export const profile: Profile = {
     projects: {
       label: 'REAL-WORLD DEPLOYED · PRODUCTION-READY AGENTS',
       title: 'More engineering projects',
-      text: 'Production ML pipelines, a six-month capstone data platform and earlier builds, beyond the hackathons above.',
+      text: 'Production ML pipelines, my final year project and earlier builds, beyond the hackathons above.',
     },
     certificates: {
       label: 'VERIFIED CREDENTIALS · CONTINUOUS LEARNING',

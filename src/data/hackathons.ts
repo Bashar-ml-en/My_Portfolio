@@ -87,7 +87,7 @@ export const hackathons: HackathonProject[] = [
     metrics: [
       { label: 'Safety Resilience', value: '98.6%' },
       { label: 'Vulnerability Delta', value: '+70.2%' },
-      { label: 'Automated Tests', value: '14/14 (100%)' },
+      { label: 'Automated Tests', value: '21/21 (100%)' },
       { label: 'Execution Speed', value: '<30s' }
     ]
   },

@@ -49,7 +49,7 @@ export const projects: Project[] = [
     description:
       'Autonomous SecOps Taskmaster agent engineered for the Google All Things Agentic Hackathon. Features a 6-stage DAG state machine that red-teams LLMs, executes parallel sandboxed probing with Gemini 3.7 Flash, and self-heals system prompts via evolutionary Model Armor.',
     details:
-      'Engineered an enterprise DevSecOps toolchain combining a reactive web console, standalone developer CLI, and native GitHub Action. Automatically synthesizes 50+ adversarial attack vectors mapped directly to OWASP LLM Top 10 standards, lifting safety resilience from 28.4% to 98.6% (Grade A+) with 100% automated test coverage (14/14 tests passing).',
+      'Engineered an enterprise DevSecOps toolchain combining a reactive web console, standalone developer CLI, and native GitHub Action. Automatically synthesizes 50+ adversarial attack vectors mapped directly to OWASP LLM Top 10 standards, lifting safety resilience from 28.4% to 98.6% (Grade A+) with 100% automated test coverage (21/21 tests passing).',
     problemStatement:
       'Deploying LLMs in production exposes systems to prompt injection, delimiter escapes, and PII leaks. Manual red-teaming takes weeks and creates security regressions.',
     approachStatement:
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     metrics: [
       { label: 'Safety Resilience', value: '28.4% → 98.6%' },
       { label: 'Vulnerability Delta', value: '+70.2%' },
-      { label: 'Automated Tests', value: '14/14 (100%)' },
+      { label: 'Automated Tests', value: '21/21 (100%)' },
       { label: 'Execution Speed', value: '<30s' }
     ],
     features: [
@@ -136,7 +136,7 @@ export const projects: Project[] = [
     description:
       'Production-grade hourly rainfall forecasting system for 7 Malaysian cities powered by a leakage-safe Scikit-Learn ColumnTransformer pipeline, Random Forest model, FastAPI backend, and React + Vite dashboard.',
     details:
-      'Demonstrates an end-to-end production ML lifecycle: automated Open-Meteo climate data ingestion, Pandera boundary quality gates, leakage-safe feature engineering, cross-validated model evaluation (83% precision, 88.33% ROC-AUC), and 60-minute SQLite caching.',
+      'Demonstrates an end-to-end production ML lifecycle: automated Open-Meteo climate data ingestion, Pandera boundary quality gates, leakage-safe feature engineering, cross-validated model evaluation (83.15% accuracy, 77.23% F1-score, 88.33% ROC-AUC), and 60-minute SQLite caching.',
     tech: [
       'Python',
       'Scikit-Learn',
@@ -149,9 +149,9 @@ export const projects: Project[] = [
       'Open-Meteo API'
     ],
     metrics: [
-      { label: 'Model Precision', value: '83%' },
+      { label: 'Accuracy', value: '83.15%' },
       { label: 'ROC-AUC Score', value: '88.33%' },
-      { label: 'Model Recall', value: '74%' },
+      { label: 'F1-Score', value: '77.23%' },
       { label: 'Cities Monitored', value: '7 Malaysian Hubs' }
     ],
     features: [
@@ -205,19 +205,19 @@ export const projects: Project[] = [
   },
   {
     id: 'ksis-teaps',
-    title: 'KSIS-TEAPS: AI-Powered Institutional Data Platform',
+    title: 'KSIS-TEAPS: Teacher Evaluation & Performance System',
     repo: 'KSIS-TEAPS',
-    badge: '6-MONTH PRODUCTION CAPSTONE',
+    badge: 'FINAL YEAR PROJECT · 2026',
     category: 'Enterprise Data Platform & NLP',
     filter: 'Production ML & Data',
     description:
-      '6-Month production final year capstone AI data platform integrating a DistilBERT transformer microservice for real-time sentiment analysis and noun-chunk extraction on unstructured educator feedback text.',
+      'Final year project (2026): a full-stack teacher evaluation and performance system with a Django backend and React frontend, plus a DistilBERT model that analyses evaluation feedback for performance insights.',
     details:
       'Engineered an enterprise data architecture featuring a weighted KPI scoring engine with immutable audit logging, a formal dispute-recalibration state machine, event-driven WebSocket broadcasting, geofenced attendance tracking, and deterministic RBAC with OAuth authentication.',
     tech: [
       'Python',
       'DistilBERT (Transformers)',
-      'FastAPI',
+      'Django',
       'WebSocket Architecture',
       'OAuth & RBAC',
       'React',

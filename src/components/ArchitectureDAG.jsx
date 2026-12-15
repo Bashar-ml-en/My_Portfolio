@@ -47,7 +47,7 @@ const DAG_STAGES = [
     tech: 'Google Cloud Run · Firestore Audit',
     status: 'VERIFIED DEPLOYMENT',
     desc: 'Packages hardened microservices for Google Cloud Run and registers verified cryptographic state.',
-    telemetry: '14/14 Pytest Passing · CI/CD Pass',
+    telemetry: '21/21 Pytest Passing · CI/CD Pass',
   },
 ]
 

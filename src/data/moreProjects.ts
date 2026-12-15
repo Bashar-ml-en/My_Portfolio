@@ -1,8 +1,13 @@
 // Smaller projects carried over from the original portfolio (Sep 2026),
 // shown as a compact list under the main project cards.
-export type MoreProject = { title: string; repo: string; description: string; tech: string[] }
+export type MoreProject = { title: string; repo?: string; description: string; tech: string[] }
 
 export const moreProjects: MoreProject[] = [
+  {
+    title: 'VaultPay: B2B Procurement Agent with TEE Guardrails',
+    description: 'An agent that never touches payment secrets: an isolated Intel SGX enclave executes each payment with $1,000 per-call caps and vendor allowlists, and a SHA-256 chained ledger records every transaction.',
+    tech: ['TypeScript', 'Intel SGX TEE', 'Verifiable Credentials'],
+  },
   {
     title: 'Iris-Diabetes AI Diagnostic System',
     repo: 'Iris-Diabetes-AI-system-',

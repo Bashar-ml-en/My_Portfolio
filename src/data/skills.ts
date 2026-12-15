@@ -64,7 +64,7 @@ export const skillGroups: SkillGroup[] = [
     spec: 'LEAKAGE-SAFE PIPELINES · STATISTICAL EVALUATION · MODEL TRACKING',
     items: [
       { name: 'Scikit-Learn ColumnTransformer', color: '#F7931E', icon: '🤖' },
-      { name: 'Random Forest (83% Precision)', color: '#10b981', icon: '🌲' },
+      { name: 'Random Forest (83.15% Accuracy)', color: '#10b981', icon: '🌲' },
       { name: 'Supervised Classification & Regression', color: '#38BDF8', icon: '⚖️' },
       { name: 'Pandera Data Validation Quality Gates', color: '#FF6B6B', icon: '🛡️' },
       { name: 'MLflow Model Tracking & Experiment Logging', color: '#0194E2', icon: '📊' },
