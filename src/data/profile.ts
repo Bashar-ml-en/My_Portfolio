@@ -67,6 +67,7 @@ export type Profile = {
     systems: { label: string; title: string }
     stack: { label: string; title: string; text: string }
     projects: { label: string; title: string; text: string }
+    publications: { title: string; text: string }
     certificates: { label: string; title: string; text: string }
     contact: { label: string; title: string; text: string }
   }
@@ -117,6 +118,7 @@ export const profile: Profile = {
   nav: [
     { label: 'Hackathons', href: '#hackathons' },
     { label: 'Projects', href: '#projects' },
+    { label: 'Publications', href: '#publications' },
     { label: 'Capabilities', href: '#capabilities' },
     { label: 'Certifications', href: '#certificates' },
     { label: 'Experience', href: '#about' },
@@ -260,6 +262,10 @@ export const profile: Profile = {
       label: 'REAL-WORLD DEPLOYED · PRODUCTION-READY AGENTS',
       title: 'More engineering projects',
       text: 'Production ML pipelines, my final year project and earlier builds, beyond the hackathons above.',
+    },
+    publications: {
+      title: 'Publications',
+      text: 'Independent research, with the report, code and results open on Zenodo.',
     },
     certificates: {
       label: 'VERIFIED CREDENTIALS · CONTINUOUS LEARNING',

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 const certificateCount = 7
-const SECTIONS = ['projects', 'hackathons', 'capabilities', 'certificates', 'about', 'contact']
+const SECTIONS = ['projects', 'publications', 'hackathons', 'capabilities', 'certificates', 'about', 'contact']
 // external stats image service is flaky and outside our control
 const IGNORED = [/status of 503/, /github-readme-stats/]
 

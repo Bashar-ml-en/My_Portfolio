@@ -16,6 +16,8 @@ import { certificateCategories, certificates } from './data/certificates.ts'
 import { hackathons } from './data/hackathons.ts'
 import { HackathonCard } from './components/HackathonCard.jsx'
 import { moreProjects } from './data/moreProjects.ts'
+import { PublicationCard } from './components/PublicationCard.jsx'
+import { publications } from './data/publications.ts'
 
 /* ── SVG Icons ────────────────────────────────────────────── */
 function LinkedInIcon() {
@@ -121,7 +123,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [copyStatus, setCopyStatus] = useState(null)
 
-  const sectionIds = useMemo(() => ['hero', 'hackathons', 'projects', 'capabilities', 'certificates', 'about', 'contact'], [])
+  const sectionIds = useMemo(() => ['hero', 'hackathons', 'projects', 'publications', 'capabilities', 'certificates', 'about', 'contact'], [])
   const activeSection = useActiveSection(sectionIds)
 
   // AutoGuard, SmartFlow and RakyatOS live in the Hackathons section; don't repeat them here
@@ -402,6 +404,21 @@ export default function App() {
           </div>
         </section>
 
+
+        {/* ── Publications ─────────────────────────────────── */}
+        <section id="publications" className="publications-section" aria-labelledby="publications-title">
+          <div className="section-container">
+            <SectionHeading
+              id="publications-title"
+              title={profile.sections.publications.title}
+              text={profile.sections.publications.text}
+              split
+            />
+            {publications.map((p) => (
+              <PublicationCard key={p.id} publication={p} />
+            ))}
+          </div>
+        </section>
 
         {/* ── 5. Core Technical Capabilities ──────────────── */}
         <section id="capabilities" className="capabilities-section" aria-label="Core Technical Capabilities">

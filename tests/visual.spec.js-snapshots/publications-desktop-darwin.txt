@@ -1,0 +1,41 @@
+Publications
+
+Independent research, with the report, code and results open on Zenodo.
+
+Do Retrieval Cut-offs Travel? Evidence Loss When Settings Are Reused Across Datasets
+
+Bashar Ibrahem Ahmed Hagag, independent researcher. Research report, 1 January 2027. Not peer reviewed.
+
+Can the setting that decides how much text a question-answering system keeps be reused on new data? In a pilot with three public datasets, 33 of 90 reused settings clearly lost evidence. Paper, code and results are open.
+
+Read the report
+↗
+Download the PDF
+↓
+What I tested
+
+I tuned five cut-off rules on one dataset and used them on another, with three public datasets and three scoring methods. I measured how often all the needed evidence was kept, compared with a setting tuned on the new dataset.
+
+What I found
+33 of 90 reused settings clearly lost evidence. The largest loss was 68 points, and every loss above 12 points involved the news dataset.
+In three clear losses that I checked afterwards, re-tuning on 10 usable, labelled questions brought average evidence survival back to about 90%, but in 5% of samples it was about 75% or lower.
+A second experiment compared adaptive rules with a simple top-k rule at the same amount of text. It was inconclusive, and the report says why.
+33 of 90 reused settings clearly lost evidence. Each dot is one rule with one scorer; further left means more evidence lost.
+What to do with it
+
+Before you reuse a cut-off, check it on labelled questions from the new collection.
+
+Limits
+
+The study counts only questions whose evidence the first search found, uses small models, and does not measure the quality of the final answers.
+
+AI assistance
+
+An AI assistant (Claude) helped search the literature, write the code, run the analysis, make the graphs and draft the text.
+
+Citation
+
+Hagag, B. I. A. (2027). Do Retrieval Cut-offs Travel? Evidence Loss When Settings Are Reused Across Datasets. Zenodo. https://doi.org/10.5281/zenodo.25842493
+
+Copy citation
+Licences: CC BY 4.0 (text), MIT (code)
