@@ -1,0 +1,14 @@
+Available · Full-time ML/AI roles · Malaysia & remote
+I build AI agents & ML systems you can trust in production.
+
+Computer Science (Data Science) graduate from Albukhary International University. I architect autonomous multi-agent taskmasters, leakage-safe Scikit-Learn pipelines, and enterprise data architectures with verified reproducible metrics.
+
+See my hackathon builds
+↗
+Download Resume / CV
+21
+Automated tests in AutoGuard AI
+83.15%
+Production ML Accuracy
+3.48 / 4.00
+Academic CGPA · Dean’s List

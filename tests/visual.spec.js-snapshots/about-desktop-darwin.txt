@@ -1,0 +1,51 @@
+Bridging frontier autonomous AI models with verified enterprise production systems.
+Bachelor of Computer Science (Data Science)
+
+Albukhary International University (AIU)
+
+3.48 / 4.00
+CGPA · excl. internship
+Dean’s List
+Plus a full scholarship
+Nov 2026
+Graduated
+Relevant coursework
+Machine Learning
+Deep Neural Networks
+Distributed Systems
+Algorithms & Data Structures
+Relational Database Systems
+Writer (Generalist), AI Training
+
+Mercor · Remote · contract
+
+Oct 2026 – Present
+▸
+Design and write machine learning tasks used to train and evaluate AI models.
+▸
+Record video walkthroughs of my problem-solving, step by step; every deliverable passes a multi-stage quality review.
+Software Development & Data Engineer Intern
+
+Tradewinds M Berhad · Kuala Lumpur, Malaysia (Malaysia’s largest integrated agribusiness group)
+
+Apr 2026 – Oct 2026
+
+Built a full-stack talent management system and Azure ETL pipelines for a legacy data migration, and ran penetration tests across internal systems.
+
+▸
+Designed and built a full-stack Talent Management System (React + TypeScript frontend, Django backend) to manage internal talent data.
+▸
+Built Azure ETL pipelines for a legacy data migration, moving and reconciling historical data into a modern platform with a teammate.
+▸
+Performed penetration testing and vulnerability assessments, supporting security and control improvements.
+▸
+Worked embedded with business and IT stakeholders under a senior mentor, delivering across three parallel work streams.
+President, Sudanese Student Community (500+ Members)
+
+Sudanese Student Community · Kuala Lumpur, Malaysia
+
+Nov 2024 – Nov 2025
+▸
+Led cross-functional technical coordination with university IT teams on data and systems initiatives.
+▸
+Managed structured reporting, knowledge transfer sessions, and operational data-driven planning across a large multicultural organization.

@@ -1,0 +1,111 @@
+Audited Certifications & Credentials
+
+Verified professional certifications covering Machine Learning, Deep Learning & Keras, MLOps Model Tracking, Data Engineering, and SQL Databases.
+
+All
+Machine Learning & Deep Learning
+MLOps & Model Tracking
+Data Engineering & SQL
+IBM
+ID: WB4CTI3FHT5P
+View full certificate
+Machine Learning with Python
+
+Verified completion of IBM’s Machine Learning with Python course on Coursera, covering supervised and unsupervised algorithms, classification, regression, clustering, and Scikit-Learn evaluation.
+
+Machine Learning
+Python
+Scikit-Learn
+Classification
+Regression
+Clustering
+Verify on Coursera
+↗
+View certificate
+IBM
+ID: 22M00JV3SZ98
+View full certificate
+Introduction to Deep Learning & Neural Networks with Keras
+
+Verified completion of IBM’s Deep Learning & Keras course, covering artificial neural networks, activation functions, backpropagation, and multi-layer perceptron model building.
+
+Deep Learning
+Neural Networks
+Keras
+TensorFlow
+Artificial Intelligence
+Verify on Coursera
+↗
+View certificate
+KodeKloud
+ID: S6GPUQ3LSXE5
+View full certificate
+ML Model Development and Tracking: Hands-on Guide
+
+Verified completion of KodeKloud’s MLOps Model Tracking course, covering machine learning experiment logging, model versioning, artifact registration, and production model lifecycle management.
+
+MLOps
+Model Tracking
+MLflow
+Experiment Logging
+Model Lifecycle
+Verify on Coursera
+↗
+View certificate
+KodeKloud
+ID: HQC516DPB9JK
+View full certificate
+Data Engineering Essentials
+
+Verified completion of KodeKloud’s Data Engineering Essentials course, covering data pipeline construction, ETL workflows, data validation, and database management.
+
+Data Engineering
+ETL Pipelines
+Data Pipelines
+Pandera
+Data Quality
+Verify on Coursera
+↗
+View certificate
+IBM
+ID: LH6Z63ORZ6CL
+View full certificate
+Databases and SQL for Data Science with Python
+
+Verified completion of IBM’s Databases and SQL for Data Science course, mastering relational database queries, joins, aggregations, and Python DB-API integration.
+
+SQL
+Relational Databases
+Python DB-API
+SQLite
+Data Analysis
+Verify on Coursera
+↗
+View certificate
+KodeKloud
+ID: 2eb5bbb0…
+View full certificate
+Coursera Labs: Fundamentals of Data Engineering for MLOps
+
+KodeKloud course-completion certificate for the Coursera Labs track on data engineering fundamentals for MLOps, completed through hands-on labs.
+
+Data Engineering
+MLOps
+Hands-on Labs
+Open PDF
+↗
+View certificate
+KodeKloud
+ID: 5842e6f5…
+View full certificate
+Coursera Labs: Model Development & Experiment Tracking for MLOps
+
+KodeKloud course-completion certificate for the Coursera Labs track on model development and experiment tracking for MLOps, completed through hands-on labs.
+
+MLOps
+Model Development
+Experiment Tracking
+Hands-on Labs
+Open PDF
+↗
+View certificate

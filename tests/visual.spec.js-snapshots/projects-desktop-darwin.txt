@@ -1,0 +1,96 @@
+More engineering projects
+
+Production ML pipelines, my final year project and earlier builds, beyond the hackathons above.
+
+FULL-STACK MACHINE LEARNING
+PRODUCTION ML PIPELINE
+Malaysian Hourly Rain Prediction System
+
+Production-grade hourly rainfall forecasting system for 7 Malaysian cities powered by a leakage-safe Scikit-Learn ColumnTransformer pipeline, Random Forest model, FastAPI backend, and React + Vite dashboard.
+
+83.15%
+Accuracy
+88.33%
+ROC-AUC Score
+77.23%
+F1-Score
+7 Malaysian Hubs
+Cities Monitored
+Python
+Scikit-Learn
+FastAPI
+React
+Vite
++4 more
+View Architecture & Features
+▾
+ENTERPRISE DATA PLATFORM & NLP
+FINAL YEAR PROJECT · 2026
+KSIS-TEAPS: Teacher Evaluation & Performance System
+
+Final year project (2026): a full-stack teacher evaluation and performance system with a Laravel backend, a React and TypeScript frontend, and a small Django service that scores the sentiment of written feedback.
+
+6 Months
+Build Duration
+TextBlob
+NLP Engine
+Role-Based
+Access Control
+Laravel + Django
+Backend
+Laravel
+React
+TypeScript
+PostgreSQL
+Python
++3 more
+View Architecture & Features
+▾
+INDUSTRIAL IOT & ANOMALY DETECTION
+ML PIPELINE BUILD
+Predictive Maintenance & Automated Anomaly Detection
+
+End-to-end ML data pipeline for system performance monitoring, replacing reactive manual inspection with automated, always-on anomaly detection at 83% precision.
+
+83%
+Anomaly Precision
+Always-On
+Monitoring Mode
+Automated
+Inspection Cycle
+Python
+Scikit-Learn
+Pandas
+NumPy
+Statistical Modeling
++1 more
+View Architecture & Features
+▾
+More projects
+VaultPay: B2B Procurement Agent with TEE Guardrails
+An agent that never touches payment secrets: an isolated Intel SGX enclave executes each payment with $1,000 per-call caps and vendor allowlists, and a SHA-256 chained ledger records every transaction.
+TypeScript · Intel SGX TEE · Verifiable Credentials
+Iris-Diabetes AI Diagnostic System
+Two-stage medical AI pipeline: classification for diabetes presence, then regression for the exact blood sugar level.
+Python · Scikit-Learn · Pandas
+↗
+Amazon Sentiment Analysis
+NLP pipeline using TF-IDF and LinearSVC to classify Amazon reviews, with text cleaning and class balancing.
+Python · TF-IDF · LinearSVC
+↗
+Credit Scoring Classification Model
+Credit-risk classifier comparing Logistic Regression, Decision Tree and Random Forest.
+Python · Scikit-Learn
+↗
+Sales Trend Forecasting Analysis
+EDA and ARIMA time-series forecasting on retail sales to find seasonal patterns and project revenue.
+Python · ARIMA · Pandas
+↗
+Event Management System
+Full-stack application for organizing, scheduling and managing events.
+Django · Tailwind CSS · SQL
+↗
+Titanic Survival Prediction
+Survival prediction with Random Forest and Logistic Regression, tuned via Grid Search cross-validation.
+Python · Scikit-Learn · Grid Search
+↗

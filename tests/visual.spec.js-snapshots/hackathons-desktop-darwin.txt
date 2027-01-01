@@ -1,0 +1,163 @@
+Built under the clock: Google, DevLeague and Claw Collective hackathons
+
+I built projects for four AI hackathons: Google All Things Agentic, DevLeague by TalentLabs, Claw Collective at Microsoft and AI Tinkerers KL. Three of the builds are below, two with event photos.
+
+Pipeline
+01 / 06
+01
+Threat Boundary Ingestion
+02
+Adversarial Vector Synthesis
+03
+Parallel Sandboxed Probing
+04
+Critic & Leak Analysis
+05
+Evolutionary Model Armor
+06
+Cloud Run & Passport Delivery
+
+Parses target system prompts, business constraints, and confidential variables into an isolated security boundary.
+
+Google All Things Agentic Hackathon
+The Taskmaster Track
+
+AutoGuard AI: Autonomous AI Red-Teaming & Prompt Hardening
+
+Agent workflow that attacks a system prompt, scores the answers and suggests a safer version.
+
+Automated Tests
+21
+Workflow
+6 stages
+Interfaces
+Web, CLI, GitHub Action
+Problem
+
+Deploying LLMs in production exposes systems to jailbreaks, delimiter escapes, and PII leaks.
+
+What we built
+
+A 6-stage workflow sends a set of attacks to the target prompt with Gemini 3.7 Flash, checks the answers with leak rules and an LLM judge, then rewrites the prompt and tests it again.
+
+Google Gemini 3.7 Flash
+Google GenAI SDK
+FastAPI
+Google Cloud Run
+Firestore
+Tailwind CSS
+Pytest
+GitHub Actions
+Open live demo
+↗
+View code
+↗
+Show architecture
+View photo
+Pipeline
+01 / 06
+01
+Report Extraction
+02
+Personal Data Masking
+03
+Chunking and Search
+04
+Figure Extraction
+05
+Dashboard Prototype
+06
+Audio Briefing
+
+Reads text and tables from PDF and Excel files.
+
+DevLeague 2026 by TalentLabs
+Tech+Digital Skills Challenge Series
+
+SmartFlow One: Financial Report Analysis Prototype
+
+Hackathon prototype with sample data, plus a Python pipeline that extracts, masks some personal data and searches PDF and Excel reports.
+
+Status
+Prototype
+Data
+Sample data
+Report Formats
+PDF / Excel
+Search
+TF-IDF
+Problem
+
+Finance teams spend hours finding figures and risks in long reports, and those reports can contain personal data.
+
+What we built
+
+We built a web interface that shows sample figures, and a separate Python pipeline for PDF and Excel reports. The two parts are not connected yet.
+
+React
+Vite
+Tailwind CSS
+Recharts
+Supabase Auth
+Web Speech API
+Python
+scikit-learn
+Open live demo
+↗
+View code
+↗
+Show architecture
+View photo
+Pipeline
+01 / 06
+01
+Bilingual Situation Intake
+02
+ScamShield Threat Screening
+03
+Official Source Grounding
+04
+Anti-Hallucination Guardrail
+05
+Step-by-Step Action Roadmap
+06
+Human-in-the-Loop Consent
+
+Citizens input real-life scenarios (job loss, business permits, suspicious SMS) in Bahasa Melayu or English.
+
+Claw Collective hackathon at Microsoft
+AI Civic Infrastructure & Fraud Defense
+
+RakyatOS: Grounded Civic & Anti-Scam Intelligence OS
+
+Grounded bilingual intelligence layer helping everyday citizens safely navigate government services while proactively screening impersonation scams.
+
+Scam Interception
+Pre-Attack
+Source Grounding
+100% Official
+Hallucinations
+0% (Hard Gate)
+Language Support
+Bilingual (BM/EN)
+Problem
+
+Malaysians lost RM2.97B to online scams in 2025 due to fragmented government portals and rampant SMS/message impersonations. Victims usually seek help after being hit.
+
+What we built
+
+Pre-screens messages with ScamShield, anchors every single factual answer to verified official registries (Semak Mule, NSRC 997, MyGOV), and rejects hallucinations before reaching users.
+
+Python
+FastAPI
+Qwen LLM
+Vector Store
+React
+Tailwind CSS
+Vercel
+PDRM Semak Mule API
+Open live demo
+↗
+View code
+↗
+Show architecture

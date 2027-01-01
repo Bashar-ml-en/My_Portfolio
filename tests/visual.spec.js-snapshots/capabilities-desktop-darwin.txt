@@ -1,0 +1,42 @@
+Core Technical Capabilities Across 5 Production Competencies
+
+Engineered across modern AI workflows: from multi-agent DAG orchestration and model reasoning to API delivery, cloud containers, and glassmorphic dashboards.
+
+Agentic AI & LLMs
+AUTONOMOUS MULTI-AGENT DAGS · REASONING · MODEL ARMOR
+Google Gemini 3.7 Flash
+Google GenAI SDK
+Multi-Agent DAG State Machines
+OWASP LLM Top 10 Red-Teaming
+Model Armor (Evolutionary Prompt Hardening)
+Tool Calling & Function Probing
+Machine Learning & MLOps
+LEAKAGE-SAFE PIPELINES · STATISTICAL EVALUATION · MODEL TRACKING
+Scikit-Learn ColumnTransformer
+Random Forest (83.15% Accuracy)
+Supervised Classification & Regression
+Pandera Data Validation Quality Gates
+MLflow Model Tracking & Experiment Logging
+Automated Anomaly Detection
+NLP & Deep Learning
+SENTIMENT ANALYSIS · TEXT CLASSIFICATION · NEURAL NETWORKS
+TextBlob Sentiment Analysis (NLP Service)
+TensorFlow & Keras (Neural Networks)
+TF-IDF Text Search (FAISS optional)
+Real-Time Sentiment & Noun-Chunk Extraction
+TF-IDF & LinearSVC
+Data Engineering & Cloud
+ENTERPRISE ETL · CLOUD RUN · AZURE MIGRATION · MICROSERVICES
+SQL (100k+ Records, Joins, Normalization)
+Python (Pandas, NumPy)
+Google Cloud Run (Container Microservices)
+Microsoft Azure Data Migration & Pipelines
+FastAPI REST Services & Uvicorn
+Docker & GitHub Actions CI/CD
+Frontend & Telemetry
+GLASSMORPHIC UIS · WEBSOCKET BROADCASTING · LIVE SIGNAL METRICS
+React & Vite
+TypeScript
+Tailwind CSS & Glassmorphism
+WebSocket Real-Time Data Streams
+SVG Telemetry & Interactive Timeline Dashboards
