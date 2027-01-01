@@ -59,7 +59,7 @@ export type Profile = {
   capabilities: Array<{ title: string; text: string; icon: string }>
   education: EducationRecord
   experience: EnterpriseExperienceRecord
-  currentRole: { role: string; company: string; location: string; period: string; bullets: string[] }
+  contractRoles: Array<{ role: string; company: string; location: string; period: string; bullets: string[] }>
   leadership: LeadershipRecord
   sections: {
     hackathons: { label: string; title: string; text: string }
@@ -219,16 +219,26 @@ export const profile: Profile = {
       'Worked embedded with business and IT stakeholders under a senior mentor, delivering across three parallel work streams.',
     ],
   },
-  currentRole: {
-    role: 'Writer (Generalist), AI Training',
-    company: 'Mercor',
-    location: 'Remote · contract',
-    period: 'Oct 2026 – Present',
-    bullets: [
-      'Design and write machine learning tasks used to train and evaluate AI models.',
-      'Record video walkthroughs of my problem-solving, step by step; every deliverable passes a multi-stage quality review.',
-    ],
-  },
+  // newest first
+  contractRoles: [
+    {
+      role: 'Software & AI Reviewer',
+      company: 'Mercor',
+      location: 'Remote · contract',
+      period: 'Nov 2026 – Dec 2026',
+      bullets: ['Reviewed the quality of software and AI tasks made by other contributors.'],
+    },
+    {
+      role: 'Writer (Generalist), AI Training',
+      company: 'Mercor',
+      location: 'Remote · contract',
+      period: 'Oct 2026 – Nov 2026',
+      bullets: [
+        'Designed and wrote machine learning tasks used to train and evaluate AI models.',
+        'Recorded video walkthroughs of my problem-solving, step by step; every deliverable went through a multi-stage quality review.',
+      ],
+    },
+  ],
   leadership: {
     role: 'President, Sudanese Student Community (500+ Members)',
     organization: 'Sudanese Student Community',

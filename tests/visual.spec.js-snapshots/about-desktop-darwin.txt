@@ -15,15 +15,22 @@ Deep Neural Networks
 Distributed Systems
 Algorithms & Data Structures
 Relational Database Systems
+Software & AI Reviewer
+
+Mercor · Remote · contract
+
+Nov 2026 – Dec 2026
+▸
+Reviewed the quality of software and AI tasks made by other contributors.
 Writer (Generalist), AI Training
 
 Mercor · Remote · contract
 
-Oct 2026 – Present
+Oct 2026 – Nov 2026
 ▸
-Design and write machine learning tasks used to train and evaluate AI models.
+Designed and wrote machine learning tasks used to train and evaluate AI models.
 ▸
-Record video walkthroughs of my problem-solving, step by step; every deliverable passes a multi-stage quality review.
+Recorded video walkthroughs of my problem-solving, step by step; every deliverable went through a multi-stage quality review.
 Software Development & Data Engineer Intern
 
 Tradewinds M Berhad · Kuala Lumpur, Malaysia (Malaysia’s largest integrated agribusiness group)

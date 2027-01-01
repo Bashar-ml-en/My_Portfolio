@@ -541,19 +541,21 @@ export default function App() {
 
               {/* Enterprise Experience Card */}
               <GlassCard elevated className="ee-card experience-card reveal">
-                <div className="ee-role-current">
-                  <h3 className="ee-card-title">{profile.currentRole.role}</h3>
-                  <p className="ee-institution">{profile.currentRole.company} · {profile.currentRole.location}</p>
-                  <span className="ee-period-tag">{profile.currentRole.period}</span>
-                  <ul className="ee-bullets-list">
-                    {profile.currentRole.bullets.map((bullet, idx) => (
-                      <li key={idx}>
-                        <span className="bullet-arrow" aria-hidden="true">▸</span>
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                {profile.contractRoles.map((job) => (
+                  <div key={job.role} className="ee-role-contract">
+                    <h3 className="ee-card-title">{job.role}</h3>
+                    <p className="ee-institution">{job.company} · {job.location}</p>
+                    <span className="ee-period-tag">{job.period}</span>
+                    <ul className="ee-bullets-list">
+                      {job.bullets.map((bullet) => (
+                        <li key={bullet}>
+                          <span className="bullet-arrow" aria-hidden="true">▸</span>
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
                 <div className="ee-card-header">
                                     <div>
                     <h3 className="ee-card-title">{profile.experience.role}</h3>
