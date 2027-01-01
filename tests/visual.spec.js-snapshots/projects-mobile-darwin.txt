@@ -50,10 +50,6 @@ More projects
 VaultPay: B2B Procurement Agent Prototype
 Purchasing agent whose payments must pass a policy check: a vendor allowlist and a $1,000 cap per payment. A SHA-256 chained ledger records each decision. The secure hardware (Intel SGX) is emulated in software.
 TypeScript · React · MCP
-Iris-Diabetes AI Diagnostic System
-Two-stage medical AI pipeline: classification for diabetes presence, then regression for the exact blood sugar level.
-Python · Scikit-Learn · Pandas
-↗
 Amazon Sentiment Analysis
 NLP pipeline using TF-IDF and LinearSVC to classify Amazon reviews, with text cleaning and class balancing.
 Python · TF-IDF · LinearSVC
@@ -65,10 +61,6 @@ Python · Scikit-Learn
 Sales Trend Forecasting Analysis
 EDA and ARIMA time-series forecasting on retail sales to find seasonal patterns and project revenue.
 Python · ARIMA · Pandas
-↗
-Event Management System
-Full-stack application for organizing, scheduling and managing events.
-Django · Tailwind CSS · SQL
 ↗
 Titanic Survival Prediction
 Survival prediction with Random Forest and Logistic Regression, tuned via Grid Search cross-validation.

@@ -113,11 +113,9 @@ Operating Pipeline: User Situation (BM/EN) ──> Scam Check (fixed rules) ─�
 | :--- | :--- | :--- | :--- | :--- |
 | **AutoGuard AI** | Autonomous AI Agents / SecOps | Gemini 3.7 Flash, FastAPI, Cloud Run, Firestore, Pytest | **21** automated tests | [App](https://autoguard-ai-agent.vercel.app) • [Code](https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent) |
 | **RainToday Prediction** | Full-Stack ML Pipeline | Python, Scikit-Learn, FastAPI, React, SQLite, Pandera | **83.15%** Accuracy / **88.33%** AUC | [App](https://rain-today-prediction.vercel.app) • [Code](https://github.com/Bashar-ml-en/RainToday-Prediction) |
-| **Iris-Diabetes AI Diagnostic** | Healthcare Supervised ML | Scikit-Learn, Pandas, NumPy, Classification + Regression | Code and notebook | [Code](https://github.com/Bashar-ml-en/Iris-Diabetes-AI-system-) |
 | **Amazon Sentiment Analysis** | NLP & Text Analytics | LinearSVC, TF-IDF Vectorizer, NLTK, Scikit-Learn | Code and notebook | [Code](https://github.com/Bashar-ml-en/Amazon-Sentiment-Analysis-) |
 | **Credit Scoring Model** | FinTech Credit Risk | Logistic Regression, Decision Trees, Random Forest | **80.0%** Accuracy | [Code](https://github.com/Bashar-ml-en/CodeAlpha_Credit_Scoring.Classification-model) |
 | **Sales Trend Forecasting** | Time Series Forecasting | ARIMA, Statsmodels, Pandas, Matplotlib | ARIMA on a mock dataset | [Code](https://github.com/Bashar-ml-en/Salse_Trend_Forcasting_Analysis-) |
-| **Event Management System** | Full-Stack Web Platform | Python, Django ORM, Tailwind CSS, Relational DB | Code | [Code](https://github.com/Bashar-ml-en/event-management-system) |
 | **Titanic Survival Pipeline** | Supervised Classification | Scikit-Learn, Grid Search CV, Random Forest | Code and notebook | [Code](https://github.com/Bashar-ml-en/Taitanic-Survival-Prediction-) |
 | **KSIS-TEAPS** | Full-Stack Application | Laravel, React, TypeScript, PostgreSQL, Django text service | Final year project, 2026 | Private repo |
 

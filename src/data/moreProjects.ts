@@ -9,12 +9,6 @@ export const moreProjects: MoreProject[] = [
     tech: ['TypeScript', 'React', 'MCP'],
   },
   {
-    title: 'Iris-Diabetes AI Diagnostic System',
-    repo: 'Iris-Diabetes-AI-system-',
-    description: 'Two-stage medical AI pipeline: classification for diabetes presence, then regression for the exact blood sugar level.',
-    tech: ['Python', 'Scikit-Learn', 'Pandas'],
-  },
-  {
     title: 'Amazon Sentiment Analysis',
     repo: 'Amazon-Sentiment-Analysis-',
     description: 'NLP pipeline using TF-IDF and LinearSVC to classify Amazon reviews, with text cleaning and class balancing.',
@@ -31,12 +25,6 @@ export const moreProjects: MoreProject[] = [
     repo: 'Salse_Trend_Forcasting_Analysis-',
     description: 'EDA and ARIMA time-series forecasting on retail sales to find seasonal patterns and project revenue.',
     tech: ['Python', 'ARIMA', 'Pandas'],
-  },
-  {
-    title: 'Event Management System',
-    repo: 'event-management-system',
-    description: 'Full-stack application for organizing, scheduling and managing events.',
-    tech: ['Django', 'Tailwind CSS', 'SQL'],
   },
   {
     title: 'Titanic Survival Prediction',
