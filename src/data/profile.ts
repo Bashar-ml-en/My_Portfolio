@@ -94,7 +94,7 @@ export const profile: Profile = {
   github: 'https://github.com/Bashar-ml-en',
   linkedin: 'https://www.linkedin.com/in/bashar-ibrahem-24a8b8296',
   resumePath: '/Bashar_Ibrahem_MLEngineer.pdf',
-  bio: 'Machine Learning Engineer with end-to-end production experience building ML systems, automated data pipelines, and AI-powered applications. Computer Science (Data Science) graduate from Albukhary International University with Dean’s List recognition (CGPA 3.48/4.00). Proven ability to design leakage-safe Scikit-Learn pipelines, integrate transformer-based NLP microservices, and build autonomous multi-agent taskmasters.',
+  bio: 'Machine Learning Engineer with end-to-end production experience building ML systems, automated data pipelines, and AI-powered applications. Computer Science (Data Science) graduate from Albukhary International University with Dean’s List recognition (CGPA 3.48/4.00). Proven ability to design leakage-safe Scikit-Learn pipelines, integrate NLP services, and build autonomous multi-agent taskmasters.',
   hero: {
     statusBadge: 'Available · Full-time ML/AI roles · Malaysia & remote',
     eyebrow: 'Autonomous AI & Machine Learning Engineer',
@@ -124,19 +124,14 @@ export const profile: Profile = {
   ],
   proofStats: [
     {
-      value: '28.4% → 98.6%',
-      label: 'AI Safety Benchmark Uplift',
-      detail: 'AutoGuard AI Multi-Agent Self-Healing DAG',
+      value: '21',
+      label: 'Automated tests in AutoGuard AI',
+      detail: 'AutoGuard AI test suite',
     },
     {
       value: '83.15%',
       label: 'Production ML Accuracy',
       detail: 'RainToday & Anomaly Detection Pipeline',
-    },
-    {
-      value: '100,000+',
-      label: 'Enterprise Records in Production ETL',
-      detail: 'SQL & Pandas Pipelines with Normalization',
     },
     {
       value: '3.48 / 4.00',
@@ -168,7 +163,7 @@ export const profile: Profile = {
     {
       icon: '⚡',
       label: 'Enterprise Hackathon Builds',
-      highlight: 'Experian Hackathon (SmartFlow One) & Microsoft RektHackathon (RakyatOS)',
+      highlight: 'DevLeague 2026 (SmartFlow One) & Claw Collective hackathon at Microsoft (RakyatOS)',
     },
   ],
   capabilities: [
@@ -245,8 +240,8 @@ export const profile: Profile = {
   sections: {
     hackathons: {
       label: 'PRODUCTION HACKATHON BUILDS & INNOVATIONS',
-      title: 'Built under the clock: Google, Experian and Microsoft hackathons',
-      text: 'Winner or finalist in four AI hackathons: Google All Things Agentic, Experian Digital Transformation, Microsoft RektHackathon and AI Tinkerers KL. Three of the builds, with event photos and full pipelines, are below.',
+      title: 'Built under the clock: Google, DevLeague and Claw Collective hackathons',
+      text: 'I built projects for four AI hackathons: Google All Things Agentic, DevLeague by TalentLabs, Claw Collective at Microsoft and AI Tinkerers KL. Three of the builds are below, two with event photos.',
     },
     about: {
       label: 'About The Engineer',

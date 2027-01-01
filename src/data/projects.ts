@@ -49,13 +49,13 @@ export const projects: Project[] = [
     description:
       'Autonomous SecOps Taskmaster agent engineered for the Google All Things Agentic Hackathon. Features a 6-stage DAG state machine that red-teams LLMs, executes parallel sandboxed probing with Gemini 3.7 Flash, and self-heals system prompts via evolutionary Model Armor.',
     details:
-      'Engineered an enterprise DevSecOps toolchain combining a reactive web console, standalone developer CLI, and native GitHub Action. Automatically synthesizes 50+ adversarial attack vectors mapped directly to OWASP LLM Top 10 standards, lifting safety resilience from 28.4% to 98.6% (Grade A+) with 100% automated test coverage (21/21 tests passing).',
+      'Built as a FastAPI app, a command-line tool and a GitHub Action. It combines a fixed set of attacks with extra ones that Gemini writes for the target app. The project has 21 automated tests.',
     problemStatement:
-      'Deploying LLMs in production exposes systems to prompt injection, delimiter escapes, and PII leaks. Manual red-teaming takes weeks and creates security regressions.',
+      'Deploying LLMs in production exposes systems to prompt injection, delimiter escapes, and PII leaks.',
     approachStatement:
-      'Automated 6-stage DAG state machine running non-blocking async probe batches with Gemini 3.7 Flash, dual-gate LLM judge scoring, and evolutionary prompt mutation.',
+      'A 6-stage workflow sends a set of attacks to the target prompt with Gemini 3.7 Flash, checks the answers with leak rules and an LLM judge, then rewrites the prompt and tests it again.',
     resultStatement:
-      'Lifts resilience from 28.4% to 98.6% (Grade A+), eliminates human bottlenecks with <30s execution speed, and packages hardened microservices for Google Cloud Run.',
+      'A working prototype with 21 automated tests. Its safety scores are not measured results yet, so none are shown here.',
     tech: [
       'Python',
       'Google Gemini 3.7 Flash',
@@ -69,60 +69,58 @@ export const projects: Project[] = [
       'OWASP LLM Top 10'
     ],
     metrics: [
-      { label: 'Safety Resilience', value: '28.4% → 98.6%' },
-      { label: 'Vulnerability Delta', value: '+70.2%' },
-      { label: 'Automated Tests', value: '21/21 (100%)' },
-      { label: 'Execution Speed', value: '<30s' }
+      { label: 'Automated Tests', value: '21' },
+      { label: 'Workflow', value: '6 stages' },
+      { label: 'Interfaces', value: 'Web, CLI, GitHub Action' }
     ],
     features: [
-      '⚡ Autonomous 6-Stage DAG Execution Graph with Google laser sweep streaming',
-      '💥 Live Red-Team vs Model Armor Combat Duel Arena with measured confidence',
-      '📜 Real Git-Style Prompt Diff Viewer tracking redlined deletions (-3) and additions (+12)',
-      '🤖 Native CI/CD GitHub Action (action.yml) & CLI (python -m backend.app.cli audit)',
-      '🏷️ OWASP LLM Top 10 automated threat vector synthesis and clearance passport'
+      '⚡ 6-stage workflow with live progress events',
+      '🖥️ Web demo that plays sample data',
+      '🤖 GitHub Action and command-line tool',
+      '🏷️ Attack categories based on the OWASP LLM Top 10'
     ],
     architecture:
       'Client Console / CLI / GitHub Action ──> FastAPI DAG Engine ──> Gemini 3.7 Flash Red-Team ──> Evolutionary Prompt Optimizer ──> Google Cloud Run & Firestore'
   },
   {
     id: 'smartflow-one',
-    title: 'SmartFlow One: AI-Powered Financial Document Intelligence',
+    title: 'SmartFlow One: Financial Report Analysis Prototype',
     repo: 'ai-powered-financial-report-analysis',
     repoUrl: 'https://github.com/vaiyud/ai-powered-financial-report-analysis',
     liveDemo: 'https://ai-powered-financial-report-analysi.vercel.app',
-    badge: 'EXPERIAN HACKATHON BUILD',
-    category: 'Enterprise AI & Privacy Ops',
+    badge: 'DEVLEAGUE 2026 BUILD',
+    category: 'Financial Report Prototype',
     filter: 'Hackathon Builds',
     image: '/hackathons/smartflow-experian-devleague.jpg',
-    imageCaption: 'DevLeague 2026 Hackathon Team — Experian AI Financial Document Intelligence (TalentLabs)',
+    imageCaption: 'DevLeague 2026 hackathon team (TalentLabs), SmartFlow One',
     description:
-      'Enterprise financial document intelligence platform engineered for the Experian Digital Transformation Hackathon. Scrubs PII for 100% PDPA compliance before indexing and synthesizing CFO-level executive insights.',
+      'Hackathon prototype with sample data, plus a Python pipeline that extracts, masks some personal data and searches PDF and Excel reports.',
     details:
-      'Ingests multi-format financial reports (PDF, XLSX, CSV), detects and scrubs NRICs and payment details client-side, creates dense semantic embeddings with FAISS vector indices, and synthesizes risk matrices with Gemini 2.5 Flash and Web Speech audio narration.',
+      'We built a web interface that shows sample figures, and a separate Python pipeline for PDF and Excel reports. The two parts are not connected yet.',
     tech: [
-      'Next.js',
       'React',
-      'Google Gemini 2.5 Flash',
-      'FAISS Vector Index',
-      'Supabase Auth',
-      'Recharts',
+      'Vite',
       'Tailwind CSS',
-      'Web Speech API'
+      'Recharts',
+      'Supabase Auth',
+      'Web Speech API',
+      'Python',
+      'scikit-learn'
     ],
     metrics: [
-      { label: 'PII Protection', value: '100% PDPA' },
-      { label: 'Analysis Turnaround', value: '<15s' },
-      { label: 'Doc Formats', value: 'PDF / XLSX / CSV' },
-      { label: 'Audio Briefing', value: '~30s Voice' }
+      { label: 'Status', value: 'Prototype' },
+      { label: 'Data', value: 'Sample data' },
+      { label: 'Report Formats', value: 'PDF / Excel' },
+      { label: 'Search', value: 'TF-IDF' }
     ],
     features: [
-      '🛡️ Zero-PII Leakage Engine with partial masking preserving audit provenance',
-      '📈 Deterministic Financial Metrics (Revenue, Opex, Net Profit, Cash Flow)',
-      '📑 Page-level citation linking for audit compliance and source grounding',
-      '🎙️ Instant Web Speech API audio executive briefing narrated in ~30 seconds'
+      '📄 PDF and Excel text extraction in Python',
+      '🔒 Pattern rules that mask some personal data',
+      '🔍 TF-IDF search over report text',
+      '🎙️ What-if simulator and audio briefing with sample data'
     ],
     architecture:
-      'Document Drag & Drop ──> Regex PII Masking (PDPA) ──> FAISS Vector Index ──> Gemini 2.5 Flash ──> Risk Severity Matrix ──> Voice Briefing'
+      'PDF / Excel ──> Text Extraction ──> Personal Data Masking ──> TF-IDF Search. Separate: React Dashboard with Sample Data'
   },
   {
     id: 'raintoday-ml',
@@ -170,15 +168,15 @@ export const projects: Project[] = [
     repo: 'rakyatos',
     repoUrl: 'https://github.com/rekthackathon/rakyatos',
     liveDemo: 'https://rakyatos.vercel.app',
-    badge: 'MICROSOFT REKTHACKATHON BUILD',
+    badge: 'CLAW COLLECTIVE HACKATHON BUILD',
     category: 'Civic AI Infrastructure & Fraud Defense',
     filter: 'Hackathon Builds',
     image: '/hackathons/rakyatos-microsoft-rekthackathon.png',
-    imageCaption: 'RektHackathon 2026 Team at Microsoft — RakyatOS Grounded Civic AI & Anti-Scam Platform (Claw Collective)',
+    imageCaption: 'Claw Collective hackathon team at Microsoft, RakyatOS',
     description:
       'Grounded bilingual civic intelligence layer helping citizens safely navigate Malaysian government services while proactively screening SMS and impersonation scams against official fraud registries.',
     details:
-      'Engineered for RektHackathon 2026 at Microsoft. Integrates ScamShield pre-screening cross-referencing PDRM Semak Mule and NSRC 997, backed by strict anti-hallucination hard gates requiring verified citations.',
+      'Built for the Claw Collective hackathon at Microsoft. Integrates ScamShield pre-screening cross-referencing PDRM Semak Mule and NSRC 997, backed by strict anti-hallucination hard gates requiring verified citations.',
     tech: [
       'Python',
       'FastAPI',
@@ -211,33 +209,33 @@ export const projects: Project[] = [
     category: 'Enterprise Data Platform & NLP',
     filter: 'Production ML & Data',
     description:
-      'Final year project (2026): a full-stack teacher evaluation and performance system with a Django backend and React frontend, plus a DistilBERT model that analyses evaluation feedback for performance insights.',
+      'Final year project (2026): a full-stack teacher evaluation and performance system with a Laravel backend, a React and TypeScript frontend, and a small Django service that scores the sentiment of written feedback.',
     details:
-      'Engineered an enterprise data architecture featuring a weighted KPI scoring engine with immutable audit logging, a formal dispute-recalibration state machine, event-driven WebSocket broadcasting, geofenced attendance tracking, and deterministic RBAC with OAuth authentication.',
+      'Built weighted KPI scoring with audit logs, an appraisal workflow where teachers can dispute a score and the principal upholds or revises it, attendance and training records, live notifications, and role-based access with Google sign-in.',
     tech: [
-      'Python',
-      'DistilBERT (Transformers)',
-      'Django',
-      'WebSocket Architecture',
-      'OAuth & RBAC',
+      'Laravel',
       'React',
+      'TypeScript',
       'PostgreSQL',
-      'Docker'
+      'Python',
+      'Django',
+      'TextBlob',
+      'OAuth & RBAC'
     ],
     metrics: [
       { label: 'Build Duration', value: '6 Months' },
-      { label: 'NLP Engine', value: 'DistilBERT Transformer' },
-      { label: 'Audit Logging', value: '100% Immutable' },
-      { label: 'Architecture', value: 'Event-Driven WebSocket' }
+      { label: 'NLP Engine', value: 'TextBlob' },
+      { label: 'Access Control', value: 'Role-Based' },
+      { label: 'Backend', value: 'Laravel + Django' }
     ],
     features: [
-      '🧠 DistilBERT Transformer Microservice for real-time sentiment & keyword extraction',
-      '⚖️ Weighted KPI Scoring Engine with dispute-recalibration state machine',
-      '📡 Event-Driven WebSocket Architecture with geofenced attendance streams',
-      '🔒 Deterministic RBAC with OAuth authentication enforcing data access governance'
+      '🧠 Django text service for feedback sentiment and keyword extraction (TextBlob)',
+      '⚖️ Weighted KPI scoring with a dispute and review workflow',
+      '📡 Live notifications over WebSockets, plus attendance tracking',
+      '🔒 Role-based access with Google sign-in, and audit logs'
     ],
     architecture:
-      'Unstructured Feedback ──> DistilBERT Transformer ──> KPI Scoring Engine ──> WebSocket Broadcaster ──> Audit Ledger'
+      'React App ──> Laravel API ──> KPI Scoring ──> PostgreSQL, with written feedback sent to the Django Text Service'
   },
   {
     id: 'predictive-maintenance',

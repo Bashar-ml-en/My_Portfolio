@@ -68,7 +68,7 @@ export function ProjectCard({ project, labels = {} }) {
                 <span className="telemetry-block-label">THE APPROACH</span>
                 <p className="telemetry-block-text">
                   {project.approachStatement ||
-                    'Autonomous 6-stage DAG with parallel sandboxed probing, dual-gate LLM judge, and evolutionary prompt mutation.'}
+                    'A 6-stage workflow sends a set of attacks to the target prompt with Gemini 3.7 Flash, checks the answers with leak rules and an LLM judge, then rewrites the prompt and tests it again.'}
                 </p>
               </div>
 
@@ -76,7 +76,7 @@ export function ProjectCard({ project, labels = {} }) {
                 <span className="telemetry-block-label">THE RESULT</span>
                 <p className="telemetry-block-text">
                   {project.resultStatement ||
-                    'Resilience lifted from 28.4% to 98.6% (Grade A+), zero manual pen-test bottlenecks, <30s execution speed.'}
+                    'A working prototype with 21 automated tests. Its safety scores are not measured results yet, so none are shown here.'}
                 </p>
               </div>
             </div>

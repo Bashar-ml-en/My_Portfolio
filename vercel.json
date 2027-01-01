@@ -30,6 +30,11 @@
   ],
   "redirects": [
     {
+      "source": "/resume.html",
+      "destination": "/Bashar_Ibrahem_MLEngineer.pdf",
+      "permanent": false
+    },
+    {
       "source": "/(.*)",
       "has": [
         {

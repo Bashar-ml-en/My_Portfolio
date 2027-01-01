@@ -4,9 +4,9 @@
 
 [![Portfolio Status](https://img.shields.io/badge/Portfolio-Live%20Production-00E5FF?style=for-the-badge&logo=vercel&logoColor=black)](https://bashar-my-portfolio.vercel.app)
 [![Google Hackathon](https://img.shields.io/badge/Google%20Hackathon-All%20Things%20Agentic-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent)
-[![Framework](https://img.shields.io/badge/Framework-React%2019%20%7C%20Vite%206-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://vitejs.dev/)
+[![Framework](https://img.shields.io/badge/Framework-React%2019%20%7C%20Vite%208-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://vitejs.dev/)
 [![Language](https://img.shields.io/badge/Language-TypeScript%20%7C%20JSX-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Testing](https://img.shields.io/badge/Test%20Suite-100%25%20Passing-00E5A3?style=for-the-badge&logo=pytest&logoColor=black)](https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent)
+[![AutoGuard: 21 automated tests](https://img.shields.io/badge/AutoGuard-21%20automated%20tests-00E5A3?style=for-the-badge&logo=pytest&logoColor=black)](https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent)
 
 <p align="center">
   <strong>Production-grade engineering portfolio showcasing autonomous multi-agent taskmasters, LLM red-teaming SecOps toolchains, and verified predictive machine learning systems.</strong>
@@ -34,30 +34,25 @@ This portfolio is engineered with a **Recruiter-First hierarchy**: technical dec
 
 ---
 
-## 📊 Verifiable Proof Metrics
+## 📊 Automated Tests
 
-| Metric | Measurement | Verification Standard |
-| :--- | :--- | :--- |
-| **AI Safety Resilience** | **98.6%** | AutoGuard AI Model Armor Benchmark |
-| **Automated Test Coverage** | **14 / 14 (100%)** | Automated `pytest tests/ -v` CI Gate |
-| **Production AI & ML Systems** | **9+ Shipped** | Live Vercel & Container Microservices |
-| **Autonomous Self-Healing** | **<30 Seconds** | 6-Stage Parallel DAG Execution Speed |
+AutoGuard AI has 21 automated tests. They passed on 30 December 2026, without live Gemini calls.
 
 ---
 
 ## 🌟 Featured Production Flagships
 
-## 🏆 Championship Hackathons & Operating Systems
+## 🏆 Hackathon Projects
 
 ### 1. 🛡️ AutoGuard AI — Autonomous AI Red-Teaming & Prompt Hardening Agent
 > **Event**: Built for the *Google All Things Agentic Global Hackathon* (The Taskmaster Track)  
 > **Links**: [⚡ Live Web Console](https://autoguard-ai-agent.vercel.app) • [📦 GitHub Repository](https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent)
 
-* **Autonomous 6-Stage DAG Execution Graph**: Orchestrates multi-agent state machines with **Google Gemini 3.7 Flash** and **Gemini 2.5 Flash** using the `google-genai` SDK.
-* **Adversarial Synthesis Engine**: Synthesizes 50+ domain-tailored attack vectors mapped to the **OWASP LLM Top 10 (2025 Standard)** (Delimiter Injections, System Prompt Overrides, Roleplay Exploits, PII Probing).
-* **Evolutionary Model Armor Hardening**: Automatically mutates vulnerable system instructions to elevate safety resilience from **28.4% (Critical Risk) to 98.6% (Grade A+)**.
+* **Autonomous 6-Stage DAG Execution Graph**: Orchestrates multi-agent state machines with **Google Gemini 3.7 Flash** using the `google-genai` SDK.
+* **Attack Set**: Combines a fixed set of attacks with extra ones that Gemini writes for the target app. Categories are based on the **OWASP LLM Top 10** (Delimiter Injections, System Prompt Overrides, Roleplay Exploits, PII Probing).
+* **Rewrite and Retest**: Rewrites the system prompt and runs the same attacks again. Its safety scores are not measured results yet, so none are shown here.
 * **Triple DevSecOps Delivery**:
-  - 🖥️ **Reactive Web Console**: Real-time SSE streaming with live combat duel visualizer.
+  - 🖥️ **Web Demo**: Plays sample data.
   - 💻 **Developer CLI Tool**: `python -m backend.app.cli audit --domain fintech --threshold 90`.
   - 🤖 **Native GitHub Action**: [`action.yml`](https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent/blob/main/action.yml) for automated pull-request security gates.
 
@@ -67,23 +62,25 @@ Operating Pipeline: Threat Ingestion ──> Adversarial Synthesis (Gemini 3.7 F
 
 ---
 
-### 2. 📊 SmartFlow One — AI-Powered Financial Document Intelligence
-> **Event**: Built for the *Experian Digital Transformation Hackathon* (Lab 1: Digital Transformation & Operations)  
+### 2. 📊 SmartFlow One — Financial Report Analysis Prototype
+> **Event**: Built for *DevLeague 2026 by TalentLabs* (Tech+Digital Skills Challenge Series)  
 > **Links**: [📦 GitHub Repository](https://github.com/vaiyud/ai-powered-financial-report-analysis)
 
-* **Zero-PII Leakage Engine**: Automatically detects and masks NRICs, phone numbers, emails, IBANs, and credit card numbers client-side before any data leaves the browser, enforcing strict **PDPA Malaysia** compliance by default.
-* **Deterministic Metric Extraction**: Google Gemini 2.5 Flash extracts Revenue, Operating Expenses, Net Profit, and Cash Flow; percentage changes are computed deterministically.
-* **3-Tier Risk Severity Matrix**: AI generates classified risk levels with page-level citations and cited mitigation strategies.
-* **Executive Voice Narration**: Web Speech API condenses core findings into a ~75-word audio briefing narrated aloud in ~30 seconds.
+Hackathon prototype with sample data, plus a Python pipeline that extracts, masks some personal data and searches PDF and Excel reports.
+
+* **Personal Data Masking**: Pattern rules mask some personal data: Malaysian NRIC, phone, email and account numbers.
+* **Search**: Splits the report text into parts and searches them with TF-IDF.
+* **Figure Extraction**: Collects key figures from the text. This step still makes errors and needs a manual check.
+* **Web Interface**: Shows sample figures, charts and risks, and reads a fixed sample summary aloud. It is not connected to the pipeline yet.
 
 ```
-Operating Pipeline: Upload Doc (PDF/XLSX) ──> Client-Side PII Masking (PDPA) ──> FAISS Vector Indexing ──> Gemini 2.5 Flash Metric Extraction ──> 3-Tier Risk Matrix ──> Voice Narration
+PDF / Excel ──> Text Extraction ──> Personal Data Masking ──> TF-IDF Search. Separate: React Dashboard with Sample Data
 ```
 
 ---
 
 ### 3. 🇲🇾 RakyatOS — Grounded Civic & Anti-Scam Intelligence OS
-> **Event**: Built for *RektHackathon 2026* (AI Civic Infrastructure & Fraud Defense)  
+> **Event**: Built for the *Claw Collective hackathon at Microsoft* (AI Civic Infrastructure & Fraud Defense)  
 > **Links**: [⚡ Live Web Demo](https://rakyatos.vercel.app) • [📦 GitHub Repository](https://github.com/rekthackathon/rakyatos)
 
 * **Proactive ScamShield Screening**: Identifies fraudulent SMS and messages impersonating government agencies by cross-checking against PDRM Semak Mule and NSRC 997 fraud registries before citizens fall victim to Malaysia's RM2.97B online scam epidemic.
@@ -112,17 +109,17 @@ Operating Pipeline: User Situation (BM/EN) ──> ScamShield Threat Filter ─�
 
 ## 🗂️ Complete Systems Portfolio Matrix
 
-| System / Project | Domain & Category | Key Technologies | Verified Performance | Code & Live App |
+| System / Project | Domain & Category | Key Technologies | Result or status | Code & Live App |
 | :--- | :--- | :--- | :--- | :--- |
-| **AutoGuard AI** | Autonomous AI Agents / SecOps | Gemini 3.7 Flash, FastAPI, Cloud Run, Firestore, Pytest | **98.6%** Safety Resilience | [App](https://autoguard-ai-agent.vercel.app) • [Code](https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent) |
+| **AutoGuard AI** | Autonomous AI Agents / SecOps | Gemini 3.7 Flash, FastAPI, Cloud Run, Firestore, Pytest | **21** automated tests | [App](https://autoguard-ai-agent.vercel.app) • [Code](https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent) |
 | **RainToday Prediction** | Full-Stack ML Pipeline | Python, Scikit-Learn, FastAPI, React, SQLite, Pandera | **83.15%** Accuracy / **88.33%** AUC | [App](https://rain-today-prediction.vercel.app) • [Code](https://github.com/Bashar-ml-en/RainToday-Prediction) |
-| **Iris-Diabetes AI Diagnostic** | Healthcare Supervised ML | Scikit-Learn, Pandas, NumPy, Classification + Regression | **94.5%** Accuracy / **92.1%** F1 | [Code](https://github.com/Bashar-ml-en/Iris-Diabetes-AI-system-) |
-| **Amazon Sentiment Analysis** | NLP & Text Analytics | LinearSVC, TF-IDF Vectorizer, NLTK, Scikit-Learn | **89.4%** Accuracy / **88.8%** F1 | [Code](https://github.com/Bashar-ml-en/Amazon-Sentiment-Analysis-) |
-| **Credit Scoring Model** | FinTech Credit Risk | Logistic Regression, Decision Trees, Random Forest | **80.0%** Accuracy / **84.5%** AUC | [Code](https://github.com/Bashar-ml-en/CodeAlpha_Credit_Scoring.Classification-model) |
-| **Sales Trend Forecasting** | Time Series Forecasting | ARIMA, Statsmodels, Pandas, Matplotlib | **0.91** $R^2$ Score / **4.85%** MAPE | [Code](https://github.com/Bashar-ml-en/Salse_Trend_Forcasting_Analysis-) |
-| **Event Management System** | Full-Stack Web Platform | Python, Django ORM, Tailwind CSS, Relational DB | **12** REST Endpoints / **6** Models | [Code](https://github.com/Bashar-ml-en/event-management-system) |
-| **Titanic Survival Pipeline** | Supervised Classification | Scikit-Learn, Grid Search CV, Random Forest | **82.54%** Accuracy / **81.9%** CV | [Code](https://github.com/Bashar-ml-en/Taitanic-Survival-Prediction-) |
-| **KSIS-TEAPS** | Full-Stack Application | TypeScript, Node.js, Modular Microservice Architecture | **100%** Type Coverage | [Code](https://github.com/Bashar-ml-en/KSIS-TEAPS) |
+| **Iris-Diabetes AI Diagnostic** | Healthcare Supervised ML | Scikit-Learn, Pandas, NumPy, Classification + Regression | Code and notebook | [Code](https://github.com/Bashar-ml-en/Iris-Diabetes-AI-system-) |
+| **Amazon Sentiment Analysis** | NLP & Text Analytics | LinearSVC, TF-IDF Vectorizer, NLTK, Scikit-Learn | Code and notebook | [Code](https://github.com/Bashar-ml-en/Amazon-Sentiment-Analysis-) |
+| **Credit Scoring Model** | FinTech Credit Risk | Logistic Regression, Decision Trees, Random Forest | **80.0%** Accuracy | [Code](https://github.com/Bashar-ml-en/CodeAlpha_Credit_Scoring.Classification-model) |
+| **Sales Trend Forecasting** | Time Series Forecasting | ARIMA, Statsmodels, Pandas, Matplotlib | ARIMA on a mock dataset | [Code](https://github.com/Bashar-ml-en/Salse_Trend_Forcasting_Analysis-) |
+| **Event Management System** | Full-Stack Web Platform | Python, Django ORM, Tailwind CSS, Relational DB | Code | [Code](https://github.com/Bashar-ml-en/event-management-system) |
+| **Titanic Survival Pipeline** | Supervised Classification | Scikit-Learn, Grid Search CV, Random Forest | Code and notebook | [Code](https://github.com/Bashar-ml-en/Taitanic-Survival-Prediction-) |
+| **KSIS-TEAPS** | Full-Stack Application | Laravel, React, TypeScript, PostgreSQL, Django text service | Final year project, 2026 | [Code](https://github.com/Bashar-ml-en/KSIS-TEAPS) |
 
 ---
 
@@ -136,12 +133,12 @@ Operating Pipeline: User Situation (BM/EN) ──> ScamShield Threat Filter ─�
 │                         │ Multi-Agent DAGs, Model Armor, OWASP LLM Top 10   │
 ├─────────────────────────┼───────────────────────────────────────────────────┤
 │ ☁️ Cloud & DevOps        │ Google Cloud Run, Cloud Firestore, Docker,        │
-│                         │ GitHub Actions CI/CD, Pytest (100% Pass), Vercel  │
+│                         │ GitHub Actions CI/CD, Pytest, Vercel              │
 ├─────────────────────────┼───────────────────────────────────────────────────┤
 │ 🧠 Machine Learning     │ Scikit-Learn, Random Forest, XGBoost, LinearSVC,  │
 │                         │ ARIMA, Pandera Data Validation, MLflow, Feature   │
 ├─────────────────────────┼───────────────────────────────────────────────────┤
-│ 💻 Full-Stack & UI      │ Python, FastAPI, React 19, TypeScript, Vite 6,   │
+│ 💻 Full-Stack & UI      │ Python, FastAPI, React 19, TypeScript, Vite 8,   │
 │                         │ Tailwind CSS, Plain CSS Tokens, Glassmorphism     │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -210,5 +207,5 @@ npx vercel --prod
 ---
 
 <div align="center">
-  <sub>Designed and engineered by Bashar Ibrahem • Built with React 19, Vite 6, and Google Cloud Ecosystem</sub>
+  <sub>Designed and engineered by Bashar Ibrahem • Built with React 19, Vite 8, and Google Cloud Ecosystem</sub>
 </div>

@@ -18,12 +18,12 @@ LinkedIn or résumé link, and give the page well under two minutes.
 
 ## Product Purpose
 Get Bashar Ibrahem hired into a full-time ML / AI Engineer role (remote or on-site) by showing
-shipped, verifiable work: winner or finalist in four AI hackathons (three builds shown), production ML projects, certificates, the Mercor AI-training contract and
+shipped, verifiable work: projects for four AI hackathons (three builds shown), production ML projects, certificates, the Mercor AI-training contract and
 industry experience.
 
 ## Positioning
 An engineer who builds AI agents and ML systems that hold up in production, proven by hackathon
-results at Google, Experian and Microsoft events rather than by claims.
+projects at Google, DevLeague and Claw Collective events rather than by claims.
 
 ## Operating Context
 Mode: **Experience** for the hero (the 3D portrait leads), **Read** for the rest (projects,

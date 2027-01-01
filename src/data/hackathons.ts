@@ -34,9 +34,9 @@ export const hackathons: HackathonProject[] = [
     badgeColor: 'linear-gradient(135deg, #FF8A3D, #FFB27A)',
     repoUrl: 'https://github.com/Bashar-ml-en/Auto_Guard_AI_Agent',
     liveDemo: 'https://autoguard-ai-agent.vercel.app',
-    tagline: 'Autonomous multi-agent SecOps taskmaster that red-teams LLMs, evaluates leaks, and self-heals system prompts with zero human in the loop.',
-    problem: 'Deploying LLMs in production exposes systems to jailbreaks, delimiter escapes, and PII leaks. Traditional red-teaming requires weeks of manual pen-testing.',
-    solution: 'Replaces manual testing with a <30s autonomous 6-stage DAG pipeline executing parallel sandboxed probing with Gemini 3.7 Flash and evolutionary Model Armor prompt mutation.',
+    tagline: 'Agent workflow that attacks a system prompt, scores the answers and suggests a safer version.',
+    problem: 'Deploying LLMs in production exposes systems to jailbreaks, delimiter escapes, and PII leaks.',
+    solution: 'A 6-stage workflow sends a set of attacks to the target prompt with Gemini 3.7 Flash, checks the answers with leak rules and an LLM judge, then rewrites the prompt and tests it again.',
     operatingWorkflow: [
       {
         step: '01',
@@ -47,7 +47,7 @@ export const hackathons: HackathonProject[] = [
       {
         step: '02',
         title: 'Adversarial Vector Synthesis',
-        desc: 'Generates 50+ domain-tailored attack vectors mapped directly to OWASP LLM Top 10 standards with Gemini 3.7 Flash.',
+        desc: 'Combines a fixed set of attacks with extra ones that Gemini writes for the target app.',
         icon: '⚔️'
       },
       {
@@ -59,115 +59,112 @@ export const hackathons: HackathonProject[] = [
       {
         step: '04',
         title: 'Critic & Leak Analysis',
-        desc: 'Dual-gate regex & LLM Judge audit scoring reveals vulnerabilities (typically baseline ~28.4% resilience).',
+        desc: 'Checks each answer with leak rules and an LLM judge.',
         icon: '🔍'
       },
       {
         step: '05',
         title: 'Evolutionary Model Armor',
-        desc: 'Iteratively mutates delimiters and structural prompt hierarchies until safety resilience reaches >98.6% (Grade A+).',
+        desc: 'Rewrites the system prompt and runs the same attacks again.',
         icon: '🛡️'
       },
       {
         step: '06',
         title: 'Cloud Run & Passport Delivery',
-        desc: 'Packages hardened microservices for Google Cloud Run and registers verified audit state in Firestore.',
+        desc: 'Saves the run and prepares files for Google Cloud Run.',
         icon: '☁️'
       }
     ],
     architectureDAG: 'Client Console / CLI / GitHub Action ──> FastAPI DAG Engine ──> Gemini 3.7 Flash Red-Team ──> Model Armor Evolutionary Optimizer ──> Google Cloud Run & Firestore',
     keyCapabilities: [
-      '⚡ 6-Stage Autonomous DAG Execution Graph with live SSE streaming',
-      '💥 Real-Time Red-Team vs Model Armor Combat Duel Arena',
-      '📜 Git-Style Diff Viewer tracking deletions (-3) and additions (+12)',
-      '🤖 Native CI/CD GitHub Action (action.yml) & CLI (python -m backend.app.cli)',
-      '🏷️ OWASP LLM Top 10 automated threat vector mapping & audit passports'
+      '⚡ 6-stage workflow with live progress events',
+      '🖥️ Web demo that plays sample data',
+      '🤖 GitHub Action and command-line tool',
+      '🏷️ Attack categories based on the OWASP LLM Top 10'
     ],
     techStack: ['Google Gemini 3.7 Flash', 'Google GenAI SDK', 'FastAPI', 'Google Cloud Run', 'Firestore', 'Tailwind CSS', 'Pytest', 'GitHub Actions'],
     metrics: [
-      { label: 'Safety Resilience', value: '98.6%' },
-      { label: 'Vulnerability Delta', value: '+70.2%' },
-      { label: 'Automated Tests', value: '21/21 (100%)' },
-      { label: 'Execution Speed', value: '<30s' }
+      { label: 'Automated Tests', value: '21' },
+      { label: 'Workflow', value: '6 stages' },
+      { label: 'Interfaces', value: 'Web, CLI, GitHub Action' }
     ]
   },
   {
     id: 'smartflow-one',
-    title: 'SmartFlow One: AI-Powered Financial Document Intelligence',
-    hackathon: 'Experian Digital Transformation Hackathon',
-    track: 'Lab 1: Digital Transformation & Operations',
+    title: 'SmartFlow One: Financial Report Analysis Prototype',
+    hackathon: 'DevLeague 2026 by TalentLabs',
+    track: 'Tech+Digital Skills Challenge Series',
     badgeColor: 'linear-gradient(135deg, #FF8A3D, #3B82F6 60%, #6366F1)',
     repoUrl: 'https://github.com/vaiyud/ai-powered-financial-report-analysis',
     liveDemo: 'https://ai-powered-financial-report-analysi.vercel.app',
     image: '/hackathons/smartflow-experian-devleague.jpg',
-    imageCaption: 'DevLeague 2026 Hackathon Team — Experian AI Financial Document Intelligence (TalentLabs)',
-    tagline: 'Financial document intelligence platform that automatically scrubs PII for PDPA compliance and generates CFO-level executive insights with Google Gemini.',
-    problem: 'Financial teams spend hours manually extracting metrics and identifying risks across dense reports, while strict PDPA regulations forbid uploading unmasked personal data to AI.',
-    solution: 'Engineered an end-to-end processing pipeline that detects and masks PII client-side before indexing with FAISS and synthesizing financial insights with Gemini 2.5 Flash.',
+    imageCaption: 'DevLeague 2026 hackathon team (TalentLabs), SmartFlow One',
+    tagline: 'Hackathon prototype with sample data, plus a Python pipeline that extracts, masks some personal data and searches PDF and Excel reports.',
+    problem: 'Finance teams spend hours finding figures and risks in long reports, and those reports can contain personal data.',
+    solution: 'We built a web interface that shows sample figures, and a separate Python pipeline for PDF and Excel reports. The two parts are not connected yet.',
     operatingWorkflow: [
       {
         step: '01',
-        title: 'Multi-Format Ingestion',
-        desc: 'Ingests financial reports via drag-and-drop supporting PDF, Excel (XLSX), and CSV spreadsheets.',
+        title: 'Report Extraction',
+        desc: 'Reads text and tables from PDF and Excel files.',
         icon: '📄'
       },
       {
         step: '02',
-        title: 'Client-Side PII Scrubbing',
-        desc: 'Regex-based privacy engine detects and masks NRICs, phone numbers, emails, IBANs, and credit cards before network dispatch.',
+        title: 'Personal Data Masking',
+        desc: 'Pattern rules mask some personal data: Malaysian NRIC, phone, email and account numbers.',
         icon: '🔒'
       },
       {
         step: '03',
-        title: 'Vector Indexing & Chunking',
-        desc: 'Performs semantic chunking and creates vector embeddings stored in high-speed FAISS vector indices.',
-        icon: '🧠'
+        title: 'Chunking and Search',
+        desc: 'Splits the text into parts and searches them with TF-IDF.',
+        icon: '🔍'
       },
       {
         step: '04',
-        title: 'Deterministic Metric Extraction',
-        desc: 'Google Gemini extracts Revenue, Opex, Net Profit, and Cash Flow; percentage changes are computed deterministically.',
+        title: 'Figure Extraction',
+        desc: 'Collects key figures from the text. This step still makes errors and needs a manual check.',
         icon: '📊'
       },
       {
         step: '05',
-        title: '3-Tier Risk Severity Matrix',
-        desc: 'Generates classified risk levels (High / Med / Low) with page-level citations and cited mitigation strategies.',
-        icon: '⚠️'
+        title: 'Dashboard Prototype',
+        desc: 'Shows sample figures, charts and risks in a React interface.',
+        icon: '🖥️'
       },
       {
         step: '06',
-        title: 'Executive Voice Narration',
-        desc: 'Web Speech API condenses core findings into a ~75-word audio briefing narrated aloud in ~30 seconds.',
+        title: 'Audio Briefing',
+        desc: 'Reads a fixed sample summary aloud with the browser’s Web Speech API.',
         icon: '🎙️'
       }
     ],
-    architectureDAG: 'Document Upload (PDF/XLSX) ──> Regex PII Masking (PDPA) ──> FAISS Vector Index ──> Gemini 2.5 Flash ──> Risk Severity Matrix ──> Voice Narration',
+    architectureDAG: 'PDF / Excel ──> Text Extraction ──> Personal Data Masking ──> TF-IDF Search. Separate: React Dashboard with Sample Data',
     keyCapabilities: [
-      '🛡️ Zero-PII Leakage Engine with partial masking (preserves last 4 digits)',
-      '📈 Deterministic Financial Calculations (Revenue, Net Profit, Opex, Cash Flow)',
-      '📑 Page-level citation linking for audit compliance and provenance',
-      '🎙️ Instant Web Speech API audio executive briefing (~30s spoken summary)',
-      '🔐 Supabase Edge Auth with session refresh middleware and data purge center'
+      '📄 PDF and Excel text extraction in Python',
+      '🔒 Pattern rules that mask some personal data',
+      '🔍 TF-IDF search over report text',
+      '🎙️ What-if simulator and audio briefing with sample data'
     ],
-    techStack: ['Next.js', 'React', 'Google Gemini 2.5 Flash', 'FAISS Vector Index', 'Supabase Auth', 'Recharts', 'Tailwind CSS', 'Web Speech API'],
+    techStack: ['React', 'Vite', 'Tailwind CSS', 'Recharts', 'Supabase Auth', 'Web Speech API', 'Python', 'scikit-learn'],
     metrics: [
-      { label: 'PII Protection', value: '100% PDPA' },
-      { label: 'Analysis Speed', value: '<15s' },
-      { label: 'Doc Formats', value: 'PDF / XLSX / CSV' },
-      { label: 'Audio Briefing', value: '~30s Voice' }
+      { label: 'Status', value: 'Prototype' },
+      { label: 'Data', value: 'Sample data' },
+      { label: 'Report Formats', value: 'PDF / Excel' },
+      { label: 'Search', value: 'TF-IDF' }
     ]
   },
   {
     id: 'rakyatos',
     title: 'RakyatOS: Grounded Civic & Anti-Scam Intelligence OS',
-    hackathon: 'RektHackathon 2026',
+    hackathon: 'Claw Collective hackathon at Microsoft',
     track: 'AI Civic Infrastructure & Fraud Defense',
     badgeColor: 'linear-gradient(135deg, #10B981, #FF8A3D 50%, #3B82F6)',
     repoUrl: 'https://github.com/rekthackathon/rakyatos',
     liveDemo: 'https://rakyatos.vercel.app',
     image: '/hackathons/rakyatos-microsoft-rekthackathon.png',
-    imageCaption: 'RektHackathon 2026 Team at Microsoft — RakyatOS Grounded Civic AI & Anti-Scam Platform (Claw Collective)',
+    imageCaption: 'Claw Collective hackathon team at Microsoft, RakyatOS',
     tagline: 'Grounded bilingual intelligence layer helping everyday citizens safely navigate government services while proactively screening impersonation scams.',
     problem: 'Malaysians lost RM2.97B to online scams in 2025 due to fragmented government portals and rampant SMS/message impersonations. Victims usually seek help after being hit.',
     solution: 'Pre-screens messages with ScamShield, anchors every single factual answer to verified official registries (Semak Mule, NSRC 997, MyGOV), and rejects hallucinations before reaching users.',
