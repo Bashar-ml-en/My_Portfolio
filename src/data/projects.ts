@@ -245,7 +245,7 @@ export const projects: Project[] = [
     category: 'Industrial IoT & Anomaly Detection',
     filter: 'Production ML & Data',
     description:
-      'End-to-end ML data pipeline for system performance monitoring, replacing reactive manual inspection with automated, always-on anomaly detection at 83% precision.',
+      'End-to-end ML data pipeline for system performance monitoring, replacing reactive manual inspection with automated, always-on anomaly detection.',
     details:
       'Built statistical validation workflows, automated error analysis reporting, and model monitoring dashboards for continuous performance tracking and engineering maintenance handoff.',
     tech: [
@@ -257,7 +257,6 @@ export const projects: Project[] = [
       'Matplotlib'
     ],
     metrics: [
-      { label: 'Anomaly Precision', value: '83%' },
       { label: 'Monitoring Mode', value: 'Always-On' },
       { label: 'Inspection Cycle', value: 'Automated' }
     ],

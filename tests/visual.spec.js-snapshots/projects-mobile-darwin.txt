@@ -50,10 +50,8 @@ INDUSTRIAL IOT & ANOMALY DETECTION
 ML PIPELINE BUILD
 Predictive Maintenance & Automated Anomaly Detection
 
-End-to-end ML data pipeline for system performance monitoring, replacing reactive manual inspection with automated, always-on anomaly detection at 83% precision.
+End-to-end ML data pipeline for system performance monitoring, replacing reactive manual inspection with automated, always-on anomaly detection.
 
-83%
-Anomaly Precision
 Always-On
 Monitoring Mode
 Automated

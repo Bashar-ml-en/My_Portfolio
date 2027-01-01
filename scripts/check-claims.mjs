@@ -35,6 +35,7 @@ const BLOCKED = [
   ['RakyatOS: the source check covers links, not every sentence', /100\s*%\s*(?:official|verified)|0\s*%\s*\(hard|(?:zero|0\s*%|anti)[\s-]*hallucination/i],
   ['RakyatOS has no vector store', /vector store/i],
   ['VaultPay: Intel SGX is emulated in software', /isolated intel sgx|intel sgx tee|sgx (?:hardware )?enclave/i],
+  ['Predictive Maintenance 83% precision: no proof on file', /(?<![\d.])83\s*%/],
   ['hackathon result: no proof on file', /\b(?:winners?|finalists?|champions?(?:hips?)?)\b/i],
 ]
 

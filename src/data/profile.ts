@@ -131,7 +131,7 @@ export const profile: Profile = {
     {
       value: '83.15%',
       label: 'Production ML Accuracy',
-      detail: 'RainToday & Anomaly Detection Pipeline',
+      detail: 'RainToday hourly rain model',
     },
     {
       value: '3.48 / 4.00',
