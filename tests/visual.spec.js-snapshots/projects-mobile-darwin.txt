@@ -46,24 +46,6 @@ Python
 +3 more
 View Architecture & Features
 ▾
-INDUSTRIAL IOT & ANOMALY DETECTION
-ML PIPELINE BUILD
-Predictive Maintenance & Automated Anomaly Detection
-
-End-to-end ML data pipeline for system performance monitoring, replacing reactive manual inspection with automated, always-on anomaly detection.
-
-Always-On
-Monitoring Mode
-Automated
-Inspection Cycle
-Python
-Scikit-Learn
-Pandas
-NumPy
-Statistical Modeling
-+1 more
-View Architecture & Features
-▾
 More projects
 VaultPay: B2B Procurement Agent Prototype
 Purchasing agent whose payments must pass a policy check: a vendor allowlist and a $1,000 cap per payment. A SHA-256 chained ledger records each decision. The secure hardware (Intel SGX) is emulated in software.

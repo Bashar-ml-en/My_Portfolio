@@ -235,37 +235,5 @@ export const projects: Project[] = [
     ],
     architecture:
       'React App ──> Laravel API ──> KPI Scoring ──> PostgreSQL, with written feedback sent to the Django Text Service'
-  },
-  {
-    id: 'predictive-maintenance',
-    title: 'Predictive Maintenance & Automated Anomaly Detection',
-    repo: 'Predictive-Maintenance-ML',
-    noRepo: true,
-    badge: 'ML PIPELINE BUILD',
-    category: 'Industrial IoT & Anomaly Detection',
-    filter: 'Production ML & Data',
-    description:
-      'End-to-end ML data pipeline for system performance monitoring, replacing reactive manual inspection with automated, always-on anomaly detection.',
-    details:
-      'Built statistical validation workflows, automated error analysis reporting, and model monitoring dashboards for continuous performance tracking and engineering maintenance handoff.',
-    tech: [
-      'Python',
-      'Scikit-Learn',
-      'Pandas',
-      'NumPy',
-      'Statistical Modeling',
-      'Matplotlib'
-    ],
-    metrics: [
-      { label: 'Monitoring Mode', value: 'Always-On' },
-      { label: 'Inspection Cycle', value: 'Automated' }
-    ],
-    features: [
-      '🔍 Statistical Anomaly Detection across industrial telemetry streams',
-      '📊 Automated Error Classification & Performance Degradation Alerts',
-      '🛠️ Leakage-Safe Cross-Validation & Outlier Detection'
-    ],
-    architecture:
-      'Telemetry Data Stream ──> Statistical Profiler ──> Anomaly Classifier ──> Maintenance Alert System'
   }
 ]
