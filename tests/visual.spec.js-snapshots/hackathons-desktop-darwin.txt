@@ -117,45 +117,44 @@ ScamShield Threat Screening
 03
 Official Source Grounding
 04
-Anti-Hallucination Guardrail
+Source Check
 05
 Step-by-Step Action Roadmap
 06
-Human-in-the-Loop Consent
+Saved Cases
 
-Citizens input real-life scenarios (job loss, business permits, suspicious SMS) in Bahasa Melayu or English.
+People describe their situation (job loss, business permits, a suspicious SMS) in Malay or English.
 
 Claw Collective hackathon at Microsoft
 AI Civic Infrastructure & Fraud Defense
 
 RakyatOS: Grounded Civic & Anti-Scam Intelligence OS
 
-Grounded bilingual intelligence layer helping everyday citizens safely navigate government services while proactively screening impersonation scams.
+Assistant in Malay and English that helps people find Malaysian government services and checks messages for common scam signs.
 
-Scam Interception
-Pre-Attack
-Source Grounding
-100% Official
-Hallucinations
-0% (Hard Gate)
+Scam Check
+Fixed rules
+Official Sources
+12
+AI Model
+Qwen
 Language Support
 Bilingual (BM/EN)
 Problem
 
-Malaysians lost RM2.97B to online scams in 2025 due to fragmented government portals and rampant SMS/message impersonations. Victims usually seek help after being hit.
+Information about government services is spread across many portals, and scam messages often pretend to come from government agencies.
 
 What we built
 
-Pre-screens messages with ScamShield, anchors every single factual answer to verified official registries (Semak Mule, NSRC 997, MyGOV), and rejects hallucinations before reaching users.
+ScamShield checks messages with fixed rules. Answers are written from a stored list of official sources, and links outside that list are removed.
 
 Python
 FastAPI
 Qwen LLM
-Vector Store
+Supabase
 React
 Tailwind CSS
 Vercel
-PDRM Semak Mule API
 Open live demo
 ↗
 View code

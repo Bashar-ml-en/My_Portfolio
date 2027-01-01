@@ -165,60 +165,59 @@ export const hackathons: HackathonProject[] = [
     liveDemo: 'https://rakyatos.vercel.app',
     image: '/hackathons/rakyatos-microsoft-rekthackathon.png',
     imageCaption: 'Claw Collective hackathon team at Microsoft, RakyatOS',
-    tagline: 'Grounded bilingual intelligence layer helping everyday citizens safely navigate government services while proactively screening impersonation scams.',
-    problem: 'Malaysians lost RM2.97B to online scams in 2025 due to fragmented government portals and rampant SMS/message impersonations. Victims usually seek help after being hit.',
-    solution: 'Pre-screens messages with ScamShield, anchors every single factual answer to verified official registries (Semak Mule, NSRC 997, MyGOV), and rejects hallucinations before reaching users.',
+    tagline: 'Assistant in Malay and English that helps people find Malaysian government services and checks messages for common scam signs.',
+    problem: 'Information about government services is spread across many portals, and scam messages often pretend to come from government agencies.',
+    solution: 'ScamShield checks messages with fixed rules. Answers are written from a stored list of official sources, and links outside that list are removed.',
     operatingWorkflow: [
       {
         step: '01',
         title: 'Bilingual Situation Intake',
-        desc: 'Citizens input real-life scenarios (job loss, business permits, suspicious SMS) in Bahasa Melayu or English.',
+        desc: 'People describe their situation (job loss, business permits, a suspicious SMS) in Malay or English.',
         icon: '🇲🇾'
       },
       {
         step: '02',
         title: 'ScamShield Threat Screening',
-        desc: 'Cross-checks suspicious URLs, phone numbers, and messaging against PDRM Semak Mule and NSRC 997 fraud registries.',
+        desc: 'Looks for common scam signs with fixed rules, then directs people to PDRM Semak Mule and NSRC 997.',
         icon: '🛡️'
       },
       {
         step: '03',
         title: 'Official Source Grounding',
-        desc: 'Queries verified registry of official agencies (MyGOV, STR/LHDN, SARA, SSM, SMEinfo) with last-verified timestamps.',
+        desc: 'Uses a stored list of 12 official sources (such as MyGOV, LHDN, SSM and SMEinfo), each with the date it was last checked.',
         icon: '🏛️'
       },
       {
         step: '04',
-        title: 'Anti-Hallucination Guardrail',
-        desc: 'Rejects any generated response containing unverified citations before it can be rendered to the user.',
+        title: 'Source Check',
+        desc: 'Blocks any reply that cites a source outside the list. It checks sources and links, not every sentence.',
         icon: '🚫'
       },
       {
         step: '05',
         title: 'Step-by-Step Action Roadmap',
-        desc: 'Provides pre-screened eligibility checklists and direct official links to legitimate digital portals.',
+        desc: 'Gives steps to follow and links to the official portals.',
         icon: '📋'
       },
       {
         step: '06',
-        title: 'Human-in-the-Loop Consent',
-        desc: 'Enforces explicit user confirmation before any external agency redirect or data storage occurs.',
-        icon: '✅'
+        title: 'Saved Cases',
+        desc: 'Lets people save a case and come back to it later.',
+        icon: '🗂️'
       }
     ],
-    architectureDAG: 'User Situation (BM/EN) ──> ScamShield Threat Filter ──> Official Sources Registry (sources.json) ──> Anti-Hallucination Gate ──> Grounded Action Plan',
+    architectureDAG: 'User Situation (BM/EN) ──> Scam Check (fixed rules) ──> List of Official Sources ──> Source Check ──> Action Plan',
     keyCapabilities: [
-      '🛡️ Proactive ScamShield Screening protecting against RM2.97B impersonation fraud',
-      '📚 Anti-Hallucination Hard Rules enforcing 100% verified official citation links',
-      '🇲🇾 Native Bilingual Processing in Bahasa Melayu and English',
-      '⏱️ 90-Day Recency Tagging ensuring all government policies are current',
-      '👤 Zero-Compromise Privacy requiring explicit consent before minimum field storage'
+      '🛡️ Scam check with fixed rules for common warning signs',
+      '📚 Source check that only allows links from a fixed list',
+      '🇲🇾 Answers in Malay and English',
+      '⏱️ Each source is stored with the date it was last checked'
     ],
-    techStack: ['Python', 'FastAPI', 'Qwen LLM', 'Vector Store', 'React', 'Tailwind CSS', 'Vercel', 'PDRM Semak Mule API'],
+    techStack: ['Python', 'FastAPI', 'Qwen LLM', 'Supabase', 'React', 'Tailwind CSS', 'Vercel'],
     metrics: [
-      { label: 'Scam Interception', value: 'Pre-Attack' },
-      { label: 'Source Grounding', value: '100% Official' },
-      { label: 'Hallucinations', value: '0% (Hard Gate)' },
+      { label: 'Scam Check', value: 'Fixed rules' },
+      { label: 'Official Sources', value: '12' },
+      { label: 'AI Model', value: 'Qwen' },
       { label: 'Language Support', value: 'Bilingual (BM/EN)' }
     ]
   }

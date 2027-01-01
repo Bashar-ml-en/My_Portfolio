@@ -87,7 +87,7 @@ export const skillGroups: SkillGroup[] = [
     category: 'Data Engineering & Cloud',
     spec: 'ENTERPRISE ETL · CLOUD RUN · AZURE MIGRATION · MICROSERVICES',
     items: [
-      { name: 'SQL (100k+ Records, Joins, Normalization)', color: '#00758F', icon: '🗄️' },
+      { name: 'SQL (Joins, Normalization)', color: '#00758F', icon: '🗄️' },
       { name: 'Python (Pandas, NumPy)', color: '#3776AB', icon: '🐼' },
       { name: 'Google Cloud Run (Container Microservices)', color: '#4285F4', icon: '☁️' },
       { name: 'Microsoft Azure Data Migration & Pipelines', color: '#0089D6', icon: '☁️' },

@@ -30,6 +30,11 @@ const BLOCKED = [
   ['DistilBERT: KSIS-TEAPS uses TextBlob', /distil\s*bert/i],
   ['transformer-based: no project uses one', /transformer[\s-]based/i],
   ['Vite 6: the site uses Vite 8', /vite(?:\s|%20)*6(?![\d.])/i],
+  ['100,000+ records: no proof on file', /100[\s,]?000\s*\+|100\s*k\s*\+/i],
+  ['RakyatOS does not contact Semak Mule or NSRC 997', /semak mule api|cross[\s-]*(?:check|referenc)\w*.{0,80}(?:semak|997)|fraud registr/i],
+  ['RakyatOS: the source check covers links, not every sentence', /100\s*%\s*(?:official|verified)|0\s*%\s*\(hard|(?:zero|0\s*%|anti)[\s-]*hallucination/i],
+  ['RakyatOS has no vector store', /vector store/i],
+  ['VaultPay: Intel SGX is emulated in software', /isolated intel sgx|intel sgx tee|sgx (?:hardware )?enclave/i],
   ['hackathon result: no proof on file', /\b(?:winners?|finalists?|champions?(?:hips?)?)\b/i],
 ]
 

@@ -27,7 +27,7 @@ Real-Time Sentiment & Noun-Chunk Extraction
 TF-IDF & LinearSVC
 Data Engineering & Cloud
 ENTERPRISE ETL · CLOUD RUN · AZURE MIGRATION · MICROSERVICES
-SQL (100k+ Records, Joins, Normalization)
+SQL (Joins, Normalization)
 Python (Pandas, NumPy)
 Google Cloud Run (Container Microservices)
 Microsoft Azure Data Migration & Pipelines

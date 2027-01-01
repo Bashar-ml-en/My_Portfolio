@@ -67,9 +67,9 @@ Statistical Modeling
 View Architecture & Features
 ▾
 More projects
-VaultPay: B2B Procurement Agent with TEE Guardrails
-An agent that never touches payment secrets: an isolated Intel SGX enclave executes each payment with $1,000 per-call caps and vendor allowlists, and a SHA-256 chained ledger records every transaction.
-TypeScript · Intel SGX TEE · Verifiable Credentials
+VaultPay: B2B Procurement Agent Prototype
+Purchasing agent whose payments must pass a policy check: a vendor allowlist and a $1,000 cap per payment. A SHA-256 chained ledger records each decision. The secure hardware (Intel SGX) is emulated in software.
+TypeScript · React · MCP
 Iris-Diabetes AI Diagnostic System
 Two-stage medical AI pipeline: classification for diabetes presence, then regression for the exact blood sugar level.
 Python · Scikit-Learn · Pandas

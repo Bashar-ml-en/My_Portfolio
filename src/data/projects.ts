@@ -174,32 +174,31 @@ export const projects: Project[] = [
     image: '/hackathons/rakyatos-microsoft-rekthackathon.png',
     imageCaption: 'Claw Collective hackathon team at Microsoft, RakyatOS',
     description:
-      'Grounded bilingual civic intelligence layer helping citizens safely navigate Malaysian government services while proactively screening SMS and impersonation scams against official fraud registries.',
+      'Assistant in Malay and English that helps people find Malaysian government services and checks messages for common scam signs.',
     details:
-      'Built for the Claw Collective hackathon at Microsoft. Integrates ScamShield pre-screening cross-referencing PDRM Semak Mule and NSRC 997, backed by strict anti-hallucination hard gates requiring verified citations.',
+      'Built by a team for the Claw Collective hackathon at Microsoft. ScamShield uses fixed rules and directs people to PDRM Semak Mule and NSRC 997. A source check only allows citations from a list of 12 official sources.',
     tech: [
       'Python',
       'FastAPI',
       'Qwen LLM',
-      'Vector Store',
+      'Supabase',
       'React',
-      'Tailwind CSS',
-      'PDRM Semak Mule API'
+      'Tailwind CSS'
     ],
     metrics: [
-      { label: 'Scam Interception', value: 'Pre-Attack' },
-      { label: 'Source Grounding', value: '100% Official' },
-      { label: 'Hallucinations', value: '0% (Hard Gate)' },
+      { label: 'Scam Check', value: 'Fixed rules' },
+      { label: 'Official Sources', value: '12' },
+      { label: 'AI Model', value: 'Qwen' },
       { label: 'Languages', value: 'Bilingual (BM/EN)' }
     ],
     features: [
-      '🛡️ Proactive ScamShield Screening cross-checking PDRM Semak Mule & NSRC 997',
-      '📚 Anti-Hallucination Hard Rules enforcing 100% verified official citation links',
-      '🇲🇾 Native Bilingual Processing in Bahasa Melayu and English',
-      '⏱️ 90-Day Recency Tagging ensuring government policies remain current'
+      '🛡️ Scam check with fixed rules for common warning signs',
+      '📚 Source check that only allows links from a fixed list',
+      '🇲🇾 Answers in Malay and English',
+      '⏱️ Each source is stored with the date it was last checked'
     ],
     architecture:
-      'User Situation (BM/EN) ──> ScamShield Threat Filter ──> Official Sources Registry ──> Anti-Hallucination Gate ──> Grounded Action Plan'
+      'User Situation (BM/EN) ──> Scam Check (fixed rules) ──> List of Official Sources ──> Source Check ──> Action Plan'
   },
   {
     id: 'ksis-teaps',

@@ -83,12 +83,12 @@ PDF / Excel ──> Text Extraction ──> Personal Data Masking ──> TF-IDF
 > **Event**: Built for the *Claw Collective hackathon at Microsoft* (AI Civic Infrastructure & Fraud Defense)  
 > **Links**: [⚡ Live Web Demo](https://rakyatos.vercel.app) • [📦 GitHub Repository](https://github.com/rekthackathon/rakyatos)
 
-* **Proactive ScamShield Screening**: Identifies fraudulent SMS and messages impersonating government agencies by cross-checking against PDRM Semak Mule and NSRC 997 fraud registries before citizens fall victim to Malaysia's RM2.97B online scam epidemic.
-* **Strict Anti-Hallucination Gate**: Every factual answer is anchored to a verified official agency registry (`sources.json`) with timestamps; unverified claims are rejected before reaching users.
-* **Bilingual Situational Routing**: Understands natural life situations in Bahasa Melayu and English, routing users to legitimate government assistance portals with human-in-the-loop consent.
+* **Scam Check**: ScamShield looks for common scam signs in messages with fixed rules, then directs people to PDRM Semak Mule and NSRC 997.
+* **Source Check**: Blocks any reply that cites a source outside a stored list of 12 official sources (`sources.json`). It checks sources and links, not every sentence.
+* **Malay and English**: People describe their situation in either language and get steps and links to the official portals.
 
 ```
-Operating Pipeline: User Situation (BM/EN) ──> ScamShield Threat Filter ──> Official Sources Registry (sources.json) ──> Anti-Hallucination Gate ──> Grounded Action Plan
+Operating Pipeline: User Situation (BM/EN) ──> Scam Check (fixed rules) ──> List of Official Sources ──> Source Check ──> Action Plan
 ```
 
 ---
