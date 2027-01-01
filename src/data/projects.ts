@@ -204,6 +204,7 @@ export const projects: Project[] = [
     id: 'ksis-teaps',
     title: 'KSIS-TEAPS: Teacher Evaluation & Performance System',
     repo: 'KSIS-TEAPS',
+    noRepo: true, // the repo is private, so a link gives visitors a 404
     badge: 'FINAL YEAR PROJECT · 2026',
     category: 'Enterprise Data Platform & NLP',
     filter: 'Production ML & Data',

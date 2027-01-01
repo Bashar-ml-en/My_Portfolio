@@ -119,7 +119,7 @@ Operating Pipeline: User Situation (BM/EN) ──> Scam Check (fixed rules) ─�
 | **Sales Trend Forecasting** | Time Series Forecasting | ARIMA, Statsmodels, Pandas, Matplotlib | ARIMA on a mock dataset | [Code](https://github.com/Bashar-ml-en/Salse_Trend_Forcasting_Analysis-) |
 | **Event Management System** | Full-Stack Web Platform | Python, Django ORM, Tailwind CSS, Relational DB | Code | [Code](https://github.com/Bashar-ml-en/event-management-system) |
 | **Titanic Survival Pipeline** | Supervised Classification | Scikit-Learn, Grid Search CV, Random Forest | Code and notebook | [Code](https://github.com/Bashar-ml-en/Taitanic-Survival-Prediction-) |
-| **KSIS-TEAPS** | Full-Stack Application | Laravel, React, TypeScript, PostgreSQL, Django text service | Final year project, 2026 | [Code](https://github.com/Bashar-ml-en/KSIS-TEAPS) |
+| **KSIS-TEAPS** | Full-Stack Application | Laravel, React, TypeScript, PostgreSQL, Django text service | Final year project, 2026 | Private repo |
 
 ---
 
