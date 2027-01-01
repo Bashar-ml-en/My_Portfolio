@@ -1,19 +1,19 @@
 More engineering projects
 
-Production ML pipelines, my final year project and earlier builds, beyond the hackathons above.
+A machine learning project, my final year project and earlier builds, beyond the hackathons above.
 
 FULL-STACK MACHINE LEARNING
-PRODUCTION ML PIPELINE
+NO VALID SCORE YET
 Malaysian Hourly Rain Prediction System
 
-Production-grade hourly rainfall forecasting system for 7 Malaysian cities powered by a leakage-safe Scikit-Learn ColumnTransformer pipeline, Random Forest model, FastAPI backend, and React + Vite dashboard.
+Hourly rain prediction for 7 Malaysian cities, with a Scikit-Learn pipeline, a Random Forest model, a FastAPI backend and a React dashboard.
 
-83.15%
-Accuracy
-88.33%
-ROC-AUC Score
-77.23%
-F1-Score
+Random Forest
+Model
+Random split
+Test so far
+60 minutes
+Prediction cache
 7 Malaysian Hubs
 Cities Monitored
 Python
@@ -24,7 +24,7 @@ Vite
 +4 more
 View Architecture & Features
 ▾
-ENTERPRISE DATA PLATFORM & NLP
+FULL-STACK WEB APP & NLP
 FINAL YEAR PROJECT · 2026
 KSIS-TEAPS: Teacher Evaluation & Performance System
 
@@ -48,7 +48,7 @@ View Architecture & Features
 ▾
 More projects
 VaultPay: B2B Procurement Agent Prototype
-Purchasing agent whose payments must pass a policy check: a vendor allowlist and a $1,000 cap per payment. A SHA-256 chained ledger records each decision. The secure hardware (Intel SGX) is emulated in software.
+Purchasing agent whose payments must pass a policy check: a vendor allowlist and a $1,000 cap per payment. Approved payments go into a SHA-256 chained ledger. The secure hardware (Intel SGX) is emulated in software.
 TypeScript · React · MCP
 Amazon Sentiment Analysis
 NLP pipeline using TF-IDF and LinearSVC to classify Amazon reviews, with text cleaning and class balancing.

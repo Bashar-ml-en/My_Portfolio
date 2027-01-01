@@ -15,7 +15,7 @@ Critic & Leak Analysis
 05
 Evolutionary Model Armor
 06
-Cloud Run & Passport Delivery
+Report and Deployment Files
 
 Parses target system prompts, business constraints, and confidential variables into an isolated security boundary.
 
@@ -43,7 +43,6 @@ A 6-stage workflow sends a set of attacks to the target prompt with Gemini 3.7 F
 Google Gemini 3.7 Flash
 Google GenAI SDK
 FastAPI
-Google Cloud Run
 Firestore
 Tailwind CSS
 Pytest

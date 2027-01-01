@@ -36,6 +36,12 @@ const BLOCKED = [
   ['RakyatOS has no vector store', /vector store/i],
   ['VaultPay: Intel SGX is emulated in software', /isolated intel sgx|intel sgx tee|sgx (?:hardware )?enclave/i],
   ['Predictive Maintenance 83% precision: no proof on file', /(?<![\d.])83\s*%/],
+  ['RainToday scores: no saved run, random split', /(?<![\d.])(?:83\.15|77\.23|88\.33)/],
+  ['leakage-safe: two notebooks fit steps before the split', /leakage[\s-]*safe/i],
+  ['production-grade or production-ready: no live service to prove it', /production[\s-]*(?:grade|ready)/i],
+  ['XGBoost: not in any project', /xgboost/i],
+  ['NLTK: not in the Amazon notebook', /\bnltk\b/i],
+  ['VaultPay: blocked payments are not in the ledger', /(?:each|every) decision/i],
   ['hackathon result: no proof on file', /\b(?:winners?|finalists?|champions?(?:hips?)?)\b/i],
 ]
 

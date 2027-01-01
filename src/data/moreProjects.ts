@@ -5,7 +5,7 @@ export type MoreProject = { title: string; repo?: string; description: string; t
 export const moreProjects: MoreProject[] = [
   {
     title: 'VaultPay: B2B Procurement Agent Prototype',
-    description: 'Purchasing agent whose payments must pass a policy check: a vendor allowlist and a $1,000 cap per payment. A SHA-256 chained ledger records each decision. The secure hardware (Intel SGX) is emulated in software.',
+    description: 'Purchasing agent whose payments must pass a policy check: a vendor allowlist and a $1,000 cap per payment. Approved payments go into a SHA-256 chained ledger. The secure hardware (Intel SGX) is emulated in software.',
     tech: ['TypeScript', 'React', 'MCP'],
   },
   {

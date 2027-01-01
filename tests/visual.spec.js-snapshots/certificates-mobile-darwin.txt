@@ -1,6 +1,6 @@
-Audited Certifications & Credentials
+Certificates
 
-Verified professional certifications covering Machine Learning, Deep Learning & Keras, MLOps Model Tracking, Data Engineering, and SQL Databases.
+Certificates covering Machine Learning, Deep Learning & Keras, MLOps Model Tracking, Data Engineering, and SQL Databases.
 
 All
 Machine Learning & Deep Learning

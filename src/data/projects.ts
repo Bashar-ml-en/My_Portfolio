@@ -31,7 +31,7 @@ export type Project = {
 export const filters = [
   'All',
   'Autonomous AI Agents',
-  'Production ML & Data',
+  'ML & Data',
   'Hackathon Builds',
 ]
 
@@ -61,7 +61,6 @@ export const projects: Project[] = [
       'Google Gemini 3.7 Flash',
       'Google GenAI SDK',
       'FastAPI',
-      'Google Cloud Run',
       'Google Cloud Firestore',
       'Tailwind CSS',
       'GitHub Actions',
@@ -80,7 +79,7 @@ export const projects: Project[] = [
       '🏷️ Attack categories based on the OWASP LLM Top 10'
     ],
     architecture:
-      'Client Console / CLI / GitHub Action ──> FastAPI DAG Engine ──> Gemini 3.7 Flash Red-Team ──> Evolutionary Prompt Optimizer ──> Google Cloud Run & Firestore'
+      'Client Console / CLI / GitHub Action ──> FastAPI DAG Engine ──> Gemini 3.7 Flash Red-Team ──> Prompt Rewriter ──> Firestore'
   },
   {
     id: 'smartflow-one',
@@ -127,14 +126,13 @@ export const projects: Project[] = [
     title: 'Malaysian Hourly Rain Prediction System',
     repo: 'RainToday-Prediction',
     repoUrl: 'https://github.com/Bashar-ml-en/RainToday-Prediction',
-    liveDemo: 'https://rain-today-prediction.vercel.app',
-    badge: 'PRODUCTION ML PIPELINE',
+    badge: 'NO VALID SCORE YET',
     category: 'Full-Stack Machine Learning',
-    filter: 'Production ML & Data',
+    filter: 'ML & Data',
     description:
-      'Production-grade hourly rainfall forecasting system for 7 Malaysian cities powered by a leakage-safe Scikit-Learn ColumnTransformer pipeline, Random Forest model, FastAPI backend, and React + Vite dashboard.',
+      'Hourly rain prediction for 7 Malaysian cities, with a Scikit-Learn pipeline, a Random Forest model, a FastAPI backend and a React dashboard.',
     details:
-      'Demonstrates an end-to-end production ML lifecycle: automated Open-Meteo climate data ingestion, Pandera boundary quality gates, leakage-safe feature engineering, cross-validated model evaluation (83.15% accuracy, 77.23% F1-score, 88.33% ROC-AUC), and 60-minute SQLite caching.',
+      'Takes weather data from Open-Meteo, checks it with Pandera, and stores predictions for 60 minutes in SQLite. The first test used a random split, which can make a forecast look better than it is, so no score is shown until it is tested on later dates. The online demo is not linked because its API does not answer.',
     tech: [
       'Python',
       'Scikit-Learn',
@@ -147,16 +145,16 @@ export const projects: Project[] = [
       'Open-Meteo API'
     ],
     metrics: [
-      { label: 'Accuracy', value: '83.15%' },
-      { label: 'ROC-AUC Score', value: '88.33%' },
-      { label: 'F1-Score', value: '77.23%' },
+      { label: 'Model', value: 'Random Forest' },
+      { label: 'Test so far', value: 'Random split' },
+      { label: 'Prediction cache', value: '60 minutes' },
       { label: 'Cities Monitored', value: '7 Malaysian Hubs' }
     ],
     features: [
-      '⚡ Real-Time Hourly Rainfall Probability for 7 Malaysian Cities',
+      '⚡ Hourly rain probability for 7 Malaysian cities',
       '🛠️ Modular FastAPI REST Backend Service with Uvicorn worker pool',
       '🔒 Pandera Quality Control Layer enforcing strict boundary values',
-      '💾 60-Minute SQLite Prediction Caching preventing external API rate limits',
+      '💾 60-minute SQLite cache that limits outside API calls',
       '🎨 React + Vite Glassmorphic Dashboard with SVG Probability Timelines'
     ],
     architecture:
@@ -206,8 +204,8 @@ export const projects: Project[] = [
     repo: 'KSIS-TEAPS',
     noRepo: true, // the repo is private, so a link gives visitors a 404
     badge: 'FINAL YEAR PROJECT · 2026',
-    category: 'Enterprise Data Platform & NLP',
-    filter: 'Production ML & Data',
+    category: 'Full-Stack Web App & NLP',
+    filter: 'ML & Data',
     description:
       'Final year project (2026): a full-stack teacher evaluation and performance system with a Laravel backend, a React and TypeScript frontend, and a small Django service that scores the sentiment of written feedback.',
     details:

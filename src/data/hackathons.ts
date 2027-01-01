@@ -70,19 +70,19 @@ export const hackathons: HackathonProject[] = [
       },
       {
         step: '06',
-        title: 'Cloud Run & Passport Delivery',
+        title: 'Report and Deployment Files',
         desc: 'Saves the run and prepares files for Google Cloud Run.',
         icon: '☁️'
       }
     ],
-    architectureDAG: 'Client Console / CLI / GitHub Action ──> FastAPI DAG Engine ──> Gemini 3.7 Flash Red-Team ──> Model Armor Evolutionary Optimizer ──> Google Cloud Run & Firestore',
+    architectureDAG: 'Client Console / CLI / GitHub Action ──> FastAPI DAG Engine ──> Gemini 3.7 Flash Red-Team ──> Prompt Rewriter ──> Firestore',
     keyCapabilities: [
       '⚡ 6-stage workflow with live progress events',
       '🖥️ Web demo that plays sample data',
       '🤖 GitHub Action and command-line tool',
       '🏷️ Attack categories based on the OWASP LLM Top 10'
     ],
-    techStack: ['Google Gemini 3.7 Flash', 'Google GenAI SDK', 'FastAPI', 'Google Cloud Run', 'Firestore', 'Tailwind CSS', 'Pytest', 'GitHub Actions'],
+    techStack: ['Google Gemini 3.7 Flash', 'Google GenAI SDK', 'FastAPI', 'Firestore', 'Tailwind CSS', 'Pytest', 'GitHub Actions'],
     metrics: [
       { label: 'Automated Tests', value: '21' },
       { label: 'Workflow', value: '6 stages' },

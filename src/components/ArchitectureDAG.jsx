@@ -43,9 +43,9 @@ const DAG_STAGES = [
   },
   {
     step: '06',
-    name: 'Cloud Run & Passport Delivery',
-    tech: 'Google Cloud Run · Firestore Audit',
-    status: 'VERIFIED DEPLOYMENT',
+    name: 'Report and Deployment Files',
+    tech: 'Firestore · Deploy script',
+    status: 'OUTPUT',
     desc: 'Saves the run and prepares files for Google Cloud Run.',
     telemetry: '21 automated tests',
   },

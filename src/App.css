@@ -2942,7 +2942,7 @@ p, li, dd, .hk-tagline, .mp-desc { text-wrap: pretty; }
 .pub-cite-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; color: var(--text-muted); font-size: 14px; }
 .pub-cite-row .hk-more { padding-left: 0; }
 /* a one-word heading starts at the left on phones, like the longer ones */
-@media (max-width: 767px) { .publications-section .section-heading-main { align-self: stretch; } }
+@media (max-width: 767px) { .section-heading-split .section-heading-main { align-self: stretch; } }
 @media (min-width: 1250px) {
   .pub-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: auto auto 1fr auto; column-gap: clamp(32px, 4vw, 56px); }
   .pub-found { grid-column: 2; grid-row: 1 / span 3; }

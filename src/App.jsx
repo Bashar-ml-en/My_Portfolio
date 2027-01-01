@@ -453,8 +453,8 @@ export default function App() {
           </div>
         </section>
 
-        {/* ── 6. Audited Certifications ────────────────────── */}
-        <section id="certificates" className="certificates-section" aria-label="Audited Certifications">
+        {/* ── 6. Certificates ────────────────────── */}
+        <section id="certificates" className="certificates-section" aria-label="Certificates">
           <div className="section-container">
             <SectionHeading
               label={profile.sections.certificates.label}
@@ -611,7 +611,7 @@ export default function App() {
               </h2>
 
               <p className="contact-cta-subtitle">
-                Let’s build reliable, production-ready AI agent systems together. Whether you are scaling an autonomous agent platform or need an experienced ML engineer for generative AI products. Based in Kuala Lumpur, Malaysia · Open to remote or on-site roles, Malaysia or global relocation.
+                Let’s build reliable AI systems together. Based in Kuala Lumpur, Malaysia · Open to remote or on-site roles, Malaysia or global relocation.
               </p>
               </div>
 

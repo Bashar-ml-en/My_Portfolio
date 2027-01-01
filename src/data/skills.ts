@@ -27,7 +27,6 @@ export const techMetaMap: Record<string, { color: string; icon: string }> = {
   'SQL': { color: '#00758F', icon: '🗄️' },
   'Docker': { color: '#2496ED', icon: '🐳' },
   'GitHub Actions': { color: '#2088FF', icon: '⚙️' },
-  'Google Cloud Run': { color: '#4285F4', icon: '☁️' },
   'Google Cloud Firestore': { color: '#FBBC05', icon: '🔥' },
   'Google Gemini 3.7 Flash': { color: '#FF8A3D', icon: '✨' },
   'Google GenAI SDK': { color: '#34A853', icon: '🤖' },
@@ -62,10 +61,10 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     category: 'Machine Learning & MLOps',
-    spec: 'LEAKAGE-SAFE PIPELINES · STATISTICAL EVALUATION · MODEL TRACKING',
+    spec: 'PIPELINES · EVALUATION · MODEL TRACKING',
     items: [
       { name: 'Scikit-Learn ColumnTransformer', color: '#F7931E', icon: '🤖' },
-      { name: 'Random Forest (83.15% Accuracy)', color: '#10b981', icon: '🌲' },
+      { name: 'Random Forest', color: '#10b981', icon: '🌲' },
       { name: 'Supervised Classification & Regression', color: '#38BDF8', icon: '⚖️' },
       { name: 'Pandera Data Validation Quality Gates', color: '#FF6B6B', icon: '🛡️' },
       { name: 'MLflow Model Tracking & Experiment Logging', color: '#0194E2', icon: '📊' },
@@ -85,11 +84,10 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     category: 'Data Engineering & Cloud',
-    spec: 'ENTERPRISE ETL · CLOUD RUN · AZURE MIGRATION · MICROSERVICES',
+    spec: 'ETL · AZURE MIGRATION · APIS · CONTAINERS',
     items: [
       { name: 'SQL (Joins, Normalization)', color: '#00758F', icon: '🗄️' },
       { name: 'Python (Pandas, NumPy)', color: '#3776AB', icon: '🐼' },
-      { name: 'Google Cloud Run (Container Microservices)', color: '#4285F4', icon: '☁️' },
       { name: 'Microsoft Azure Data Migration & Pipelines', color: '#0089D6', icon: '☁️' },
       { name: 'FastAPI REST Services & Uvicorn', color: '#009688', icon: '⚡' },
       { name: 'Docker & GitHub Actions CI/CD', color: '#2496ED', icon: '🐳' },

@@ -1,4 +1,4 @@
-Core Technical Capabilities Across 5 Production Competencies
+Core technical skills in 5 areas
 
 Engineered across modern AI workflows: from multi-agent DAG orchestration and model reasoning to API delivery, cloud containers, and glassmorphic dashboards.
 
@@ -11,9 +11,9 @@ OWASP LLM Top 10 Red-Teaming
 Model Armor (Evolutionary Prompt Hardening)
 Tool Calling & Function Probing
 Machine Learning & MLOps
-LEAKAGE-SAFE PIPELINES · STATISTICAL EVALUATION · MODEL TRACKING
+PIPELINES · EVALUATION · MODEL TRACKING
 Scikit-Learn ColumnTransformer
-Random Forest (83.15% Accuracy)
+Random Forest
 Supervised Classification & Regression
 Pandera Data Validation Quality Gates
 MLflow Model Tracking & Experiment Logging
@@ -26,10 +26,9 @@ TF-IDF Text Search (FAISS optional)
 Real-Time Sentiment & Noun-Chunk Extraction
 TF-IDF & LinearSVC
 Data Engineering & Cloud
-ENTERPRISE ETL · CLOUD RUN · AZURE MIGRATION · MICROSERVICES
+ETL · AZURE MIGRATION · APIS · CONTAINERS
 SQL (Joins, Normalization)
 Python (Pandas, NumPy)
-Google Cloud Run (Container Microservices)
 Microsoft Azure Data Migration & Pipelines
 FastAPI REST Services & Uvicorn
 Docker & GitHub Actions CI/CD

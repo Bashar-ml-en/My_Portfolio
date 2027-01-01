@@ -95,25 +95,25 @@ export const profile: Profile = {
   github: 'https://github.com/Bashar-ml-en',
   linkedin: 'https://www.linkedin.com/in/bashar-ibrahem-24a8b8296',
   resumePath: '/Bashar_Ibrahem_MLEngineer.pdf',
-  bio: 'Machine Learning Engineer with end-to-end production experience building ML systems, automated data pipelines, and AI-powered applications. Computer Science (Data Science) graduate from Albukhary International University with Dean’s List recognition (CGPA 3.48/4.00). Proven ability to design leakage-safe Scikit-Learn pipelines, integrate NLP services, and build autonomous multi-agent taskmasters.',
+  bio: 'Early-career machine learning engineer who builds ML pipelines, data pipelines and AI-powered applications. Computer Science (Data Science) graduate from Albukhary International University with Dean’s List recognition (CGPA 3.48/4.00). I work with Scikit-Learn pipelines, text services and multi-step AI agents.',
   hero: {
     statusBadge: 'Available · Full-time ML/AI roles · Malaysia & remote',
     eyebrow: 'Autonomous AI & Machine Learning Engineer',
     headline: 'I build AI agents & ML systems you can',
-    headlineAccent: 'trust in production.',
+    headlineAccent: 'check for yourself.',
     subtitle: 'Hi, I’m Bashar — Autonomous AI & Machine Learning Engineer.',
     intro:
-      'Computer Science (Data Science) graduate from Albukhary International University. I architect autonomous multi-agent taskmasters, leakage-safe Scikit-Learn pipelines, and enterprise data architectures with verified reproducible metrics.',
+      'Computer Science (Data Science) graduate from Albukhary International University. I build multi-step AI agents, Scikit-Learn pipelines and full-stack apps, with the code open to read.',
     typingPhrases: [
       'I build Autonomous Multi-Agent DAGs',
-      'I architect Leakage-Safe ML Pipelines',
-      'I build Google Cloud Run Microservices',
-      'I ship End-to-End Production ML Systems'
+      'I build Machine Learning Pipelines',
+      'I build FastAPI Services',
+      'I build Full-Stack AI Apps'
     ],
     primaryCta: 'See my hackathon builds',
     secondaryCta: 'GitHub Profile',
     resumeCta: 'Download Resume / CV',
-    verifiedBadge: 'Verified Production Architectures',
+    verifiedBadge: 'Open Code',
   },
   nav: [
     { label: 'Hackathons', href: '#hackathons' },
@@ -131,9 +131,9 @@ export const profile: Profile = {
       detail: 'AutoGuard AI test suite',
     },
     {
-      value: '83.15%',
-      label: 'Production ML Accuracy',
-      detail: 'RainToday hourly rain model',
+      value: '4',
+      label: 'AI hackathon builds in 2026',
+      detail: 'Google All Things Agentic, DevLeague, Claw Collective, AI Tinkerers KL',
     },
     {
       value: '3.48 / 4.00',
@@ -164,7 +164,7 @@ export const profile: Profile = {
     },
     {
       icon: '⚡',
-      label: 'Enterprise Hackathon Builds',
+      label: 'Hackathon Builds',
       highlight: 'DevLeague 2026 (SmartFlow One) & Claw Collective hackathon at Microsoft (RakyatOS)',
     },
   ],
@@ -181,7 +181,7 @@ export const profile: Profile = {
     },
     {
       title: 'Serving & Cloud Layer',
-      text: 'Google Cloud Run, FastAPI REST services, Docker microservices, Firestore persistence, and automated CI/CD GitHub Actions.',
+      text: 'FastAPI REST services, Docker, Firestore and GitHub Actions.',
       icon: '⚡',
     },
     {
@@ -251,13 +251,13 @@ export const profile: Profile = {
   },
   sections: {
     hackathons: {
-      label: 'PRODUCTION HACKATHON BUILDS & INNOVATIONS',
+      label: 'HACKATHON BUILDS',
       title: 'Built under the clock: Google, DevLeague and Claw Collective hackathons',
       text: 'I built projects for four AI hackathons: Google All Things Agentic, DevLeague by TalentLabs, Claw Collective at Microsoft and AI Tinkerers KL. Three of the builds are below, two with event photos.',
     },
     about: {
       label: 'About The Engineer',
-      title: 'Bridging frontier autonomous AI models with verified enterprise production systems.',
+      title: 'Early-career engineer working across AI agents, machine learning and full-stack apps.',
     },
     systems: {
       label: 'System Strengths',
@@ -265,27 +265,27 @@ export const profile: Profile = {
     },
     stack: {
       label: 'System Stack',
-      title: 'Core Technical Capabilities Across 5 Production Competencies',
+      title: 'Core technical skills in 5 areas',
       text: 'Engineered across modern AI workflows: from multi-agent DAG orchestration and model reasoning to API delivery, cloud containers, and glassmorphic dashboards.',
     },
     projects: {
-      label: 'REAL-WORLD DEPLOYED · PRODUCTION-READY AGENTS',
+      label: 'MACHINE LEARNING · FULL-STACK',
       title: 'More engineering projects',
-      text: 'Production ML pipelines, my final year project and earlier builds, beyond the hackathons above.',
+      text: 'A machine learning project, my final year project and earlier builds, beyond the hackathons above.',
     },
     publications: {
       title: 'Publications',
       text: 'Independent research, with the report, code and results open on Zenodo.',
     },
     certificates: {
-      label: 'VERIFIED CREDENTIALS · CONTINUOUS LEARNING',
-      title: 'Audited Certifications & Credentials',
-      text: 'Verified professional certifications covering Machine Learning, Deep Learning & Keras, MLOps Model Tracking, Data Engineering, and SQL Databases.',
+      label: 'CERTIFICATES',
+      title: 'Certificates',
+      text: 'Certificates covering Machine Learning, Deep Learning & Keras, MLOps Model Tracking, Data Engineering, and SQL Databases.',
     },
     contact: {
       label: 'Direct Recruiter Reach',
       title: 'Open to full-time ML & AI Engineer roles, remote or on-site.',
-      text: 'Let’s build reliable, production-ready AI agent systems together. Based in Kuala Lumpur, Malaysia · Open to remote or on-site roles, Malaysia or global relocation.',
+      text: 'Let’s build reliable AI systems together. Based in Kuala Lumpur, Malaysia · Open to remote or on-site roles, Malaysia or global relocation.',
     },
   },
   ui: {
@@ -294,9 +294,9 @@ export const profile: Profile = {
     consoleKicker: '> system.telemetry()',
     consoleTitle: 'Engineer Live Signal',
     consoleRows: [
-      { term: 'FOCUS', detail: 'Autonomous AI Agents & Production ML' },
+      { term: 'FOCUS', detail: 'AI Agents & Machine Learning' },
       { term: 'EDUCATION', detail: 'Albukhary Int University (CGPA 3.48 / Dean’s List)' },
-      { term: 'ENTERPRISE', detail: 'Tradewinds M Berhad (Software Development & Data Engineer Intern)' },
+      { term: 'INTERNSHIP', detail: 'Tradewinds M Berhad (Software Development & Data Engineer Intern)' },
       { term: 'LOCATION', detail: 'Kuala Lumpur, Malaysia (Open to Global Roles)' },
       { term: 'STATUS', detail: '● Available for Full-Time Roles' },
     ],
